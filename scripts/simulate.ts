@@ -18,6 +18,10 @@ import * as reversi from "./games/reversi";
 import * as fourrow from "./games/fourrow";
 import * as mancala from "./games/mancala";
 import * as dots from "./games/dots";
+import * as gomoku from "./games/gomoku";
+import * as go from "./games/go";
+import * as halma from "./games/halma";
+import * as hearts from "./games/hearts";
 
 export interface GameScript {
   id: string;
@@ -42,6 +46,10 @@ const GAMES: Record<string, GameScript> = {
   fourrow: fourrow.script,
   mancala: mancala.script,
   dots: dots.script,
+  gomoku: gomoku.script,
+  go: go.script,
+  halma: halma.script,
+  hearts: hearts.script,
 };
 
 const args = new Map<string, string>();

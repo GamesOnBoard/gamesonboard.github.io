@@ -28,11 +28,17 @@ export function simulateGame(args: SimulateArgs): MancalaReplay {
   let state = initialState(options);
   const played: Array<{ move: MancalaMove; packet: MancalaPacket }> = [];
   const lastWinPct = [50, 50];
+  // A bot's first estimate is a starting point, not a swing.
+  const seen = [false, false];
   let result: GameResult | null = null;
   while (!(result = mancalaEngine.result(state))) {
     const level = state.toMove === 0 ? args.dark : args.light;
     const search = mctsSearch(mancalaEngine, state, level, rng);
     const packet = buildFactPacket(state, search.move, search, lastWinPct[state.toMove]);
+    if (!seen[state.toMove]) {
+      packet.swing = 0;
+      seen[state.toMove] = true;
+    }
     played.push({ move: search.move, packet });
     lastWinPct[state.toMove] = packet.winPct;
     state = applyMove(state, search.move);

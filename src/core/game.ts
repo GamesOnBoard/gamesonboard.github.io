@@ -42,6 +42,12 @@ export interface GameEngine<S, M> {
    * uniformly at random.
    */
   playoutMove?(state: S, rng: import("./rng").Rng): M;
+  /**
+   * Optional shortlist of moves worth searching, for games with very many
+   * legal moves (Gomoku, Go). Must be a non-empty subset of legalMoves while
+   * the game is going. Explanations still count every legal move.
+   */
+  searchMoves?(state: S): M[];
 }
 
 /** One paragraph of rule text, written in our own words. */

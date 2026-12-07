@@ -14,7 +14,7 @@
      "ruleId": "end",
      "reason": "every box is claimed: Dark has 9 to 0"
     },
-    "keyMoments": 5
+    "keyMoments": 4
    },
    {
     "id": "small-1002",
@@ -28,7 +28,7 @@
      "ruleId": "end",
      "reason": "every box is claimed: Dark has 9 to 0"
     },
-    "keyMoments": 4
+    "keyMoments": 3
    },
    {
     "id": "small-1003",
@@ -42,7 +42,7 @@
      "ruleId": "end",
      "reason": "every box is claimed: Light has 6 to 3"
     },
-    "keyMoments": 6
+    "keyMoments": 5
    },
    {
     "id": "small-1004",
@@ -56,7 +56,7 @@
      "ruleId": "end",
      "reason": "every box is claimed: Dark has 5 to 4"
     },
-    "keyMoments": 5
+    "keyMoments": 4
    },
    {
     "id": "small-1005",
@@ -70,7 +70,7 @@
      "ruleId": "end",
      "reason": "every box is claimed: Light has 5 to 4"
     },
-    "keyMoments": 4
+    "keyMoments": 3
    },
    {
     "id": "small-1006",
@@ -84,7 +84,7 @@
      "ruleId": "end",
      "reason": "every box is claimed: Light has 6 to 3"
     },
-    "keyMoments": 4
+    "keyMoments": 3
    }
   ]
  },
@@ -220,7 +220,7 @@
      "ruleId": "end",
      "reason": "every box is claimed: Dark has 13 to 12"
     },
-    "keyMoments": 4
+    "keyMoments": 3
    },
    {
     "id": "border-1004",
@@ -234,7 +234,7 @@
      "ruleId": "end",
      "reason": "every box is claimed: Light has 25 to 0"
     },
-    "keyMoments": 3
+    "keyMoments": 2
    },
    {
     "id": "border-1005",
@@ -248,7 +248,7 @@
      "ruleId": "end",
      "reason": "every box is claimed: Dark has 24 to 1"
     },
-    "keyMoments": 4
+    "keyMoments": 3
    },
    {
     "id": "border-1006",
@@ -262,7 +262,7 @@
      "ruleId": "end",
      "reason": "every box is claimed: Dark has 24 to 1"
     },
-    "keyMoments": 4
+    "keyMoments": 3
    }
   ]
  }

@@ -57,7 +57,8 @@ export function mctsSearch<S, M>(
   level: BotLevel,
   rng: Rng = mulberry32(1),
 ): SearchResult<M> {
-  const rootMoves = engine.legalMoves(root);
+  const moves = (s: S) => (engine.searchMoves ? engine.searchMoves(s) : engine.legalMoves(s));
+  const rootMoves = moves(root);
   if (rootMoves.length === 0) throw new Error("No legal moves to search");
   const rootPlayer = engine.currentPlayer(root);
   const rootNode: Node<S, M> = {
@@ -84,7 +85,7 @@ export function mctsSearch<S, M>(
     }
 
     // Expansion
-    if (node.untried === null) node.untried = shuffle(engine.legalMoves(state), rng);
+    if (node.untried === null) node.untried = engine.result(state) ? [] : shuffle(moves(state), rng);
     if (node.untried.length > 0) {
       const move = node.untried.pop()!;
       const mover = engine.currentPlayer(state);

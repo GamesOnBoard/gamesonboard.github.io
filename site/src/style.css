@@ -359,6 +359,10 @@ a.box:hover, a.box:focus-visible { transform: translateY(-8px); box-shadow: inse
 .box-fourrow { --c1: #4d2a45; --c2: #331a2e; }
 .box-mancala { --c1: #8a4a2b; --c2: #5e2f1a; }
 .box-dots { --c1: #1f4f57; --c2: #13353b; }
+.box-gomoku { --c1: #5b6a3a; --c2: #3c4725; }
+.box-go { --c1: #2b2b2b; --c2: #161616; }
+.box-halma { --c1: #6a3253; --c2: #4a2139; }
+.box-hearts { --c1: #3a3f5c; --c2: #262a40; }
 .box-top { display: grid; gap: 2px; }
 .box-kicker { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(246, 241, 231, 0.7); }
 .box-title { font: 700 clamp(20px, 1.9vw, 27px)/1.05 var(--display); letter-spacing: -0.01em; }
@@ -495,3 +499,37 @@ body[data-game="mancala"] .board { background: #3b2412; border-radius: 40px; }
 .db-box.db-fresh { stroke: var(--red); stroke-width: 3; }
 .db-gift { fill: rgba(229, 72, 77, 0.14); stroke: var(--red); stroke-width: 2; stroke-dasharray: 6 6; }
 .db-coord { fill: rgba(60, 40, 20, 0.6); font: 600 16px var(--body); text-anchor: middle; }
+
+/* ---------- gomoku and go ---------- */
+.go-wood { fill: #d9b27a; }
+.go-grid { stroke: #5a3a1f; stroke-width: 1.6; }
+.go-star { fill: #5a3a1f; }
+.go-last { fill: var(--red); }
+.go-threat { fill: none; stroke: var(--red); stroke-width: 3; stroke-dasharray: 5 5; }
+.go-atari { fill: none; stroke: var(--red); stroke-width: 3; }
+.go-coord { fill: rgba(60, 40, 20, 0.7); font: 600 14px var(--body); text-anchor: middle; }
+.go-pass { fill: var(--red); font: 700 20px var(--body); text-anchor: middle; }
+.go-terr-d { fill: #2a2e33; }
+.go-terr-l { fill: #f3ecdd; stroke: #8f846f; stroke-width: 1.5; }
+
+/* ---------- chinese checkers ---------- */
+.cc-felt { fill: #1d4a3b; }
+.cc-star { fill: var(--sq-light); stroke: #5a3a1f; stroke-width: 3; stroke-linejoin: round; }
+.cc-hole { fill: #b89c74; }
+.cc-hole.cc-home-d { fill: #8a7e70; }
+.cc-hole.cc-home-l { fill: #d8c49b; stroke: #a8946c; }
+.cc-path { fill: none; stroke: var(--red); stroke-width: 4; stroke-dasharray: 8 6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- hearts ---------- */
+.hc-felt { fill: #1d4a3b; }
+.hc-ring { fill: rgba(0, 0, 0, 0.12); stroke: rgba(246, 241, 231, 0.12); stroke-width: 2; }
+.hc rect { fill: #fbf8f1; stroke: #8f846f; stroke-width: 1.2; }
+.hc text { fill: #22262b; font: 700 14px var(--body); letter-spacing: -0.02em; }
+.hc .hc-suit { font-size: 20px; text-anchor: middle; }
+.hc.hc-red text { fill: #b8423f; }
+.hc.hc-marked rect { stroke: #d9a531; stroke-width: 3.5; }
+.hc.hc-last rect { stroke: var(--red); stroke-width: 3.5; }
+.hc.hc-win rect { fill: #fff4d6; stroke: #d9a531; stroke-width: 3.5; }
+.hc-name { fill: rgba(233, 228, 216, 0.75); font: 600 14px var(--body); text-anchor: middle; }
+.hc-note { fill: var(--ivory); font: 600 16px var(--body); text-anchor: middle; }
+.hc-broken { fill: #e5484d; font: 700 13px var(--body); text-anchor: middle; letter-spacing: 0.06em; }
