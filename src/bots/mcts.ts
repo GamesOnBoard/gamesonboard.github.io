@@ -137,6 +137,10 @@ function playout<S, M>(engine: GameEngine<S, M>, start: S, depth: number, rng: R
   for (let d = 0; d < depth; d++) {
     const result = engine.result(state);
     if (result) return result.winner === null ? 0.5 : result.winner === 0 ? 1 : 0;
+    if (engine.playoutMove) {
+      state = engine.apply(state, engine.playoutMove(state, rng));
+      continue;
+    }
     const moves = engine.legalMoves(state);
     state = engine.apply(state, moves[Math.floor(rng() * moves.length)]);
   }

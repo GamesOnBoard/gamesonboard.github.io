@@ -1,0 +1,269 @@
+[
+ {
+  "presetId": "small",
+  "replays": [
+   {
+    "id": "small-1001",
+    "players": [
+     "Dark: Club bot",
+     "Light: Beginner bot"
+    ],
+    "moves": 24,
+    "result": {
+     "winner": 0,
+     "ruleId": "end",
+     "reason": "every box is claimed: Dark has 9 to 0"
+    },
+    "keyMoments": 5
+   },
+   {
+    "id": "small-1002",
+    "players": [
+     "Dark: Club bot",
+     "Light: Beginner bot"
+    ],
+    "moves": 24,
+    "result": {
+     "winner": 0,
+     "ruleId": "end",
+     "reason": "every box is claimed: Dark has 9 to 0"
+    },
+    "keyMoments": 4
+   },
+   {
+    "id": "small-1003",
+    "players": [
+     "Dark: Club bot",
+     "Light: Club bot"
+    ],
+    "moves": 24,
+    "result": {
+     "winner": 1,
+     "ruleId": "end",
+     "reason": "every box is claimed: Light has 6 to 3"
+    },
+    "keyMoments": 6
+   },
+   {
+    "id": "small-1004",
+    "players": [
+     "Dark: Club bot",
+     "Light: Club bot"
+    ],
+    "moves": 24,
+    "result": {
+     "winner": 0,
+     "ruleId": "end",
+     "reason": "every box is claimed: Dark has 5 to 4"
+    },
+    "keyMoments": 5
+   },
+   {
+    "id": "small-1005",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Club bot"
+    ],
+    "moves": 24,
+    "result": {
+     "winner": 1,
+     "ruleId": "end",
+     "reason": "every box is claimed: Light has 5 to 4"
+    },
+    "keyMoments": 4
+   },
+   {
+    "id": "small-1006",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Club bot"
+    ],
+    "moves": 24,
+    "result": {
+     "winner": 1,
+     "ruleId": "end",
+     "reason": "every box is claimed: Light has 6 to 3"
+    },
+    "keyMoments": 4
+   }
+  ]
+ },
+ {
+  "presetId": "large",
+  "replays": [
+   {
+    "id": "large-1001",
+    "players": [
+     "Dark: Club bot",
+     "Light: Beginner bot"
+    ],
+    "moves": 60,
+    "result": {
+     "winner": 1,
+     "ruleId": "end",
+     "reason": "every box is claimed: Light has 16 to 9"
+    },
+    "keyMoments": 6
+   },
+   {
+    "id": "large-1002",
+    "players": [
+     "Dark: Club bot",
+     "Light: Beginner bot"
+    ],
+    "moves": 60,
+    "result": {
+     "winner": 1,
+     "ruleId": "end",
+     "reason": "every box is claimed: Light has 14 to 11"
+    },
+    "keyMoments": 3
+   },
+   {
+    "id": "large-1003",
+    "players": [
+     "Dark: Club bot",
+     "Light: Club bot"
+    ],
+    "moves": 60,
+    "result": {
+     "winner": 0,
+     "ruleId": "end",
+     "reason": "every box is claimed: Dark has 23 to 2"
+    },
+    "keyMoments": 0
+   },
+   {
+    "id": "large-1004",
+    "players": [
+     "Dark: Club bot",
+     "Light: Club bot"
+    ],
+    "moves": 60,
+    "result": {
+     "winner": 0,
+     "ruleId": "end",
+     "reason": "every box is claimed: Dark has 15 to 10"
+    },
+    "keyMoments": 2
+   },
+   {
+    "id": "large-1005",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Club bot"
+    ],
+    "moves": 60,
+    "result": {
+     "winner": 0,
+     "ruleId": "end",
+     "reason": "every box is claimed: Dark has 20 to 5"
+    },
+    "keyMoments": 2
+   },
+   {
+    "id": "large-1006",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Club bot"
+    ],
+    "moves": 60,
+    "result": {
+     "winner": 0,
+     "ruleId": "end",
+     "reason": "every box is claimed: Dark has 17 to 8"
+    },
+    "keyMoments": 3
+   }
+  ]
+ },
+ {
+  "presetId": "border",
+  "replays": [
+   {
+    "id": "border-1001",
+    "players": [
+     "Dark: Club bot",
+     "Light: Beginner bot"
+    ],
+    "moves": 40,
+    "result": {
+     "winner": 1,
+     "ruleId": "end",
+     "reason": "every box is claimed: Light has 14 to 11"
+    },
+    "keyMoments": 5
+   },
+   {
+    "id": "border-1002",
+    "players": [
+     "Dark: Club bot",
+     "Light: Beginner bot"
+    ],
+    "moves": 40,
+    "result": {
+     "winner": 1,
+     "ruleId": "end",
+     "reason": "every box is claimed: Light has 24 to 1"
+    },
+    "keyMoments": 5
+   },
+   {
+    "id": "border-1003",
+    "players": [
+     "Dark: Club bot",
+     "Light: Club bot"
+    ],
+    "moves": 40,
+    "result": {
+     "winner": 0,
+     "ruleId": "end",
+     "reason": "every box is claimed: Dark has 13 to 12"
+    },
+    "keyMoments": 4
+   },
+   {
+    "id": "border-1004",
+    "players": [
+     "Dark: Club bot",
+     "Light: Club bot"
+    ],
+    "moves": 40,
+    "result": {
+     "winner": 1,
+     "ruleId": "end",
+     "reason": "every box is claimed: Light has 25 to 0"
+    },
+    "keyMoments": 3
+   },
+   {
+    "id": "border-1005",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Club bot"
+    ],
+    "moves": 40,
+    "result": {
+     "winner": 0,
+     "ruleId": "end",
+     "reason": "every box is claimed: Dark has 24 to 1"
+    },
+    "keyMoments": 4
+   },
+   {
+    "id": "border-1006",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Club bot"
+    ],
+    "moves": 40,
+    "result": {
+     "winner": 0,
+     "ruleId": "end",
+     "reason": "every box is claimed: Dark has 24 to 1"
+    },
+    "keyMoments": 4
+   }
+  ]
+ }
+]

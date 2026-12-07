@@ -14,6 +14,10 @@ import * as checkers from "./games/checkers";
 import * as backgammon from "./games/backgammon";
 import * as morris from "./games/morris";
 import * as ludo from "./games/ludo";
+import * as reversi from "./games/reversi";
+import * as fourrow from "./games/fourrow";
+import * as mancala from "./games/mancala";
+import * as dots from "./games/dots";
 
 export interface GameScript {
   id: string;
@@ -34,6 +38,10 @@ const GAMES: Record<string, GameScript> = {
   backgammon: backgammon.script,
   morris: morris.script,
   ludo: ludo.script,
+  reversi: reversi.script,
+  fourrow: fourrow.script,
+  mancala: mancala.script,
+  dots: dots.script,
 };
 
 const args = new Map<string, string>();
