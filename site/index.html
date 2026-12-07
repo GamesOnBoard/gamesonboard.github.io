@@ -4,115 +4,107 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>OnBoard · Learn Checkers</title>
-    <meta name="claude:search" content="OnBoard teaches Checkers by seating two cartoon robot bots at a game table and letting you watch them play. Each move pops up in the mover's thought bubble with the rules it used and the strategy behind it. Switch between English, International and casual rules, or flip single rules and watch a fresh game. Like a chess replay viewer with commentary, styled as a bright game night." />
-    <meta name="description" content="Learn the rules and strategy of Checkers by watching two bots play at a table, with every move explained in a thought bubble." />
+    <meta name="claude:search" content="OnBoard teaches Checkers by letting you watch two bots play at a felt card table. A large wooden board sits in the center, the players sit above and below it, and each move appears in a commentary card with the strategy behind it and the rules it used tucked into expandable sections. Switch between English, International and casual rules, or flip single rules to watch a fresh game. Like a chess replay viewer with commentary." />
+    <meta name="description" content="Learn the rules and strategy of Checkers by watching two bots play, with every move explained." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="./src/style.css" />
   </head>
   <body>
     <header class="top">
       <div class="brand"><span class="logo" aria-hidden="true"></span>OnBoard</div>
-      <p class="tagline">Watch the bots play. Learn the game. Then go play real people.</p>
+      <nav class="toolbar" aria-label="Game">
+        <div id="presets" class="presets" role="tablist" aria-label="Rules"></div>
+        <select id="game-select" aria-label="Game"></select>
+      </nav>
     </header>
 
     <main>
-      <section class="hero">
-        <div>
-          <h1>Checkers game night</h1>
-          <p class="lede">Two bots sit down at the table. Every time one moves, its thought bubble tells you what it did, which rules it used, and the strategy behind it.</p>
-        </div>
-        <div class="pickers">
-          <div id="presets" class="presets" role="tablist" aria-label="Rules"></div>
-          <p id="preset-desc" class="preset-desc"></p>
-          <div class="game-pick">
-            <label for="game-select">Game</label>
-            <select id="game-select"></select>
-          </div>
-          <p id="game-meta" class="game-meta"></p>
-        </div>
-      </section>
+      <div class="intro">
+        <h1>Checkers</h1>
+        <p id="preset-desc" class="preset-desc"></p>
+        <p id="game-meta" class="game-meta"></p>
+      </div>
 
-      <section class="table-wrap">
+      <section class="stage">
         <div class="table">
-          <div class="seat seat-top" id="seat-1">
+          <div class="seat" id="seat-1">
             <div class="bot" id="bot-1" aria-hidden="true"></div>
             <div class="plate">
               <strong id="name-1"></strong>
               <span id="level-1" class="level"></span>
-              <span class="pieces-left" id="left-1"></span>
             </div>
+            <span class="pieces-left" id="left-1"></span>
           </div>
 
           <div class="board-frame">
             <div id="board" class="board" aria-label="Board"></div>
           </div>
 
-          <div class="seat seat-bottom" id="seat-0">
+          <div class="seat" id="seat-0">
             <div class="bot" id="bot-0" aria-hidden="true"></div>
             <div class="plate">
               <strong id="name-0"></strong>
               <span id="level-0" class="level"></span>
-              <span class="pieces-left" id="left-0"></span>
             </div>
+            <span class="pieces-left" id="left-0"></span>
           </div>
+
+          <div class="controls">
+            <button id="btn-first" type="button" title="Start" aria-label="Start">⏮</button>
+            <button id="btn-prev" type="button" title="Previous move (←)" aria-label="Previous move">◀</button>
+            <button id="btn-play" type="button" class="primary" title="Play / pause (space)">▶ Play</button>
+            <button id="btn-next" type="button" title="Next move (→)" aria-label="Next move">▶</button>
+            <button id="btn-last" type="button" title="End" aria-label="End">⏭</button>
+            <button id="btn-key" type="button" class="key" title="Jump to the next key moment">Next key moment</button>
+          </div>
+          <input id="scrub" type="range" min="0" max="0" value="0" aria-label="Move" />
         </div>
 
-        <aside id="bubble" class="bubble" aria-live="polite">
-          <div class="thinking" id="thinking" hidden><span></span><span></span><span></span></div>
-          <div id="bubble-body">
-            <div class="bubble-head">
-              <span id="bubble-who" class="who"></span>
-              <span id="bubble-key" class="key-badge" hidden>Key moment</span>
-            </div>
-            <p id="what" class="what"></p>
-            <div class="part" id="part-rules">
-              <h2>Rules in play</h2>
-              <p id="why" class="why"></p>
-              <div id="why-rules" class="rule-chips"></div>
-            </div>
-            <div class="part" id="part-strategy">
-              <h2>Strategy</h2>
-              <div id="tags" class="tags"></div>
-              <p id="smart" class="smart"></p>
-              <div id="options" class="options"></div>
+        <aside class="side">
+          <div id="bubble" class="bubble" aria-live="polite">
+            <div class="thinking" id="thinking" hidden><span></span><span></span><span></span></div>
+            <div id="bubble-body">
+              <div class="bubble-head">
+                <span id="bubble-who" class="who"></span>
+                <span id="bubble-key" class="key-badge" hidden>Key moment</span>
+              </div>
+              <p id="what" class="what"></p>
+              <div class="part" id="part-strategy">
+                <h2>Strategy</h2>
+                <div id="tags" class="tags"></div>
+                <p id="smart" class="smart"></p>
+                <div id="options" class="options"></div>
+              </div>
+              <details class="rules-in-play" id="rules-in-play">
+                <summary><span>Rules in play</span><span id="rules-count" class="count"></span></summary>
+                <p id="why" class="why"></p>
+                <div id="why-rules" class="rule-items"></div>
+              </details>
             </div>
           </div>
+
+          <div class="meter" aria-label="Who is ahead, by the bots' estimates">
+            <div class="meter-labels"><span id="meter-0"></span><span>Bots' estimate</span><span id="meter-1"></span></div>
+            <div class="meter-track"><div id="meter-fill" class="meter-fill"></div></div>
+          </div>
+
+          <details class="panel">
+            <summary>All moves</summary>
+            <ol id="movelist" class="movelist"></ol>
+          </details>
+
+          <details id="advanced" class="panel">
+            <summary>House rules: flip single rules</summary>
+            <div id="switches" class="switches"></div>
+            <div class="custom-run">
+              <button id="custom-run" type="button" class="primary">Play a new game with these rules</button>
+              <span id="custom-status" class="muted"></span>
+            </div>
+            <p class="muted small">Played in your browser by the club bots, so it takes a moment.</p>
+          </details>
         </aside>
-      </section>
-
-      <section class="dock">
-        <div class="controls">
-          <button id="btn-first" type="button" title="Start" aria-label="Start">⏮</button>
-          <button id="btn-prev" type="button" title="Previous move (←)" aria-label="Previous move">◀</button>
-          <button id="btn-play" type="button" class="primary" title="Play / pause (space)">▶ Play</button>
-          <button id="btn-next" type="button" title="Next move (→)" aria-label="Next move">▶</button>
-          <button id="btn-last" type="button" title="End" aria-label="End">⏭</button>
-          <button id="btn-key" type="button" class="key" title="Jump to the next key moment">Next key moment</button>
-        </div>
-        <input id="scrub" type="range" min="0" max="0" value="0" aria-label="Move" />
-        <div class="meter" aria-label="Who is ahead, by the bots' estimates">
-          <span class="meter-label" id="meter-0"></span>
-          <div class="meter-track"><div id="meter-fill" class="meter-fill"></div></div>
-          <span class="meter-label" id="meter-1"></span>
-        </div>
-        <details class="movelist-wrap">
-          <summary>All moves</summary>
-          <ol id="movelist" class="movelist"></ol>
-        </details>
-      </section>
-
-      <section class="advanced-wrap">
-        <details id="advanced" class="advanced">
-          <summary>House rules: flip single switches and watch a new game</summary>
-          <div id="switches" class="switches"></div>
-          <div class="custom-run">
-            <button id="custom-run" type="button" class="primary">Deal a new game with these rules</button>
-            <span id="custom-status" class="muted"></span>
-          </div>
-          <p class="muted small">Custom games are played right here in your browser by the club bots, so they take a moment.</p>
-        </details>
       </section>
 
       <section class="rules" aria-label="Rules of this version">
@@ -122,7 +114,7 @@
     </main>
 
     <footer class="foot">
-      <p>Rules are summarized in our own words. Win chances are the bots' own estimates from their search and can be wrong. Every sentence is built from the game engine's facts, not written by hand.</p>
+      <p>Rules are summarized in our own words. Win chances are the bots' own estimates and can be wrong. Every sentence is built from the game engine's facts.</p>
     </footer>
     <script type="module" src="./src/main.ts"></script>
   </body>

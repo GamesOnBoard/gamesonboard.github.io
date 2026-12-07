@@ -1,58 +1,43 @@
-/** The two bot characters, drawn as inline SVG so they can change mood. */
+/** The two bot players, drawn as small flat avatars whose expression follows the game. */
 
 export type Mood = "happy" | "neutral" | "worried" | "win" | "sad";
 
 const LOOK = [
-  // Dark side's bot: ink body, coral trim, cyan eyes
-  { body: "#2a2660", trim: "#ff5a5f", screen: "#12102e", eye: "#7cf4e3", line: "#12102e" },
-  // Light side's bot: cream body, tangerine trim, amber eyes
-  { body: "#fff6e3", trim: "#ff9f1c", screen: "#12102e", eye: "#ffd23f", line: "#12102e" },
+  // Dark side's bot: charcoal face, ivory features
+  { face: "#22262b", feature: "#f6f1e7", ring: "#3a4047" },
+  // Light side's bot: ivory face, charcoal features
+  { face: "#f6f1e7", feature: "#22262b", ring: "#d6ccb8" },
 ];
 
 export function botSvg(player: 0 | 1, mood: Mood, thinking: boolean): string {
   const c = LOOK[player];
-  const eyesY = thinking ? 52 : 57;
-  const eyeDx = thinking ? 4 : 0;
+  const f = c.feature;
+  const lookX = thinking ? 3 : 0;
+  const lookY = thinking ? -3 : 0;
   let eyes: string;
   let mouth: string;
-  let extra = "";
   switch (mood) {
     case "happy":
     case "win":
-      eyes = `<path d="M44 ${eyesY + 3} q8 -11 16 0 M80 ${eyesY + 3} q8 -11 16 0" stroke="${c.eye}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
-      mouth =
-        mood === "win"
-          ? `<path d="M54 68 q16 18 32 0 z" fill="${c.eye}"/>`
-          : `<path d="M56 70 q14 11 28 0" stroke="${c.eye}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
-      extra = `<circle cx="40" cy="70" r="5" fill="${c.trim}" opacity=".7"/><circle cx="100" cy="70" r="5" fill="${c.trim}" opacity=".7"/>`;
+      eyes = `<path d="M23 31 q5 -6 10 0 M39 31 q5 -6 10 0" stroke="${f}" stroke-width="3.2" fill="none" stroke-linecap="round"/>`;
+      mouth = `<path d="M28 43 q8 ${mood === "win" ? 8 : 5} 16 0" stroke="${f}" stroke-width="3.2" fill="none" stroke-linecap="round"/>`;
       break;
     case "worried":
     case "sad":
-      eyes = `<circle cx="${52 + eyeDx}" cy="${eyesY + 2}" r="6" fill="${c.eye}"/><circle cx="${88 + eyeDx}" cy="${eyesY + 2}" r="6" fill="${c.eye}"/>
-        <path d="M43 ${eyesY - 10} l16 5 M97 ${eyesY - 10} l-16 5" stroke="${c.eye}" stroke-width="4" stroke-linecap="round"/>`;
-      mouth = `<path d="M56 ${mood === "sad" ? 76 : 74} q14 ${mood === "sad" ? -12 : -7} 28 0" stroke="${c.eye}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
-      if (mood === "sad") extra = `<path d="M90 66 q3 6 0 9 q-3 -3 0 -9z" fill="#7cc6ff"/>`;
+      eyes = `<rect x="24" y="28" width="8" height="6" rx="3" fill="${f}"/><rect x="40" y="28" width="8" height="6" rx="3" fill="${f}"/>
+        <path d="M23 24 l9 2 M49 24 l-9 2" stroke="${f}" stroke-width="2.6" stroke-linecap="round"/>`;
+      mouth = `<path d="M29 ${mood === "sad" ? 47 : 45} q7 ${mood === "sad" ? -6 : -3} 14 0" stroke="${f}" stroke-width="3.2" fill="none" stroke-linecap="round"/>`;
       break;
     default:
-      eyes = `<circle cx="${52 + eyeDx}" cy="${eyesY}" r="7" fill="${c.eye}"/><circle cx="${88 + eyeDx}" cy="${eyesY}" r="7" fill="${c.eye}"/>
-        <circle cx="${54 + eyeDx}" cy="${eyesY - 2}" r="2.2" fill="#fff"/><circle cx="${90 + eyeDx}" cy="${eyesY - 2}" r="2.2" fill="#fff"/>`;
+      eyes = `<rect x="${24 + lookX}" y="${26 + lookY}" width="8" height="10" rx="4" fill="${f}"/><rect x="${40 + lookX}" y="${26 + lookY}" width="8" height="10" rx="4" fill="${f}"/>`;
       mouth = thinking
-        ? `<circle cx="74" cy="72" r="4" fill="${c.eye}"/>`
-        : `<path d="M58 72 h24" stroke="${c.eye}" stroke-width="5" stroke-linecap="round"/>`;
+        ? `<circle cx="36" cy="44" r="2.6" fill="${f}"/>`
+        : `<path d="M30 44 h12" stroke="${f}" stroke-width="3.2" stroke-linecap="round"/>`;
   }
-  return `<svg viewBox="0 0 140 132" class="bot-svg${thinking ? " is-thinking" : ""}" role="img">
-    <g stroke="${c.line}" stroke-width="4" stroke-linejoin="round">
-      <line x1="70" y1="24" x2="70" y2="9"/>
-      <circle class="antenna" cx="70" cy="8" r="7" fill="${c.trim}"/>
-      <rect x="8" y="46" width="14" height="26" rx="6" fill="${c.trim}"/>
-      <rect x="118" y="46" width="14" height="26" rx="6" fill="${c.trim}"/>
-      <rect x="34" y="96" width="72" height="34" rx="14" fill="${c.body}"/>
-      <rect x="18" y="104" width="22" height="18" rx="8" fill="${c.trim}"/>
-      <rect x="100" y="104" width="22" height="18" rx="8" fill="${c.trim}"/>
-      <rect x="20" y="22" width="100" height="76" rx="24" fill="${c.body}"/>
-      <rect x="30" y="33" width="80" height="54" rx="16" fill="${c.screen}"/>
-    </g>
-    <circle cx="70" cy="113" r="6" fill="${c.trim}"/>
-    ${eyes}${mouth}${extra}
+  return `<svg viewBox="0 0 72 72" class="bot-svg${thinking ? " is-thinking" : ""}" role="img">
+    <line x1="36" y1="8" x2="36" y2="2" stroke="${c.ring}" stroke-width="3" stroke-linecap="round"/>
+    <circle class="antenna" cx="36" cy="3" r="3" fill="${thinking ? "#e5484d" : c.ring}"/>
+    <rect x="8" y="9" width="56" height="54" rx="20" fill="${c.face}" stroke="${c.ring}" stroke-width="2"/>
+    ${eyes}${mouth}
   </svg>`;
 }
