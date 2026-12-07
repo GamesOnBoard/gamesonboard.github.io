@@ -1,0 +1,22 @@
+{
+  "name": "onboard",
+  "version": "0.1.0",
+  "private": true,
+  "description": "OnBoard: learn board game rules and strategy by watching bots play, with plain-language explanations of every move.",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "simulate": "tsx scripts/simulate.ts",
+    "dev": "vite site",
+    "build": "vite build site",
+    "preview": "vite preview site"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}

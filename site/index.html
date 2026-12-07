@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OnBoard · Learn Checkers by watching bots play</title>
+    <meta name="description" content="Learn the rules and strategy of Checkers by watching bots play, with a plain-language explanation of every move." />
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">OnBoard</div>
+      <p class="tagline">Learn a board game by watching bots play it, one explained move at a time. Then go play real people.</p>
+    </header>
+
+    <main>
+      <section class="intro">
+        <h1>Checkers</h1>
+        <p>Pick the rules you play by, choose a game, and step through it. Every move says what happened, why it is allowed, and, at key moments, why it was a good idea.</p>
+      </section>
+
+      <section class="rules-picker" aria-label="Rules">
+        <div id="presets" class="presets" role="tablist"></div>
+        <p id="preset-desc" class="preset-desc"></p>
+        <details id="advanced" class="advanced">
+          <summary>Advanced: single rule switches</summary>
+          <div id="switches" class="switches"></div>
+          <div class="custom-run">
+            <button id="custom-run" type="button">Simulate a game with these switches</button>
+            <span id="custom-status" class="muted"></span>
+          </div>
+          <p class="muted small">Custom games are played in your browser by quicker bots, so they take a moment and play a little weaker than the prepared games.</p>
+        </details>
+      </section>
+
+      <section class="games" aria-label="Games">
+        <label for="game-select">Game</label>
+        <select id="game-select"></select>
+        <span id="game-meta" class="muted"></span>
+      </section>
+
+      <section class="viewer">
+        <div class="board-col">
+          <div class="side-label" id="label-top"></div>
+          <div id="board" class="board" aria-label="Board"></div>
+          <div class="side-label" id="label-bottom"></div>
+          <div class="controls">
+            <button id="btn-first" type="button" title="Start">⏮</button>
+            <button id="btn-prev" type="button" title="Previous move (←)">◀</button>
+            <button id="btn-play" type="button" title="Play / pause (space)">▶ Play</button>
+            <button id="btn-next" type="button" title="Next move (→)">▶</button>
+            <button id="btn-last" type="button" title="End">⏭</button>
+            <button id="btn-key" type="button" title="Next key moment">Next key moment ★</button>
+          </div>
+          <input id="scrub" type="range" min="0" max="0" value="0" aria-label="Move" />
+          <div class="winbar" aria-label="Estimated chance to win">
+            <div id="winbar-dark" class="winbar-dark"></div>
+            <span id="winbar-text" class="winbar-text"></span>
+          </div>
+        </div>
+
+        <div class="explain-col">
+          <div id="move-head" class="move-head"></div>
+          <div class="layer what">
+            <h2>What happened</h2>
+            <p id="what"></p>
+          </div>
+          <details id="why-box" class="layer why">
+            <summary>Why is this allowed?</summary>
+            <p id="why"></p>
+            <div id="why-rules"></div>
+          </details>
+          <div id="smart-box" class="layer smart" hidden>
+            <h2>Why it matters ★</h2>
+            <p id="smart"></p>
+          </div>
+          <div class="movelist-wrap">
+            <h2>Moves</h2>
+            <ol id="movelist" class="movelist"></ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="rules" aria-label="Rules of this version">
+        <h2 id="rules-title">The rules</h2>
+        <div id="rules-list" class="rules-list"></div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>Rules are summarized in our own words. Win chances are the bot's own estimates from its search and can be wrong. Explanations are generated from the game engine's facts, not written by hand.</p>
+    </footer>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

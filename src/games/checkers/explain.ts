@@ -1,0 +1,244 @@
+import type { PlayerId } from "../../core/game";
+import type { SearchResult } from "../../bots/mcts";
+import {
+  applyMove,
+  countPieces,
+  isKing,
+  legalMovesInfo,
+  moveNotation,
+  moveRuleIds,
+  PLAYER_NAMES,
+  squareName,
+  type CheckersMove,
+  type CheckersState,
+} from "./engine";
+
+/**
+ * The fact packet: everything the explanation is allowed to say about a move,
+ * built by code from the engine and the search. Templates (version 1) or a
+ * local model (version 2) only turn these facts into words.
+ */
+export interface FactPacket {
+  ply: number;
+  player: PlayerId;
+  notation: string;
+  pieceKind: "man" | "king";
+  from: string;
+  to: string;
+  via: string[];
+  captured: Array<{ square: string; kind: "man" | "king" }>;
+  promotes: boolean;
+  ruleIds: string[];
+  legalMoveCount: number;
+  /** Captures were mandatory and a capture was available, so plain moves were not allowed. */
+  forcedCapture: boolean;
+  /** The longest-capture rule ruled out shorter captures. */
+  longestApplied: boolean;
+  /** Top candidates the bot considered, best first. */
+  candidates: Array<{ notation: string; winRate: number; visits: number }>;
+  /** Mover's estimated chance to win after this move, 0..100. */
+  winPct: number;
+  /** Dark's estimated chance to win after this move, 0..100, for the swing chart. */
+  darkWinPct: number;
+  /**
+   * Change in the mover's own estimate since their previous move, in points.
+   * Compared with the same bot's earlier estimate, so two bots of different
+   * strength do not make the number jump back and forth.
+   */
+  swing: number;
+  /**
+   * How the opponent's bot re-rated its own chances after seeing this move.
+   * Filled in once the next move is searched (see attachReactions).
+   */
+  reaction: { player: PlayerId; winPct: number; swing: number } | null;
+  /** The move shifted the opponent's estimate by KEY_MOMENT_POINTS or more. */
+  keyMoment: boolean;
+  /** Mover's own pieces the opponent can capture right after this move. */
+  piecesAtRisk: string[];
+  /** Opponent pieces the mover threatens to capture next turn. */
+  threats: string[];
+  materialAfter: { dark: { men: number; kings: number }; light: { men: number; kings: number } };
+}
+
+export interface MoveText {
+  /** Layer 1, always shown: one sentence on what happened. */
+  what: string;
+  /** Layer 2, on tap: why the move is allowed (rule ids give the full text). */
+  why: string;
+  /** Layer 3, key moments only: why it is a good (or bad) choice. */
+  smart: string | null;
+}
+
+/** Swing in Dark's win chance that marks a key moment (guess, to tune). */
+export const KEY_MOMENT_POINTS = 15;
+
+export function buildFactPacket(
+  before: CheckersState,
+  move: CheckersMove,
+  search: SearchResult<CheckersMove>,
+  /** The mover's own win estimate after their previous move (50 at the start). */
+  prevMoverWinPct: number,
+): FactPacket {
+  const n = before.options.boardSize;
+  const info = legalMovesInfo(before);
+  const after = applyMove(before, move);
+  const player = before.toMove;
+  const piece = before.board[move.from];
+  const chosen = search.candidates.find((c) => sameMove(c.move, move));
+  // A forced move is not searched, so it keeps the mover's previous estimate.
+  const winPct =
+    info.moves.length === 1 || !chosen ? prevMoverWinPct : Math.round(chosen.winRate * 100);
+  const darkWinPct = player === 0 ? winPct : 100 - winPct;
+  const swing = winPct - prevMoverWinPct;
+
+  // Threat detectors: what can each side capture right after the move?
+  const opponentReplies = legalMovesInfo(after);
+  const atRisk = new Set<string>();
+  for (const m of opponentReplies.moves) for (const c of m.captures) atRisk.add(squareName(c, n));
+  const threats = new Set<string>();
+  const ourNext = legalMovesInfo({ ...after, toMove: player });
+  for (const m of ourNext.moves) for (const c of m.captures) threats.add(squareName(c, n));
+
+  return {
+    ply: before.ply,
+    player,
+    notation: moveNotation(move, n),
+    pieceKind: isKing(piece) ? "king" : "man",
+    from: squareName(move.from, n),
+    to: squareName(move.path[move.path.length - 1], n),
+    via: move.path.slice(0, -1).map((s) => squareName(s, n)),
+    captured: move.captures.map((c) => ({
+      square: squareName(c, n),
+      kind: isKing(before.board[c]) ? "king" : "man",
+    })),
+    promotes: move.promotes,
+    ruleIds: moveRuleIds(before, move, info),
+    legalMoveCount: info.moves.length,
+    forcedCapture: info.forcedCapture && move.captures.length > 0,
+    longestApplied: info.longestApplied,
+    candidates: search.candidates.slice(0, 3).map((c) => ({
+      notation: moveNotation(c.move, n),
+      winRate: Math.round(c.winRate * 100),
+      visits: c.visits,
+    })),
+    winPct,
+    darkWinPct,
+    swing,
+    reaction: null,
+    keyMoment: false,
+    piecesAtRisk: [...atRisk].sort(),
+    threats: [...threats].sort(),
+    materialAfter: { dark: countPieces(after, 0), light: countPieces(after, 1) },
+  };
+}
+
+/**
+ * Marks key moments. A move is a key moment when the opponent, searching the
+ * position it created, rates its own chances very differently than it did
+ * before. Comparing each bot only with itself keeps two bots of different
+ * strength from looking like swings.
+ */
+export function attachReactions(packets: FactPacket[]): void {
+  for (let i = 0; i + 1 < packets.length; i++) {
+    const next = packets[i + 1];
+    if (next.legalMoveCount === 1) continue; // forced replies are not searched
+    packets[i].reaction = { player: next.player, winPct: next.winPct, swing: next.swing };
+    packets[i].keyMoment = Math.abs(next.swing) >= KEY_MOMENT_POINTS;
+  }
+}
+
+function sameMove(a: CheckersMove, b: CheckersMove): boolean {
+  return a.from === b.from && a.path.join() === b.path.join();
+}
+
+const COUNT_WORDS = ["", "", "double", "triple", "quadruple", "five-piece", "six-piece", "seven-piece", "eight-piece", "nine-piece"];
+
+function list(items: string[]): string {
+  if (items.length <= 1) return items.join("");
+  return items.slice(0, -1).join(", ") + " and " + items[items.length - 1];
+}
+
+/** Version 1 explanations: sentence templates filled only from the packet. */
+export function explainMove(p: FactPacket): MoveText {
+  const who = PLAYER_NAMES[p.player];
+  const foe = PLAYER_NAMES[1 - p.player];
+  let what: string;
+  if (p.captured.length === 0) {
+    what = `${who} moves a ${p.pieceKind} from ${p.from} to ${p.to}.`;
+  } else if (p.captured.length === 1) {
+    const c = p.captured[0];
+    what = `${who}'s ${p.pieceKind} jumps from ${p.from} to ${p.to}, capturing ${foe}'s ${c.kind} on ${c.square}.`;
+  } else {
+    const kind = COUNT_WORDS[p.captured.length] ?? `${p.captured.length}-piece`;
+    what = `${who}'s ${p.pieceKind} makes a ${kind} jump from ${p.from} to ${p.to} via ${list(p.via)}, capturing pieces on ${list(p.captured.map((c) => c.square))}.`;
+  }
+  if (p.promotes) what += ` It reaches the far row and is crowned king.`;
+
+  const whyParts: string[] = [];
+  if (p.captured.length === 0) {
+    whyParts.push(
+      p.pieceKind === "man"
+        ? "A man may step one square diagonally forward onto an empty square."
+        : "A king may move diagonally forward or backward onto empty squares.",
+    );
+  } else {
+    whyParts.push(`The ${foe} piece${p.captured.length > 1 ? "s were" : " was"} diagonally in reach with an empty square beyond, so the jump is legal.`);
+    if (p.captured.length > 1) whyParts.push("After each jump the same piece could jump again, so it continued in the same turn.");
+  }
+  if (p.forcedCapture) whyParts.push(`Captures are mandatory in this ruleset, and a jump was available, so ${who} had to capture.`);
+  if (p.longestApplied) whyParts.push("Shorter captures were not allowed, because the rules require taking the most pieces possible.");
+  if (p.legalMoveCount === 1) whyParts.push(`This was ${who}'s only legal move.`);
+  if (p.promotes) whyParts.push("Any man that ends its move on the far row becomes a king.");
+
+  let smart: string | null = null;
+  if (p.keyMoment || (p.legalMoveCount > 1 && p.captured.length > 0 && p.candidates.length > 1)) {
+    const parts: string[] = [];
+    const alt = p.legalMoveCount > 1 ? p.candidates.find((c) => c.notation !== p.notation) : undefined;
+    if (p.keyMoment && p.reaction) {
+      const other = PLAYER_NAMES[p.reaction.player];
+      const dir = p.reaction.swing < 0 ? "down" : "up";
+      parts.push(
+        `Key moment: after this move, ${other}'s bot rates its chance to win at ${p.reaction.winPct}%, ${dir} ${Math.abs(p.reaction.swing)} points from before.`,
+      );
+    }
+    if (alt) {
+      parts.push(`The bot rated this move at ${p.winPct}% to win, against ${alt.winRate}% for its next choice, ${alt.notation}.`);
+    }
+    if (p.threats.length > 0) parts.push(`It now threatens to capture on ${list(p.threats)}.`);
+    if (p.piecesAtRisk.length > 0) parts.push(`${foe} can now capture on ${list(p.piecesAtRisk)}.`);
+    smart = parts.length > 0 ? parts.join(" ") : null;
+  }
+
+  return { what, why: whyParts.join(" "), smart };
+}
+
+/**
+ * Guardrail: every square and percentage in the text must come from the
+ * packet. Template text always passes; this check exists for model-written
+ * text in version 2.
+ */
+export function checkTextAgainstPacket(text: string, p: FactPacket): string[] {
+  const allowedSquares = new Set<string>([
+    p.from,
+    p.to,
+    ...p.via,
+    ...p.captured.map((c) => c.square),
+    ...p.piecesAtRisk,
+    ...p.threats,
+    ...p.candidates.flatMap((c) => c.notation.split(/[-x]/)),
+  ]);
+  const allowedNumbers = new Set<string>([
+    String(p.winPct),
+    String(Math.abs(p.swing)),
+    ...(p.reaction ? [String(p.reaction.winPct), String(Math.abs(p.reaction.swing))] : []),
+    ...p.candidates.map((c) => String(c.winRate)),
+  ]);
+  const problems: string[] = [];
+  for (const sq of text.match(/\b[a-j](?:10|[1-9])\b/g) ?? []) {
+    if (!allowedSquares.has(sq)) problems.push(`square ${sq} is not in the facts`);
+  }
+  for (const pct of text.match(/\b\d+(?=%| points)/g) ?? []) {
+    if (!allowedNumbers.has(pct)) problems.push(`number ${pct} is not in the facts`);
+  }
+  return problems;
+}
