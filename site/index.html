@@ -17,13 +17,13 @@
       <nav class="toolbar" aria-label="Game">
         <div id="presets" class="presets" role="tablist" aria-label="Rules"></div>
         <select id="game-select" aria-label="Game"></select>
+        <button id="rules-btn" type="button" class="rules-btn" aria-controls="drawer" aria-expanded="false">Rules</button>
       </nav>
     </header>
 
     <main>
       <div class="intro">
         <h1>Checkers</h1>
-        <p id="preset-desc" class="preset-desc"></p>
         <p id="game-meta" class="game-meta"></p>
       </div>
 
@@ -81,6 +81,7 @@
                 <summary><span>Rules in play</span><span id="rules-count" class="count"></span></summary>
                 <p id="why" class="why"></p>
                 <div id="why-rules" class="rule-items"></div>
+                <button id="open-rules" type="button" class="link-btn">Open the full rulebook</button>
               </details>
             </div>
           </div>
@@ -95,27 +96,34 @@
             <ol id="movelist" class="movelist"></ol>
           </details>
 
-          <details id="advanced" class="panel">
-            <summary>House rules: flip single rules</summary>
-            <div id="switches" class="switches"></div>
-            <div class="custom-run">
-              <button id="custom-run" type="button" class="primary">Play a new game with these rules</button>
-              <span id="custom-status" class="muted"></span>
-            </div>
-            <p class="muted small">Played in your browser by the club bots, so it takes a moment.</p>
-          </details>
         </aside>
       </section>
 
-      <section class="rules" aria-label="Rules of this version">
-        <h2 id="rules-title" class="section-title">The rules</h2>
-        <div id="rules-list" class="rules-list"></div>
-      </section>
     </main>
 
-    <footer class="foot">
-      <p>Rules are summarized in our own words. Win chances are the bots' own estimates and can be wrong. Every sentence is built from the game engine's facts.</p>
-    </footer>
+    <div id="backdrop" class="backdrop" hidden></div>
+    <aside id="drawer" class="drawer" aria-label="Rules" aria-hidden="true">
+      <div class="drawer-head">
+        <h2 id="rules-title">The rules</h2>
+        <button id="drawer-close" type="button" class="drawer-close" aria-label="Close rules">✕</button>
+      </div>
+      <div class="drawer-body">
+        <p id="preset-desc" class="preset-desc"></p>
+        <div id="rules-list" class="rules-list"></div>
+
+        <section class="house">
+          <h3>House rules</h3>
+          <p class="drawer-note">Flip single rules and watch the bots play a new game with them.</p>
+          <div id="switches" class="switches"></div>
+          <div class="custom-run">
+            <button id="custom-run" type="button" class="primary">Play a new game with these rules</button>
+            <span id="custom-status" class="drawer-note"></span>
+          </div>
+        </section>
+
+        <p class="drawer-note foot-note">Rules are summarized in our own words. Win chances are the bots' own estimates and can be wrong. Every sentence is built from the game engine's facts.</p>
+      </div>
+    </aside>
     <script type="module" src="./src/main.ts"></script>
   </body>
 </html>

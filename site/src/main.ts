@@ -133,6 +133,7 @@ function runCustom() {
     worker.terminate();
     button.disabled = false;
     status.textContent = "Ready. The new game is on the board.";
+    setDrawer(false);
     view.presetId = "custom";
     view.options = options;
     view.replays = [msg.replay, ...view.replays.filter((r) => r.presetId === "custom")];
@@ -478,7 +479,7 @@ function nextKeyMoment() {
 
 function renderRules() {
   const preset = PRESETS.find((p) => p.id === view.presetId);
-  $("rules-title").textContent = `The rules: ${preset ? preset.name : "your house rules"}`;
+  $("rules-title").textContent = preset ? preset.name : "Your house rules";
   const box = $("rules-list");
   box.innerHTML = "";
   for (const rule of checkersRules(view.options)) {
@@ -500,8 +501,25 @@ $("btn-last").onclick = () => (stop(), show(Infinity));
 $("btn-play").onclick = play;
 $("btn-key").onclick = nextKeyMoment;
 $("custom-run").onclick = runCustom;
+
+// ---------- rules drawer ----------
+
+function setDrawer(open: boolean) {
+  const drawer = $("drawer");
+  drawer.classList.toggle("open", open);
+  drawer.setAttribute("aria-hidden", String(!open));
+  $("backdrop").hidden = !open;
+  $("rules-btn").setAttribute("aria-expanded", String(open));
+  if (open) $("drawer-close").focus();
+}
+$("rules-btn").onclick = () => setDrawer(!$("drawer").classList.contains("open"));
+$("open-rules").onclick = () => setDrawer(true);
+$("drawer-close").onclick = () => setDrawer(false);
+$("backdrop").onclick = () => setDrawer(false);
 $<HTMLInputElement>("scrub").oninput = (e) => (stop(), show(Number((e.target as HTMLInputElement).value)));
 document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") return setDrawer(false);
+  if ($("drawer").classList.contains("open")) return;
   const tag = (e.target as HTMLElement).tagName;
   if (tag === "INPUT" || tag === "SELECT" || tag === "SUMMARY") return;
   if (e.key === "ArrowRight") (stop(), stepForward(300));
@@ -534,5 +552,11 @@ function updateHash() {
     // Some embedded viewers block history changes; deep links are optional.
   }
 }
+
+// Match the players' seats and controls to the board's rendered width.
+const frame = document.querySelector<HTMLElement>(".board-frame")!;
+new ResizeObserver(() => {
+  document.querySelector<HTMLElement>(".table")!.style.setProperty("--bw", `${frame.offsetWidth}px`);
+}).observe(frame);
 
 start();
