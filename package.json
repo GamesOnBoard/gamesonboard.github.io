@@ -8,6 +8,7 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "simulate": "tsx scripts/simulate.ts",
+    "retext": "tsx scripts/retext.ts",
     "dev": "vite site",
     "build": "vite build site",
     "preview": "vite preview site"

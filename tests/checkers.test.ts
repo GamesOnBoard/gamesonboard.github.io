@@ -192,6 +192,12 @@ describe("fact-check guardrail", () => {
     });
     const p = replay.moves[0].packet;
     expect(checkTextAgainstPacket(replay.moves[0].text.what, p)).toEqual([]);
+    const { strategyTags } = await import("../src/games/checkers/explain");
+    for (const m of replay.moves) {
+      const tags = strategyTags(m.packet);
+      expect(tags.length).toBeGreaterThan(0);
+      for (const t of tags) expect(checkTextAgainstPacket(t.detail, m.packet)).toEqual([]);
+    }
     expect(checkTextAgainstPacket(`Dark moves to h8 with a 99% chance to win.`, p).length).toBeGreaterThan(0);
   });
 });

@@ -1,9 +1,21 @@
-import { applyMove, initialState, isKing, ownerOf, squareName, type CheckersState } from "../../src/games/checkers/engine";
+import {
+  applyMove,
+  countPieces,
+  initialState,
+  isKing,
+  ownerOf,
+  PLAYER_NAMES,
+  squareName,
+  type CheckersState,
+} from "../../src/games/checkers/engine";
+import { strategyTags } from "../../src/games/checkers/explain";
 import { PRESETS, SWITCHES, type CheckersOptions } from "../../src/games/checkers/options";
 import { checkersRules } from "../../src/games/checkers/rules-text";
 import type { Replay } from "../../src/games/checkers/simulate";
+import { botSvg, type Mood } from "./bots";
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 interface View {
   presetId: string;
@@ -13,6 +25,7 @@ interface View {
   positions: CheckersState[];
   step: number; // number of moves applied, 0..moves.length
   timer: number | null;
+  thinkToken: number;
 }
 
 const view: View = {
@@ -23,6 +36,7 @@ const view: View = {
   positions: [],
   step: 0,
   timer: null,
+  thinkToken: 0,
 };
 
 const bundleCache = new Map<string, Replay[]>();
@@ -49,14 +63,14 @@ function renderPresets() {
     const b = document.createElement("button");
     b.type = "button";
     b.role = "tab";
-    b.textContent = p.name;
+    b.textContent = p.name.replace(" (standard)", "");
     b.className = p.id === view.presetId ? "active" : "";
     b.setAttribute("aria-selected", String(p.id === view.presetId));
     b.onclick = () => selectPreset(p.id);
     box.appendChild(b);
   }
   const preset = PRESETS.find((p) => p.id === view.presetId);
-  $("preset-desc").textContent = preset ? preset.description : "Custom rules: your own mix of switches.";
+  $("preset-desc").textContent = preset ? preset.description : "House rules: your own mix of switches.";
 }
 
 function renderSwitches() {
@@ -69,10 +83,9 @@ function renderSwitches() {
     input.type = "checkbox";
     input.dataset.key = String(s.key);
     input.checked = s.key === "boardSize" ? view.options.boardSize === 10 : Boolean(view.options[s.key]);
-    const label = s.key === "boardSize" ? "10x10 board" : s.label;
-    row.innerHTML = `<span class="switch-name"></span><span class="switch-note muted"></span>`;
+    row.innerHTML = `<span class="toggle" aria-hidden="true"></span><span class="switch-name"></span><span class="switch-note"></span>`;
     row.prepend(input);
-    row.querySelector(".switch-name")!.textContent = label;
+    row.querySelector(".switch-name")!.textContent = s.key === "boardSize" ? "10x10 board" : s.label;
     row.querySelector(".switch-note")!.textContent = s.changes;
     box.appendChild(row);
   }
@@ -108,17 +121,17 @@ function runCustom() {
   const button = $<HTMLButtonElement>("custom-run");
   const status = $("custom-status");
   button.disabled = true;
-  status.textContent = "Bots are playing…";
+  status.textContent = "Shuffling up… the bots are playing";
   const worker = new Worker(new URL("./worker.ts", import.meta.url), { type: "module" });
   worker.onmessage = (e: MessageEvent) => {
     const msg = e.data as { type: "progress"; ply: number } | { type: "done"; replay: Replay };
     if (msg.type === "progress") {
-      status.textContent = `Bots are playing… move ${msg.ply}`;
+      status.textContent = `The bots are playing… move ${msg.ply}`;
       return;
     }
     worker.terminate();
     button.disabled = false;
-    status.textContent = "Done.";
+    status.textContent = "Ready. Scroll up to watch.";
     view.presetId = "custom";
     view.options = options;
     view.replays = [msg.replay, ...view.replays.filter((r) => r.presetId === "custom")];
@@ -156,7 +169,7 @@ function renderGameSelect() {
   view.replays.forEach((r, i) => {
     const opt = document.createElement("option");
     opt.value = String(i);
-    opt.textContent = `Game ${i + 1}: ${r.players[0].bot.name} (Dark) vs ${r.players[1].bot.name} (Light)`;
+    opt.textContent = `Game ${i + 1}: ${r.players[0].bot.name} vs ${r.players[1].bot.name}`;
     sel.appendChild(opt);
   });
   sel.onchange = () => selectReplay(view.replays[Number(sel.value)]);
@@ -175,23 +188,22 @@ function selectReplay(r: Replay | null) {
       view.positions.push(s);
     }
     $("game-meta").textContent = `${r.moves.length} moves · ${describeResult(r)} · ${r.keyMoments.length} key moments`;
-    $("label-top").textContent = `Light: ${r.players[1].bot.name}`;
-    $("label-bottom").textContent = `Dark: ${r.players[0].bot.name}`;
   } else {
     view.positions = [initialState(view.options)];
     $("game-meta").textContent = "";
-    $("label-top").textContent = "";
-    $("label-bottom").textContent = "";
+  }
+  for (const p of [0, 1] as const) {
+    $(`name-${p}`).textContent = `${PLAYER_NAMES[p]} pieces`;
+    $(`level-${p}`).textContent = r ? r.players[p].bot.name : "";
   }
   renderMoveList();
-  const scrub = $<HTMLInputElement>("scrub");
-  scrub.max = String(r ? r.moves.length : 0);
+  $<HTMLInputElement>("scrub").max = String(r ? r.moves.length : 0);
   show(0);
 }
 
-// ---------- board and explanation ----------
+// ---------- the table: board and bots ----------
 
-function renderBoard() {
+function renderBoard(animate: boolean) {
   const s = view.positions[view.step];
   const n = s.options.boardSize;
   const board = $("board");
@@ -201,6 +213,7 @@ function renderBoard() {
   const landed = new Set(move ? move.path : []);
   const captured = new Set(move ? move.captures : []);
   const prev = view.step > 0 ? view.positions[view.step - 1] : null;
+  const end = move ? move.path[move.path.length - 1] : -1;
   for (let sq = 0; sq < n * n; sq++) {
     const r = Math.floor(sq / n);
     const c = sq % n;
@@ -208,24 +221,29 @@ function renderBoard() {
     const dark = (r + c) % 2 === 1;
     cell.className = "sq " + (dark ? "dark" : "light");
     if (move && sq === move.from) cell.classList.add("from");
-    if (landed.has(sq)) cell.classList.add(sq === move!.path[move!.path.length - 1] ? "to" : "via");
+    if (landed.has(sq)) cell.classList.add(sq === end ? "to" : "via");
     if (dark) cell.title = squareName(sq, n);
     const piece = s.board[sq];
     if (piece !== 0) {
       const p = document.createElement("div");
       p.className = `piece ${ownerOf(piece) === 0 ? "p-dark" : "p-light"}${isKing(piece) ? " king" : ""}`;
-      if (isKing(piece)) p.textContent = "♔";
+      if (animate && sq === end && !reducedMotion) p.classList.add("land");
+      if (isKing(piece)) p.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18 L5 8 L9.5 12 L12 5 L14.5 12 L19 8 L21 18 Z"/></svg>`;
       cell.appendChild(p);
     } else if (captured.has(sq) && prev) {
       const ghost = document.createElement("div");
-      const was = prev.board[sq];
-      ghost.className = `piece ghost ${ownerOf(was) === 0 ? "p-dark" : "p-light"}`;
+      ghost.className = `piece ghost ${ownerOf(prev.board[sq]) === 0 ? "p-dark" : "p-light"}`;
       ghost.textContent = "✕";
       cell.appendChild(ghost);
     }
     if (c === 0) addCoord(cell, String(n - r), "rank");
     if (r === n - 1) addCoord(cell, "abcdefghij"[c], "file");
     board.appendChild(cell);
+  }
+  for (const p of [0, 1] as const) {
+    const left = countPieces(s, p);
+    const kings = left.kings ? `, ${left.kings} king${left.kings > 1 ? "s" : ""}` : "";
+    $(`left-${p}`).textContent = `${left.men + left.kings} pieces left${kings}`;
   }
 }
 
@@ -236,53 +254,149 @@ function addCoord(cell: HTMLElement, text: string, kind: string) {
   cell.appendChild(t);
 }
 
-function renderExplanation() {
+/** Each bot's latest estimate of its own chance to win, up to the current step. */
+function ownEstimate(player: 0 | 1): number {
   const r = view.replay;
-  const whyBox = $<HTMLDetailsElement>("why-box");
-  const smartBox = $("smart-box");
-  if (!r || view.step === 0) {
-    $("move-head").textContent = r ? "Start position" : "";
-    const first = (r?.options ?? view.options).firstPlayer === 0 ? "Dark" : "Light";
-    $("what").textContent = r
-      ? `The pieces are set up on the dark squares. ${first} moves first. Press ▶ or the right arrow key to step through the game.`
-      : "No game loaded. Try the Advanced panel to simulate one.";
-    whyBox.hidden = true;
-    smartBox.hidden = true;
-    setWinbar(50);
-    return;
+  if (!r) return 50;
+  for (let i = view.step - 1; i >= 0; i--) {
+    const p = r.moves[i].packet;
+    if (p.player === player) return p.winPct;
   }
-  const m = r.moves[view.step - 1];
-  const p = m.packet;
-  $("move-head").textContent = `Move ${view.step} of ${r.moves.length} · ${p.notation}${p.keyMoment ? " · ★ key moment" : ""}`;
-  $("what").textContent = m.text.what + (view.step === r.moves.length ? ` Game over. ${describeResult(r)}.` : "");
-  whyBox.hidden = false;
-  $("why").textContent = m.text.why;
-  const rules = checkersRules(r.options);
-  const ruleBox = $("why-rules");
-  ruleBox.innerHTML = "";
-  for (const id of p.ruleIds) {
-    const rule = rules.find((x) => x.id === id);
-    if (!rule) continue;
-    const div = document.createElement("div");
-    div.className = "rule-card";
-    div.innerHTML = `<strong></strong><p></p>`;
-    div.querySelector("strong")!.textContent = rule.title;
-    div.querySelector("p")!.textContent = rule.summary;
-    ruleBox.appendChild(div);
-  }
-  if (m.text.smart) {
-    smartBox.hidden = false;
-    smartBox.classList.toggle("key", p.keyMoment);
-    $("smart").textContent = m.text.smart;
-  } else {
-    smartBox.hidden = true;
-  }
-  setWinbar(p.darkWinPct);
+  return 50;
 }
 
-function setWinbar(darkPct: number) {
-  $("winbar-dark").style.width = `${darkPct}%`;
-  $("winbar-text").textContent = `Bot estimate: Dark ${darkPct}% · Light ${100 - darkPct}%`;
+function moodFor(player: 0 | 1): Mood {
+  const r = view.replay;
+  if (r && view.step === r.moves.length && r.moves.length > 0) {
+    if (r.result.winner === null) return "neutral";
+    return r.result.winner === player ? "win" : "sad";
+  }
+  const est = ownEstimate(player);
+  if (est >= 65) return "happy";
+  if (est <= 35) return "worried";
+  return "neutral";
+}
+
+/** The player whose move is shown (or who moves first at the start). */
+function currentMover(): 0 | 1 {
+  const r = view.replay;
+  if (!r || view.step === 0) return (r?.options ?? view.options).firstPlayer;
+  return r.moves[view.step - 1].packet.player;
+}
+
+function renderBots(thinker: 0 | 1 | null) {
+  const speaker = thinker ?? currentMover();
+  for (const p of [0, 1] as const) {
+    $(`bot-${p}`).innerHTML = botSvg(p, thinker === p ? "neutral" : moodFor(p), thinker === p);
+    $(`seat-${p}`).classList.toggle("active", speaker === p);
+  }
+}
+
+// ---------- the thought bubble ----------
+
+function placeBubble(player: 0 | 1) {
+  const bubble = $("bubble");
+  bubble.classList.toggle("from-top", player === 1);
+  bubble.classList.toggle("from-bottom", player === 0);
+}
+
+function renderBubble(animate: boolean) {
+  const r = view.replay;
+  const mover = currentMover();
+  placeBubble(mover);
+  $("thinking").hidden = true;
+  const body = $("bubble-body");
+  body.hidden = false;
+  if (animate && !reducedMotion) {
+    body.classList.remove("pop");
+    void body.offsetWidth;
+    body.classList.add("pop");
+  }
+  const rules = checkersRules(r?.options ?? view.options);
+  const ruleBox = $("why-rules");
+  const tagBox = $("tags");
+  const optBox = $("options");
+  ruleBox.innerHTML = "";
+  tagBox.innerHTML = "";
+  optBox.innerHTML = "";
+  $("bubble-key").hidden = true;
+
+  const addRule = (id: string) => {
+    const rule = rules.find((x) => x.id === id);
+    if (!rule) return;
+    const d = document.createElement("details");
+    d.className = "chip-rule";
+    d.innerHTML = `<summary></summary><p></p>`;
+    d.querySelector("summary")!.textContent = rule.title;
+    d.querySelector("p")!.textContent = rule.summary;
+    ruleBox.appendChild(d);
+  };
+
+  if (!r || view.step === 0) {
+    $("bubble-who").textContent = r ? `${r.players[mover].bot.name} · ${PLAYER_NAMES[mover]}` : "";
+    $("what").textContent = r
+      ? `Let's play! I have the ${PLAYER_NAMES[mover]} pieces, so I move first. Press Play or the right arrow to watch.`
+      : "No game loaded. Open House rules below to deal one.";
+    $("why").textContent = "The pieces start on the dark squares of the rows nearest each player.";
+    addRule("setup");
+    addRule("move.man");
+    $("smart").textContent = "";
+    $("part-strategy").hidden = true;
+    return;
+  }
+
+  const m = r.moves[view.step - 1];
+  const p = m.packet;
+  const last = view.step === r.moves.length;
+  $("bubble-who").textContent = `${r.players[p.player].bot.name} (${PLAYER_NAMES[p.player]}) · move ${view.step} of ${r.moves.length}`;
+  $("what").textContent = m.text.what + (last ? ` Game over: ${describeResult(r)}.` : "");
+  $("bubble-key").hidden = !p.keyMoment;
+  $("why").textContent = m.text.why;
+  for (const id of p.ruleIds) addRule(id);
+  if (last) addRule(r.result.ruleId);
+
+  $("part-strategy").hidden = false;
+  for (const t of strategyTags(p)) {
+    const span = document.createElement("span");
+    span.className = `tag tag-${t.id}`;
+    span.innerHTML = `<b></b><span></span>`;
+    span.querySelector("b")!.textContent = t.label;
+    span.querySelector("span")!.textContent = t.detail;
+    tagBox.appendChild(span);
+  }
+  $("smart").textContent = m.text.smart ?? "";
+  if (p.legalMoveCount > 1 && p.candidates.length > 1) {
+    const h = document.createElement("div");
+    h.className = "options-title";
+    h.textContent = "Moves I weighed, with my estimated chance to win";
+    optBox.appendChild(h);
+    for (const c of p.candidates) {
+      const row = document.createElement("div");
+      row.className = "opt" + (c.notation === p.notation ? " chosen" : "");
+      row.innerHTML = `<span class="opt-move"></span><span class="opt-bar"><i></i></span><span class="opt-pct"></span>`;
+      row.querySelector(".opt-move")!.textContent = c.notation + (c.notation === p.notation ? " ✓" : "");
+      (row.querySelector(".opt-bar i") as HTMLElement).style.width = `${c.winRate}%`;
+      row.querySelector(".opt-pct")!.textContent = `${c.winRate}%`;
+      optBox.appendChild(row);
+    }
+  }
+}
+
+function showThinking(player: 0 | 1) {
+  placeBubble(player);
+  $("bubble-body").hidden = true;
+  $("thinking").hidden = false;
+  renderBots(player);
+}
+
+// ---------- stepping ----------
+
+function renderMeter() {
+  const r = view.replay;
+  const dark = r && view.step > 0 ? r.moves[view.step - 1].packet.darkWinPct : 50;
+  $("meter-fill").style.width = `${dark}%`;
+  $("meter-0").textContent = `${PLAYER_NAMES[0]} ${dark}%`;
+  $("meter-1").textContent = `${100 - dark}% ${PLAYER_NAMES[1]}`;
 }
 
 function renderMoveList() {
@@ -294,37 +408,53 @@ function renderMoveList() {
     li.className = m.packet.player === 0 ? "mv-dark" : "mv-light";
     li.onclick = () => {
       stop();
-      show(i + 1);
+      show(i + 1, true);
     };
     ol.appendChild(li);
   });
 }
 
-function show(step: number) {
+function show(step: number, animate = false) {
+  view.thinkToken++;
   const max = view.replay ? view.replay.moves.length : 0;
   view.step = Math.max(0, Math.min(max, step));
   $<HTMLInputElement>("scrub").value = String(view.step);
-  renderBoard();
-  renderExplanation();
-  const items = $("movelist").children;
+  renderBoard(animate);
+  renderBots(null);
+  renderBubble(animate);
+  renderMeter();
+  const list = $("movelist");
+  const items = list.children;
   for (let i = 0; i < items.length; i++) items[i].classList.toggle("current", i === view.step - 1);
   // Scroll only the move list, never the page.
   const cur = items[view.step - 1] as HTMLElement | undefined;
-  const list = $("movelist");
   if (cur && (cur.offsetTop < list.scrollTop || cur.offsetTop > list.scrollTop + list.clientHeight - cur.offsetHeight)) {
     list.scrollTop = cur.offsetTop - list.clientHeight / 2;
   }
   updateHash();
 }
 
+/** Step forward one move, letting the mover "think" first. */
+function stepForward(thinkMs: number) {
+  const r = view.replay;
+  if (!r || view.step >= r.moves.length) return;
+  if (reducedMotion || thinkMs <= 0) return show(view.step + 1, true);
+  const token = ++view.thinkToken;
+  showThinking(r.moves[view.step].packet.player);
+  window.setTimeout(() => {
+    if (token === view.thinkToken) show(view.step + 1, true);
+  }, thinkMs);
+}
+
 function play() {
   if (view.timer !== null) return stop();
   if (view.replay && view.step >= view.replay.moves.length) show(0);
   $("btn-play").textContent = "⏸ Pause";
+  stepForward(700);
   view.timer = window.setInterval(() => {
     if (!view.replay || view.step >= view.replay.moves.length) return stop();
-    show(view.step + 1);
-  }, 1400);
+    stepForward(700);
+  }, 2800);
 }
 
 function stop() {
@@ -338,14 +468,14 @@ function nextKeyMoment() {
   const r = view.replay;
   if (!r) return;
   const next = r.keyMoments.find((ply) => ply + 1 > view.step);
-  show(next === undefined ? r.moves.length : next + 1);
+  show(next === undefined ? r.moves.length : next + 1, true);
 }
 
 // ---------- rules section ----------
 
 function renderRules() {
   const preset = PRESETS.find((p) => p.id === view.presetId);
-  $("rules-title").textContent = `The rules: ${preset ? preset.name : "custom switches"}`;
+  $("rules-title").textContent = `The rules: ${preset ? preset.name : "your house rules"}`;
   const box = $("rules-list");
   box.innerHTML = "";
   for (const rule of checkersRules(view.options)) {
@@ -362,15 +492,16 @@ function renderRules() {
 
 $("btn-first").onclick = () => (stop(), show(0));
 $("btn-prev").onclick = () => (stop(), show(view.step - 1));
-$("btn-next").onclick = () => (stop(), show(view.step + 1));
+$("btn-next").onclick = () => (stop(), stepForward(450));
 $("btn-last").onclick = () => (stop(), show(Infinity));
 $("btn-play").onclick = play;
 $("btn-key").onclick = nextKeyMoment;
 $("custom-run").onclick = runCustom;
 $<HTMLInputElement>("scrub").oninput = (e) => (stop(), show(Number((e.target as HTMLInputElement).value)));
 document.addEventListener("keydown", (e) => {
-  if ((e.target as HTMLElement).tagName === "INPUT" || (e.target as HTMLElement).tagName === "SELECT") return;
-  if (e.key === "ArrowRight") (stop(), show(view.step + 1));
+  const tag = (e.target as HTMLElement).tagName;
+  if (tag === "INPUT" || tag === "SELECT" || tag === "SUMMARY") return;
+  if (e.key === "ArrowRight") (stop(), stepForward(300));
   else if (e.key === "ArrowLeft") (stop(), show(view.step - 1));
   else if (e.key === " ") {
     e.preventDefault();

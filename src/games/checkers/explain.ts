@@ -204,8 +204,6 @@ export function explainMove(p: FactPacket): MoveText {
     if (alt) {
       parts.push(`The bot rated this move at ${p.winPct}% to win, against ${alt.winRate}% for its next choice, ${alt.notation}.`);
     }
-    if (p.threats.length > 0) parts.push(`It now threatens to capture on ${list(p.threats)}.`);
-    if (p.piecesAtRisk.length > 0) parts.push(`${foe} can now capture on ${list(p.piecesAtRisk)}.`);
     smart = parts.length > 0 ? parts.join(" ") : null;
   }
 
@@ -241,4 +239,36 @@ export function checkTextAgainstPacket(text: string, p: FactPacket): string[] {
     if (!allowedNumbers.has(pct)) problems.push(`number ${pct} is not in the facts`);
   }
   return problems;
+}
+
+export interface StrategyTag {
+  id: "only" | "multi" | "capture" | "king" | "threat" | "risk" | "quiet";
+  label: string;
+  detail: string;
+}
+
+/**
+ * Plain strategy labels for a move, each one read straight off the packet,
+ * so they can never claim more than the engine and search found.
+ */
+export function strategyTags(p: FactPacket): StrategyTag[] {
+  const foe = PLAYER_NAMES[1 - p.player];
+  const tags: StrategyTag[] = [];
+  if (p.legalMoveCount === 1) tags.push({ id: "only", label: "Only move", detail: "Every other move was against the rules, so there was nothing to choose." });
+  if (p.captured.length > 1) {
+    tags.push({ id: "multi", label: "Multi-jump", detail: `Takes ${p.captured.length} pieces in one turn.` });
+  } else if (p.captured.length === 1) {
+    tags.push({ id: "capture", label: "Win material", detail: `Removes ${foe}'s piece on ${p.captured[0].square}.` });
+  }
+  if (p.promotes) tags.push({ id: "king", label: "Crown a king", detail: "A king can move backward too, which makes it far stronger than a man." });
+  if (p.threats.length > 0) tags.push({ id: "threat", label: "Make a threat", detail: `Now attacks ${list(p.threats)}.` });
+  if (p.piecesAtRisk.length > 0) {
+    tags.push({
+      id: "risk",
+      label: p.captured.length > 0 ? "Trade" : "Offer a trade",
+      detail: `Leaves ${list(p.piecesAtRisk)} open to capture.${p.legalMoveCount > 1 ? " The bot still chose it over the alternatives." : ""}`,
+    });
+  }
+  if (tags.length === 0) tags.push({ id: "quiet", label: "Build up", detail: "A quiet move that improves the position without leaving anything open to capture." });
+  return tags;
 }
