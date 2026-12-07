@@ -62,3 +62,12 @@ export interface SwitchInfo<O> {
   /** Rule ids whose text this switch changes. */
   ruleIds: string[];
 }
+
+/** A game with dice: some steps are random rolls rather than a player's choice. */
+export interface ChanceEngine<S, M> extends GameEngine<S, M> {
+  /** True when the next step is a dice roll. */
+  needsRoll(state: S): boolean;
+  roll(state: S, rng: import("./rng").Rng): S;
+  /** Cheap, roughly sensible turn used inside rollouts (rolled dice required). */
+  quickTurn(state: S, rng: import("./rng").Rng): S;
+}

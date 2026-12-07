@@ -3,127 +3,129 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>OnBoard · Learn Checkers</title>
-    <meta name="claude:search" content="OnBoard teaches Checkers by letting you watch two bots play at a felt card table. A large wooden board sits in the center, the players sit above and below it, and each move appears in a commentary card with the strategy behind it and the rules it used tucked into expandable sections. Switch between English, International and casual rules, or flip single rules to watch a fresh game. Like a chess replay viewer with commentary." />
-    <meta name="description" content="Learn the rules and strategy of Checkers by watching two bots play, with every move explained." />
+    <title>OnBoard · Learn board games by watching bots play</title>
+    <meta name="claude:search" content="OnBoard's game library: board game boxes stand face-out on a walnut shelf in a dark green club room. Pick Checkers, Backgammon or Nine Men's Morris to watch two bots play a full game, with every move explained in plain language and the rules one click away. Ludo for game night is coming next." />
+    <meta name="description" content="Learn classic board games by watching two bots play, with every move explained. Checkers, Backgammon and Nine Men's Morris." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="./src/style.css" />
   </head>
-  <body>
+  <body class="library">
     <header class="top">
-      <div class="brand"><span class="logo" aria-hidden="true"></span>OnBoard</div>
-      <nav class="toolbar" aria-label="Game">
-        <div id="presets" class="presets" role="tablist" aria-label="Rules"></div>
-        <select id="game-select" aria-label="Game"></select>
-        <button id="rules-btn" type="button" class="rules-btn" aria-controls="drawer" aria-expanded="false">Rules</button>
-      </nav>
+      <a class="brand" href="./index.html"><span class="logo" aria-hidden="true"></span>OnBoard</a>
+      <p class="top-note">Watch the bots play. Learn the game. Then go play real people.</p>
     </header>
 
-    <main>
-      <div class="intro">
-        <h1>Checkers</h1>
-        <p id="game-meta" class="game-meta"></p>
+    <main class="lib">
+      <div class="lib-intro">
+        <h1>The game library</h1>
+        <p>Pick a box. Two bots play a full game at the table, and every move is explained: what happened, why the rules allow it, and why it was smart.</p>
       </div>
 
-      <section class="stage">
-        <div class="table">
-          <div class="seat" id="seat-1">
-            <div class="bot" id="bot-1" aria-hidden="true"></div>
-            <div class="plate">
-              <strong id="name-1"></strong>
-              <span id="level-1" class="level"></span>
+      <section class="shelf" aria-label="Games">
+        <ul class="boxes">
+          <li>
+            <a class="box box-checkers" href="./checkers.html">
+              <span class="box-top">
+                <span class="box-kicker">Draughts family</span>
+                <span class="box-title">Checkers</span>
+              </span>
+              <svg class="box-art" viewBox="0 0 200 150" aria-hidden="true">
+                <defs>
+                  <pattern id="ck" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#e8d8b9"/><rect width="20" height="20" fill="#74512f"/><rect x="20" y="20" width="20" height="20" fill="#74512f"/></pattern>
+                </defs>
+                <g transform="translate(100 82) rotate(-14) skewX(10) translate(-80 -60)">
+                  <rect width="160" height="120" fill="url(#ck)" rx="2"/>
+                  <circle cx="30" cy="10" r="8" class="art-dark"/><circle cx="70" cy="50" r="8" class="art-dark"/><circle cx="110" cy="90" r="8" class="art-light"/>
+                  <circle cx="130" cy="30" r="8" class="art-light"/><circle cx="50" cy="90" r="8" class="art-dark"/><circle cx="150" cy="110" r="8" class="art-light"/>
+                </g>
+              </svg>
+              <span class="box-foot">
+                <span>2 players</span><span class="dot">·</span><span>Easy to learn</span>
+              </span>
+              <span class="box-cta">Watch the bots play →</span>
+            </a>
+            <p class="box-blurb">Jump and capture on the dark squares. Three rule sets, from English to International.</p>
+          </li>
+          <li>
+            <a class="box box-backgammon" href="./backgammon.html">
+              <span class="box-top">
+                <span class="box-kicker">Race game with dice</span>
+                <span class="box-title">Backgammon</span>
+              </span>
+              <svg class="box-art" viewBox="0 0 200 150" aria-hidden="true">
+                <rect x="14" y="14" width="172" height="122" rx="4" fill="#1d4a3b"/>
+                <g fill="#e8d8b9">
+                  <polygon points="18,18 32,18 25,66"/><polygon points="46,18 60,18 53,66"/><polygon points="74,18 88,18 81,66"/>
+                  <polygon points="112,132 126,132 119,84"/><polygon points="140,132 154,132 147,84"/><polygon points="168,132 182,132 175,84"/>
+                </g>
+                <g fill="#74512f">
+                  <polygon points="32,18 46,18 39,66"/><polygon points="60,18 74,18 67,66"/>
+                  <polygon points="126,132 140,132 133,84"/><polygon points="154,132 168,132 161,84"/>
+                  <polygon points="18,132 32,132 25,84"/><polygon points="46,132 60,132 53,84"/><polygon points="74,132 88,132 81,84"/>
+                </g>
+                <rect x="94" y="14" width="12" height="122" fill="#3b2412"/>
+                <circle cx="25" cy="25" r="6.5" class="art-dark"/><circle cx="25" cy="38" r="6.5" class="art-dark"/>
+                <circle cx="161" cy="125" r="6.5" class="art-light"/><circle cx="161" cy="112" r="6.5" class="art-light"/><circle cx="147" cy="125" r="6.5" class="art-light"/>
+                <g transform="translate(122 46) rotate(-12)"><rect width="24" height="24" rx="5" fill="#f6f1e7"/><circle cx="7" cy="7" r="2.4" fill="#22262b"/><circle cx="17" cy="17" r="2.4" fill="#22262b"/><circle cx="12" cy="12" r="2.4" fill="#22262b"/></g>
+                <g transform="translate(152 52) rotate(16)"><rect width="24" height="24" rx="5" fill="#f6f1e7"/><circle cx="7" cy="7" r="2.4" fill="#22262b"/><circle cx="17" cy="7" r="2.4" fill="#22262b"/><circle cx="7" cy="17" r="2.4" fill="#22262b"/><circle cx="17" cy="17" r="2.4" fill="#22262b"/></g>
+              </svg>
+              <span class="box-foot">
+                <span>2 players</span><span class="dot">·</span><span>Dice and odds</span>
+              </span>
+              <span class="box-cta">Watch the bots play →</span>
+            </a>
+            <p class="box-blurb">The deepest game here: hitting, the bar, building primes and reading the odds of every roll.</p>
+          </li>
+          <li>
+            <a class="box box-morris" href="./morris.html">
+              <span class="box-top">
+                <span class="box-kicker">Ancient strategy</span>
+                <span class="box-title">Nine Men's Morris</span>
+              </span>
+              <svg class="box-art" viewBox="0 0 200 150" aria-hidden="true">
+                <g fill="none" stroke="#e8d8b9" stroke-width="3">
+                  <rect x="40" y="10" width="120" height="120"/><rect x="65" y="35" width="70" height="70"/><rect x="88" y="58" width="24" height="24"/>
+                  <path d="M100 10 V58 M100 82 V130 M40 70 H88 M112 70 H160"/>
+                </g>
+                <circle cx="40" cy="10" r="8" class="art-dark"/><circle cx="100" cy="10" r="8" class="art-dark"/><circle cx="160" cy="10" r="8" class="art-dark"/>
+                <circle cx="65" cy="105" r="8" class="art-light"/><circle cx="135" cy="70" r="8" class="art-light"/><circle cx="112" cy="82" r="8" class="art-light"/>
+                <path d="M30 10 H170" stroke="#e5484d" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
+              </svg>
+              <span class="box-foot">
+                <span>2 players</span><span class="dot">·</span><span>Easy to learn</span>
+              </span>
+              <span class="box-cta">Watch the bots play →</span>
+            </a>
+            <p class="box-blurb">Place, slide, then fly. Make three in a row to take a piece. Played for over two thousand years.</p>
+          </li>
+          <li class="soon">
+            <div class="box box-ludo" aria-disabled="true">
+              <span class="box-top">
+                <span class="box-kicker">Game night</span>
+                <span class="box-title">Ludo</span>
+              </span>
+              <svg class="box-art" viewBox="0 0 200 150" aria-hidden="true">
+                <g transform="translate(55 10)">
+                  <rect width="90" height="130" fill="none"/>
+                  <rect x="0" y="0" width="40" height="40" rx="4" fill="#b8423f"/><rect x="50" y="0" width="40" height="40" rx="4" fill="#2f6f8f"/>
+                  <rect x="0" y="90" width="40" height="40" rx="4" fill="#c9a23a"/><rect x="50" y="90" width="40" height="40" rx="4" fill="#3d7a52"/>
+                  <rect x="40" y="0" width="10" height="130" fill="#e8d8b9"/><rect x="0" y="45" width="90" height="40" fill="#e8d8b9"/>
+                  <polygon points="45,55 55,65 45,75 35,65" fill="#22262b"/>
+                </g>
+              </svg>
+              <span class="box-foot"><span>2 to 4 players</span><span class="dot">·</span><span>Dice</span></span>
+              <span class="box-cta soon-cta">Coming next</span>
             </div>
-            <span class="pieces-left" id="left-1"></span>
-          </div>
-
-          <div class="board-frame">
-            <div id="board" class="board" aria-label="Board"></div>
-          </div>
-
-          <div class="seat" id="seat-0">
-            <div class="bot" id="bot-0" aria-hidden="true"></div>
-            <div class="plate">
-              <strong id="name-0"></strong>
-              <span id="level-0" class="level"></span>
-            </div>
-            <span class="pieces-left" id="left-0"></span>
-          </div>
-
-          <div class="controls">
-            <button id="btn-first" type="button" title="Start" aria-label="Start">⏮</button>
-            <button id="btn-prev" type="button" title="Previous move (←)" aria-label="Previous move">◀</button>
-            <button id="btn-play" type="button" class="primary" title="Play / pause (space)">▶ Play</button>
-            <button id="btn-next" type="button" title="Next move (→)" aria-label="Next move">▶</button>
-            <button id="btn-last" type="button" title="End" aria-label="End">⏭</button>
-            <button id="btn-key" type="button" class="key" title="Jump to the next key moment">Next key moment</button>
-          </div>
-          <input id="scrub" type="range" min="0" max="0" value="0" aria-label="Move" />
-        </div>
-
-        <aside class="side">
-          <div id="bubble" class="bubble" aria-live="polite">
-            <div class="thinking" id="thinking" hidden><span></span><span></span><span></span></div>
-            <div id="bubble-body">
-              <div class="bubble-head">
-                <span id="bubble-who" class="who"></span>
-                <span id="bubble-key" class="key-badge" hidden>Key moment</span>
-              </div>
-              <p id="what" class="what"></p>
-              <div class="part" id="part-strategy">
-                <h2>Strategy</h2>
-                <div id="tags" class="tags"></div>
-                <p id="smart" class="smart"></p>
-                <div id="options" class="options"></div>
-              </div>
-              <details class="rules-in-play" id="rules-in-play">
-                <summary><span>Rules in play</span><span id="rules-count" class="count"></span></summary>
-                <p id="why" class="why"></p>
-                <div id="why-rules" class="rule-items"></div>
-                <button id="open-rules" type="button" class="link-btn">Open the full rulebook</button>
-              </details>
-            </div>
-          </div>
-
-          <div class="meter" aria-label="Who is ahead, by the bots' estimates">
-            <div class="meter-labels"><span id="meter-0"></span><span>Bots' estimate</span><span id="meter-1"></span></div>
-            <div class="meter-track"><div id="meter-fill" class="meter-fill"></div></div>
-          </div>
-
-          <details class="panel">
-            <summary>All moves</summary>
-            <ol id="movelist" class="movelist"></ol>
-          </details>
-
-        </aside>
+            <p class="box-blurb">The family race game: roll, move your four pieces home, and send rivals back to start.</p>
+          </li>
+        </ul>
+        <div class="plank" aria-hidden="true"></div>
       </section>
 
+      <p class="lib-foot">Every game here is a public-domain classic. Rules are summarized in our own words, all art is original, and nothing runs on a server: the bots played these games ahead of time.</p>
     </main>
-
-    <div id="backdrop" class="backdrop" hidden></div>
-    <aside id="drawer" class="drawer" aria-label="Rules" aria-hidden="true">
-      <div class="drawer-head">
-        <h2 id="rules-title">The rules</h2>
-        <button id="drawer-close" type="button" class="drawer-close" aria-label="Close rules">✕</button>
-      </div>
-      <div class="drawer-body">
-        <p id="preset-desc" class="preset-desc"></p>
-        <div id="rules-list" class="rules-list"></div>
-
-        <section class="house">
-          <h3>House rules</h3>
-          <p class="drawer-note">Flip single rules and watch the bots play a new game with them.</p>
-          <div id="switches" class="switches"></div>
-          <div class="custom-run">
-            <button id="custom-run" type="button" class="primary">Play a new game with these rules</button>
-            <span id="custom-status" class="drawer-note"></span>
-          </div>
-        </section>
-
-        <p class="drawer-note foot-note">Rules are summarized in our own words. Win chances are the bots' own estimates and can be wrong. Every sentence is built from the game engine's facts.</p>
-      </div>
-    </aside>
-    <script type="module" src="./src/main.ts"></script>
+    <script type="module" src="./src/library.ts"></script>
   </body>
 </html>

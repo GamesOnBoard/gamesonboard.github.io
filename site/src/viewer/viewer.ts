@@ -1,28 +1,31 @@
-import {
-  applyMove,
-  countPieces,
-  initialState,
-  isKing,
-  ownerOf,
-  PLAYER_NAMES,
-  squareName,
-  type CheckersState,
-} from "../../src/games/checkers/engine";
-import { strategyTags } from "../../src/games/checkers/explain";
-import { PRESETS, SWITCHES, type CheckersOptions } from "../../src/games/checkers/options";
-import { checkersRules } from "../../src/games/checkers/rules-text";
-import type { Replay } from "../../src/games/checkers/simulate";
-import { botSvg, type Mood } from "./bots";
+import { botSvg, type Mood } from "../bots";
+import { mountShell } from "./shell";
+import type { GameAdapter, ViewerReplay } from "./types";
 
+/**
+ * The shared replay viewer: a felt table with the board in the middle, the two
+ * bots above and below it, a commentary card beside it and the rules in a
+ * right-side drawer. Each game plugs in through a GameAdapter.
+ */
+export function startViewer<O, S, R extends ViewerReplay<O>>(game: GameAdapter<O, S, R>): void {
+mountShell(game.title);
+document.documentElement.style.setProperty("--aspect", String(game.aspect));
+document.body.dataset.game = game.id;
+const PRESETS = game.presets;
+const SWITCHES = game.switches;
+const PLAYER_NAMES = game.playerNames;
+type Replay = R;
+type GameState = S;
+type Options = O;
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 interface View {
   presetId: string;
-  options: CheckersOptions;
+  options: Options;
   replays: Replay[];
   replay: Replay | null;
-  positions: CheckersState[];
+  positions: GameState[];
   step: number; // number of moves applied, 0..moves.length
   timer: number | null;
   thinkToken: number;
@@ -44,7 +47,7 @@ const bundleCache = new Map<string, Replay[]>();
 async function loadBundle(presetId: string): Promise<Replay[]> {
   if (bundleCache.has(presetId)) return bundleCache.get(presetId)!;
   try {
-    const res = await fetch(`./replays/checkers/${presetId}.json`);
+    const res = await fetch(`./replays/${game.id}/${presetId}.json`);
     if (!res.ok) throw new Error(String(res.status));
     const data = (await res.json()) as { replays: Replay[] };
     bundleCache.set(presetId, data.replays);
@@ -63,7 +66,7 @@ function renderPresets() {
     const b = document.createElement("button");
     b.type = "button";
     b.role = "tab";
-    b.textContent = p.name.split(" ")[0].replace("Casual", "Casual");
+    b.textContent = game.presetLabels[p.id] ?? p.name;
     b.title = p.name;
     b.className = p.id === view.presetId ? "active" : "";
     b.setAttribute("aria-selected", String(p.id === view.presetId));
@@ -83,23 +86,20 @@ function renderSwitches() {
     const input = document.createElement("input");
     input.type = "checkbox";
     input.dataset.key = String(s.key);
-    input.checked = s.key === "boardSize" ? view.options.boardSize === 10 : Boolean(view.options[s.key]);
+    input.checked = game.switchOn(view.options, s.key);
     row.innerHTML = `<span class="toggle" aria-hidden="true"></span><span class="switch-name"></span><span class="switch-note"></span>`;
     row.prepend(input);
-    row.querySelector(".switch-name")!.textContent = s.key === "boardSize" ? "10x10 board" : s.label;
+    row.querySelector(".switch-name")!.textContent = s.label;
     row.querySelector(".switch-note")!.textContent = s.changes;
     box.appendChild(row);
   }
 }
 
-function optionsFromSwitches(): CheckersOptions {
-  const o: CheckersOptions = { ...view.options };
+function optionsFromSwitches(): Options {
+  let o: Options = { ...view.options };
   for (const input of $("switches").querySelectorAll<HTMLInputElement>("input")) {
-    const key = input.dataset.key as keyof CheckersOptions;
-    if (key === "boardSize") o.boardSize = input.checked ? 10 : 8;
-    else (o as unknown as Record<string, boolean>)[key] = input.checked;
+    o = game.withSwitch(o, input.dataset.key as keyof Options, input.checked);
   }
-  o.firstPlayer = o.boardSize === 10 ? 1 : 0;
   return o;
 }
 
@@ -123,7 +123,7 @@ function runCustom() {
   const status = $("custom-status");
   button.disabled = true;
   status.textContent = "The bots are playing…";
-  const worker = new Worker(new URL("./worker.ts", import.meta.url), { type: "module" });
+  const worker = game.makeWorker();
   worker.onmessage = (e: MessageEvent) => {
     const msg = e.data as { type: "progress"; ply: number } | { type: "done"; replay: Replay };
     if (msg.type === "progress") {
@@ -183,15 +183,15 @@ function selectReplay(r: Replay | null) {
   view.positions = [];
   view.step = 0;
   if (r) {
-    let s = initialState(r.options);
+    let s = game.initial(r, r.options);
     view.positions.push(s);
-    for (const m of r.moves) {
-      s = applyMove(s, m);
+    r.moves.forEach((m, i) => {
+      s = game.apply(s, m, i, r);
       view.positions.push(s);
-    }
+    });
     $("game-meta").textContent = `${r.moves.length} moves · ${describeResult(r)} · ${r.keyMoments.length} key moments`;
   } else {
-    view.positions = [initialState(view.options)];
+    view.positions = [game.initial(null, view.options)];
     $("game-meta").textContent = "";
   }
   for (const p of [0, 1] as const) {
@@ -207,53 +207,15 @@ function selectReplay(r: Replay | null) {
 
 function renderBoard(animate: boolean) {
   const s = view.positions[view.step];
-  const n = s.options.boardSize;
-  const board = $("board");
-  board.style.setProperty("--n", String(n));
-  board.innerHTML = "";
-  const move = view.step > 0 && view.replay ? view.replay.moves[view.step - 1] : null;
-  const landed = new Set(move ? move.path : []);
-  const captured = new Set(move ? move.captures : []);
-  const prev = view.step > 0 ? view.positions[view.step - 1] : null;
-  const end = move ? move.path[move.path.length - 1] : -1;
-  for (let sq = 0; sq < n * n; sq++) {
-    const r = Math.floor(sq / n);
-    const c = sq % n;
-    const cell = document.createElement("div");
-    const dark = (r + c) % 2 === 1;
-    cell.className = "sq " + (dark ? "dark" : "light");
-    if (move && sq === move.from) cell.classList.add("from");
-    if (landed.has(sq)) cell.classList.add(sq === end ? "to" : "via");
-    if (dark) cell.title = squareName(sq, n);
-    const piece = s.board[sq];
-    if (piece !== 0) {
-      const p = document.createElement("div");
-      p.className = `piece ${ownerOf(piece) === 0 ? "p-dark" : "p-light"}${isKing(piece) ? " king" : ""}`;
-      if (animate && sq === end && !reducedMotion) p.classList.add("land");
-      if (isKing(piece)) p.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18 L5 8 L9.5 12 L12 5 L14.5 12 L19 8 L21 18 Z"/></svg>`;
-      cell.appendChild(p);
-    } else if (captured.has(sq) && prev) {
-      const ghost = document.createElement("div");
-      ghost.className = `piece ghost ${ownerOf(prev.board[sq]) === 0 ? "p-dark" : "p-light"}`;
-      ghost.textContent = "✕";
-      cell.appendChild(ghost);
-    }
-    if (c === 0) addCoord(cell, String(n - r), "rank");
-    if (r === n - 1) addCoord(cell, "abcdefghij"[c], "file");
-    board.appendChild(cell);
-  }
-  for (const p of [0, 1] as const) {
-    const left = countPieces(s, p);
-    const kings = left.kings ? `, ${left.kings} king${left.kings > 1 ? "s" : ""}` : "";
-    $(`left-${p}`).textContent = `${left.men + left.kings} pieces${kings}`;
-  }
-}
-
-function addCoord(cell: HTMLElement, text: string, kind: string) {
-  const t = document.createElement("span");
-  t.className = `coord ${kind}`;
-  t.textContent = text;
-  cell.appendChild(t);
+  game.renderBoard($("board"), {
+    state: s,
+    prev: view.step > 0 ? view.positions[view.step - 1] : null,
+    replay: view.replay,
+    step: view.step,
+    animate,
+    reducedMotion,
+  });
+  for (const p of [0, 1] as const) $(`left-${p}`).textContent = game.piecesLabel(s, p);
 }
 
 /** Each bot's latest estimate of its own chance to win, up to the current step. */
@@ -282,7 +244,7 @@ function moodFor(player: 0 | 1): Mood {
 /** The player whose move is shown (or who moves first at the start). */
 function currentMover(): 0 | 1 {
   const r = view.replay;
-  if (!r || view.step === 0) return (r?.options ?? view.options).firstPlayer;
+  if (!r || view.step === 0) return game.firstMover(r, r?.options ?? view.options);
   return r.moves[view.step - 1].packet.player;
 }
 
@@ -314,7 +276,7 @@ function renderBubble(animate: boolean) {
     void body.offsetWidth;
     body.classList.add("pop");
   }
-  const rules = checkersRules(r?.options ?? view.options);
+  const rules = game.rules(r?.options ?? view.options);
   const ruleBox = $("why-rules");
   const tagBox = $("tags");
   const optBox = $("options");
@@ -337,13 +299,11 @@ function renderBubble(animate: boolean) {
   };
 
   if (!r || view.step === 0) {
+    const start = game.startText(r, r?.options ?? view.options);
     $("bubble-who").textContent = r ? `${r.players[mover].bot.name} · ${PLAYER_NAMES[mover]}` : "";
-    $("what").textContent = r
-      ? `I play ${PLAYER_NAMES[mover]}, so I move first. Press Play or the right arrow key to follow the game.`
-      : "No game loaded. Open House rules to start one.";
-    $("why").textContent = "The pieces start on the dark squares of the rows nearest each player.";
-    addRule("setup");
-    addRule("move.man");
+    $("what").textContent = r ? start.what : "No game loaded. Open House rules to start one.";
+    $("why").textContent = start.why;
+    for (const id of start.ruleIds) addRule(id);
     $("smart").textContent = "";
     $("part-strategy").hidden = true;
     return;
@@ -360,7 +320,7 @@ function renderBubble(animate: boolean) {
   if (last) addRule(r.result.ruleId);
 
   $("part-strategy").hidden = false;
-  for (const t of strategyTags(p)) {
+  for (const t of game.strategyTags(p)) {
     const span = document.createElement("span");
     span.className = `tag tag-${t.id}`;
     span.innerHTML = `<b></b><span></span>`;
@@ -397,7 +357,7 @@ function showThinking(player: 0 | 1) {
 
 function renderMeter() {
   const r = view.replay;
-  const dark = r && view.step > 0 ? r.moves[view.step - 1].packet.darkWinPct : 50;
+  const dark = r && view.step > 0 ? r.moves[view.step - 1].packet.p0WinPct : 50;
   $("meter-fill").style.width = `${dark}%`;
   $("meter-0").textContent = `${PLAYER_NAMES[0]} ${dark}%`;
   $("meter-1").textContent = `${PLAYER_NAMES[1]} ${100 - dark}%`;
@@ -482,7 +442,7 @@ function renderRules() {
   $("rules-title").textContent = preset ? preset.name : "Your house rules";
   const box = $("rules-list");
   box.innerHTML = "";
-  for (const rule of checkersRules(view.options)) {
+  for (const rule of game.rules(view.options)) {
     const d = document.createElement("details");
     d.className = "rule-acc";
     d.innerHTML = `<summary></summary><p></p>`;
@@ -553,10 +513,29 @@ function updateHash() {
   }
 }
 
-// Match the players' seats and controls to the board's rendered width.
+// Fit the board into the space between the seats on desktop (any aspect ratio),
+// then match the players' seats and slider to the board's width.
 const frame = document.querySelector<HTMLElement>(".board-frame")!;
-new ResizeObserver(() => {
-  document.querySelector<HTMLElement>(".table")!.style.setProperty("--bw", `${frame.offsetWidth}px`);
-}).observe(frame);
+const table = document.querySelector<HTMLElement>(".table")!;
+const oneScreen = window.matchMedia("(min-width: 961px) and (min-height: 640px)");
+function fitBoard() {
+  if (oneScreen.matches) {
+    const gap = parseFloat(getComputedStyle(table).rowGap) || 0;
+    let other = 0;
+    for (const el of Array.from(table.children) as HTMLElement[]) if (el !== frame) other += el.offsetHeight + gap;
+    const h = Math.max(200, table.clientHeight - other);
+    const w = Math.min(table.clientWidth, h * game.aspect);
+    frame.style.width = `${w}px`;
+    frame.style.height = `${w / game.aspect}px`;
+  } else {
+    frame.style.width = "";
+    frame.style.height = "";
+  }
+  table.style.setProperty("--bw", `${frame.offsetWidth}px`);
+}
+new ResizeObserver(fitBoard).observe(table);
+oneScreen.addEventListener("change", fitBoard);
 
+if (game.meterLabel) $("meter-label").textContent = game.meterLabel;
 start();
+}

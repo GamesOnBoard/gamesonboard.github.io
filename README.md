@@ -4,24 +4,26 @@ Learn a board game by watching bots play it, one explained move at a time. Then 
 
 OnBoard is a learn-only website. Bots play complete games offline, every move gets a plain-language explanation built from the rules engine's facts, and the site serves those replays as static files. There is no playing against bots, no accounts and no server, so it costs nothing to run.
 
-The first game is **Checkers**, with three rule presets:
+The home page is a game library: box covers on a shelf. Each box opens that game's viewer.
 
-| Preset | Board | Key rules |
+| Game | Presets | What it teaches |
 | --- | --- | --- |
-| English draughts (default) | 8x8 | Captures mandatory, men capture forward only, kings move one square |
-| International draughts | 10x10 | Flying kings, men capture backward, must take the longest capture, Light moves first |
-| Casual | 8x8 | English rules, but captures are optional |
+| **Checkers** | English (default), International, Casual | Jumps, forced captures, crowning kings |
+| **Backgammon** | Standard without the doubling cube (default), Short game (3 checkers each), Casual (free dice) | Dice, hitting, the bar, making points, primes, bearing off, pip counts and the exact odds of being hit |
+| **Nine Men's Morris** | Nine men's (default), Twelve men's (diagonals), No flying | Placing, sliding and flying, mills, threats and blocks |
 
-Single rule switches can also be flipped in the viewer's Advanced panel; that game is then simulated in the visitor's browser.
+Single rule switches can be flipped in each viewer's rules drawer; that game is then simulated in the visitor's browser. Ludo (game night, up to 4 players) is next.
 
 ## How it works
 
-1. **Rules engine** (`src/games/checkers/engine.ts`) decides what is legal. Each game implements the small shared interface in `src/core/game.ts`.
-2. **Bots** (`src/bots/mcts.ts`) pick moves with Monte Carlo tree search. Skill comes from the search budget (beginner, club, expert). Search also records each candidate move's estimated win rate.
-3. **Fact packets and explanations** (`src/games/checkers/explain.ts`): code gathers the facts about each move (rules used, forced captures, candidates and win rates, threats, key moments), and sentence templates turn them into three layers: *what happened*, *why it is allowed*, and *why it matters* at key moments. A guardrail rejects any text naming a square or number that is not in the facts. No AI model is used in version 1.
-4. **Rule text** (`src/games/checkers/rules-text.ts`) is our own paraphrase, keyed by rule id, so official wording can replace it later.
-5. **Simulation** (`scripts/simulate.ts`) plays bot-vs-bot games and writes replay bundles to `site/public/replays/checkers/`.
-6. **Viewer** (`site/`) is a static page that steps through replays.
+Every game is a package in `src/games/<game>/` with the same parts: `engine.ts`, `options.ts` (presets and switches), `rules-text.ts`, `explain.ts` and `simulate.ts`.
+
+1. **Rules engine** decides what is legal. Each game implements the small shared interface in `src/core/game.ts`; dice games add the chance steps (`ChanceEngine`).
+2. **Bots**: Checkers and Morris use Monte Carlo tree search (`src/bots/mcts.ts`); skill comes from the search budget. Backgammon uses a lookahead bot (`src/bots/lookahead.ts`) that scores each play, then averages over all 21 possible replies of the dice and the opponent's best answer. Both record each candidate move's estimated win rate.
+3. **Fact packets and explanations** (`src/games/<game>/explain.ts`, shared parts in `src/core/packet.ts`): code gathers the facts about each move (rules used, forced captures, candidates and win rates, threats, key moments), and sentence templates turn them into three layers: *what happened*, *why it is allowed*, and *why it matters* at key moments. A guardrail rejects any text naming a square or number that is not in the facts. No AI model is used in version 1.
+4. **Rule text** (`rules-text.ts`) is our own paraphrase, keyed by rule id, so official wording can replace it later.
+5. **Simulation** (`scripts/simulate.ts`) plays bot-vs-bot games and writes replay bundles to `site/public/replays/<game>/`.
+6. **Site** (`site/`): `index.html` is the library; each game page (`checkers.html`, `backgammon.html`, `morris.html`) runs the shared viewer (`site/src/viewer/`) with a small per-game adapter (`site/src/games/`) that draws the board.
 
 ## Commands
 
@@ -29,8 +31,10 @@ Single rule switches can also be flipped in the viewer's Advanced panel; that ga
 npm install
 npm test                 # rules, bot and explanation tests
 npm run dev              # viewer at http://localhost:5173
-npm run simulate         # regenerate the sample replays (a few minutes)
-npm run simulate -- --preset english --games 20 --matchups expert-expert,expert-club
+npm run simulate         # regenerate the sample replays for every game (a few minutes)
+npm run simulate -- --game backgammon --games 4
+npm run simulate -- --game checkers --preset english --games 20 --matchups expert-expert,expert-club
+npm run retext           # re-render explanation text from stored facts
 npm run build            # static site in dist/
 ```
 
@@ -42,7 +46,7 @@ Long simulation batches are meant to run on your own computer, ideally overnight
 
 ## Guesses to tune
 
-Bot budgets, the material weights in the bot's position estimate, the 15-point key-moment threshold and the draw rule for quiet moves are first guesses.
+Bot budgets, the weights in each game's position estimate, the 15-point key-moment threshold, the draw rules for quiet moves (Checkers, Morris) and the twelve men's morris "full board is a draw" rule are first guesses. Backgammon win chances are rough estimates from a hand-written evaluation, not a trained network.
 
 ## Licensing
 

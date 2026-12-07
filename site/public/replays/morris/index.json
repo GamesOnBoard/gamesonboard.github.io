@@ -1,0 +1,233 @@
+[
+ {
+  "presetId": "nine",
+  "replays": [
+   {
+    "id": "nine-1001",
+    "dark": "Club bot",
+    "light": "Beginner bot",
+    "moves": 39,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Light has only 2 pieces left"
+    },
+    "keyMoments": 4
+   },
+   {
+    "id": "nine-1002",
+    "dark": "Club bot",
+    "light": "Beginner bot",
+    "moves": 31,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Light has only 2 pieces left"
+    },
+    "keyMoments": 5
+   },
+   {
+    "id": "nine-1003",
+    "dark": "Club bot",
+    "light": "Club bot",
+    "moves": 31,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Light has only 2 pieces left"
+    },
+    "keyMoments": 5
+   },
+   {
+    "id": "nine-1004",
+    "dark": "Club bot",
+    "light": "Club bot",
+    "moves": 32,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "Dark has only 2 pieces left"
+    },
+    "keyMoments": 1
+   },
+   {
+    "id": "nine-1005",
+    "dark": "Expert bot",
+    "light": "Club bot",
+    "moves": 18,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "Dark is blocked and cannot move"
+    },
+    "keyMoments": 1
+   },
+   {
+    "id": "nine-1006",
+    "dark": "Expert bot",
+    "light": "Club bot",
+    "moves": 41,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Light has only 2 pieces left"
+    },
+    "keyMoments": 2
+   }
+  ]
+ },
+ {
+  "presetId": "twelve",
+  "replays": [
+   {
+    "id": "twelve-1001",
+    "dark": "Club bot",
+    "light": "Beginner bot",
+    "moves": 49,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Light has only 2 pieces left"
+    },
+    "keyMoments": 4
+   },
+   {
+    "id": "twelve-1002",
+    "dark": "Club bot",
+    "light": "Beginner bot",
+    "moves": 25,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Light is blocked and cannot move"
+    },
+    "keyMoments": 3
+   },
+   {
+    "id": "twelve-1003",
+    "dark": "Club bot",
+    "light": "Club bot",
+    "moves": 40,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "Dark has only 2 pieces left"
+    },
+    "keyMoments": 7
+   },
+   {
+    "id": "twelve-1004",
+    "dark": "Club bot",
+    "light": "Club bot",
+    "moves": 34,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "Dark has only 2 pieces left"
+    },
+    "keyMoments": 2
+   },
+   {
+    "id": "twelve-1005",
+    "dark": "Expert bot",
+    "light": "Club bot",
+    "moves": 41,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Light has only 2 pieces left"
+    },
+    "keyMoments": 1
+   },
+   {
+    "id": "twelve-1006",
+    "dark": "Expert bot",
+    "light": "Club bot",
+    "moves": 54,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "Dark has only 2 pieces left"
+    },
+    "keyMoments": 2
+   }
+  ]
+ },
+ {
+  "presetId": "strict",
+  "replays": [
+   {
+    "id": "strict-1001",
+    "dark": "Club bot",
+    "light": "Beginner bot",
+    "moves": 29,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Light has only 2 pieces left"
+    },
+    "keyMoments": 2
+   },
+   {
+    "id": "strict-1002",
+    "dark": "Club bot",
+    "light": "Beginner bot",
+    "moves": 29,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Light has only 2 pieces left"
+    },
+    "keyMoments": 3
+   },
+   {
+    "id": "strict-1003",
+    "dark": "Club bot",
+    "light": "Club bot",
+    "moves": 47,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Light has only 2 pieces left"
+    },
+    "keyMoments": 5
+   },
+   {
+    "id": "strict-1004",
+    "dark": "Club bot",
+    "light": "Club bot",
+    "moves": 39,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Light has only 2 pieces left"
+    },
+    "keyMoments": 6
+   },
+   {
+    "id": "strict-1005",
+    "dark": "Expert bot",
+    "light": "Club bot",
+    "moves": 35,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Light has only 2 pieces left"
+    },
+    "keyMoments": 2
+   },
+   {
+    "id": "strict-1006",
+    "dark": "Expert bot",
+    "light": "Club bot",
+    "moves": 32,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "Dark has only 2 pieces left"
+    },
+    "keyMoments": 0
+   }
+  ]
+ }
+]

@@ -1,8 +1,20 @@
+import { resolve } from "node:path";
 import { defineConfig } from "vite";
 
 // Relative base so the built site works on GitHub Pages or Cloudflare Pages
-// under any path.
+// under any path. One HTML page per game, plus the library at index.html.
 export default defineConfig({
   base: "./",
-  build: { outDir: "../dist", emptyOutDir: true },
+  build: {
+    outDir: "../dist",
+    emptyOutDir: true,
+    rollupOptions: {
+      input: {
+        index: resolve(__dirname, "index.html"),
+        checkers: resolve(__dirname, "checkers.html"),
+        backgammon: resolve(__dirname, "backgammon.html"),
+        morris: resolve(__dirname, "morris.html"),
+      },
+    },
+  },
 });
