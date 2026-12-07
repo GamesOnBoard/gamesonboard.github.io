@@ -38,8 +38,8 @@ export interface FactPacket {
   candidates: Array<{ notation: string; winRate: number; visits: number }>;
   /** Mover's estimated chance to win after this move, 0..100. */
   winPct: number;
-  /** Dark's estimated chance to win after this move, 0..100, for the swing chart. */
-  darkWinPct: number;
+  /** Dark's (player 0's) estimated chance to win after this move, 0..100, for the swing chart. */
+  p0WinPct: number;
   /**
    * Change in the mover's own estimate since their previous move, in points.
    * Compared with the same bot's earlier estimate, so two bots of different
@@ -88,7 +88,7 @@ export function buildFactPacket(
   // A forced move is not searched, so it keeps the mover's previous estimate.
   const winPct =
     info.moves.length === 1 || !chosen ? prevMoverWinPct : Math.round(chosen.winRate * 100);
-  const darkWinPct = player === 0 ? winPct : 100 - winPct;
+  const p0WinPct = player === 0 ? winPct : 100 - winPct;
   const swing = winPct - prevMoverWinPct;
 
   // Threat detectors: what can each side capture right after the move?
@@ -122,7 +122,7 @@ export function buildFactPacket(
       visits: c.visits,
     })),
     winPct,
-    darkWinPct,
+    p0WinPct,
     swing,
     reaction: null,
     keyMoment: false,

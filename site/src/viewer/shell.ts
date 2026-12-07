@@ -1,0 +1,100 @@
+/** The viewer's page markup, shared by every game page. */
+export function mountShell(title: string): void {
+  document.body.innerHTML = `
+    <header class="top">
+      <a class="brand" href="./index.html" title="Back to the game library"><span class="logo" aria-hidden="true"></span>OnBoard</a>
+      <nav class="toolbar" aria-label="Game">
+        <a class="shelf-link" href="./index.html">All games</a>
+        <div id="presets" class="presets" role="tablist" aria-label="Rules"></div>
+        <select id="game-select" aria-label="Game"></select>
+        <button id="rules-btn" type="button" class="rules-btn" aria-controls="drawer" aria-expanded="false">Rules</button>
+      </nav>
+    </header>
+
+    <main>
+      <div class="intro">
+        <h1 id="title"></h1>
+        <p id="game-meta" class="game-meta"></p>
+      </div>
+
+      <section class="stage">
+        <div class="table">
+          <div class="seat-row" id="seats-top"></div>
+
+          <div class="board-frame">
+            <div id="board" class="board" aria-label="Board"></div>
+          </div>
+
+          <div class="seat-row" id="seats-bottom"></div>
+
+          <div class="controls">
+            <button id="btn-first" type="button" title="Start" aria-label="Start">⏮</button>
+            <button id="btn-prev" type="button" title="Previous move (←)" aria-label="Previous move">◀</button>
+            <button id="btn-play" type="button" class="primary" title="Play / pause (space)">▶ Play</button>
+            <button id="btn-next" type="button" title="Next move (→)" aria-label="Next move">▶</button>
+            <button id="btn-last" type="button" title="End" aria-label="End">⏭</button>
+            <button id="btn-key" type="button" class="key" title="Jump to the next key moment">Next key moment</button>
+          </div>
+          <input id="scrub" type="range" min="0" max="0" value="0" aria-label="Move" />
+        </div>
+
+        <aside class="side">
+          <div id="bubble" class="bubble" aria-live="polite">
+            <div class="thinking" id="thinking" hidden><span></span><span></span><span></span></div>
+            <div id="bubble-body">
+              <div class="bubble-head">
+                <span id="bubble-who" class="who"></span>
+                <span id="bubble-key" class="key-badge" hidden>Key moment</span>
+              </div>
+              <p id="what" class="what"></p>
+              <div class="part" id="part-strategy">
+                <h2>Strategy</h2>
+                <div id="tags" class="tags"></div>
+                <p id="smart" class="smart"></p>
+                <div id="options" class="options"></div>
+              </div>
+              <details class="rules-in-play" id="rules-in-play">
+                <summary><span>Rules in play</span><span id="rules-count" class="count"></span></summary>
+                <p id="why" class="why"></p>
+                <div id="why-rules" class="rule-items"></div>
+                <button id="open-rules" type="button" class="link-btn">Open the full rulebook</button>
+              </details>
+            </div>
+          </div>
+
+          <div class="meter" aria-label="Who is ahead, by the bots' estimates">
+            <div class="meter-labels" id="meter-labels"></div>
+            <div class="meter-track" id="meter-track"></div>
+          </div>
+
+          <details class="panel">
+            <summary>All moves</summary>
+            <ol id="movelist" class="movelist"></ol>
+          </details>
+        </aside>
+      </section>
+    </main>
+
+    <div id="backdrop" class="backdrop" hidden></div>
+    <aside id="drawer" class="drawer" aria-label="Rules" aria-hidden="true">
+      <div class="drawer-head">
+        <h2 id="rules-title">The rules</h2>
+        <button id="drawer-close" type="button" class="drawer-close" aria-label="Close rules">✕</button>
+      </div>
+      <div class="drawer-body">
+        <p id="preset-desc" class="preset-desc"></p>
+        <div id="rules-list" class="rules-list"></div>
+        <section class="house">
+          <h3>House rules</h3>
+          <p class="drawer-note">Flip single rules and watch the bots play a new game with them.</p>
+          <div id="switches" class="switches"></div>
+          <div class="custom-run">
+            <button id="custom-run" type="button" class="primary">Play a new game with these rules</button>
+            <span id="custom-status" class="drawer-note"></span>
+          </div>
+        </section>
+        <p class="drawer-note foot-note">Rules are summarized in our own words. Win chances are the bots' own estimates and can be wrong. Every sentence is built from the game engine's facts.</p>
+      </div>
+    </aside>`;
+  document.getElementById("title")!.textContent = title;
+}

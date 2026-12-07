@@ -1,10 +1,9 @@
 /// <reference lib="webworker" />
-import { BOT_LEVELS } from "../../src/bots/mcts";
-import { simulateGame } from "../../src/games/checkers/simulate";
-import type { CheckersOptions } from "../../src/games/checkers/options";
+import { BOT_LEVELS, simulateGame } from "../../../src/games/morris/simulate";
+import type { MorrisOptions } from "../../../src/games/morris/options";
 
 // Plays one custom-rules game in the visitor's browser, off the main thread.
-self.onmessage = (e: MessageEvent<{ options: CheckersOptions; seed: number }>) => {
+self.onmessage = (e: MessageEvent<{ options: MorrisOptions; seed: number }>) => {
   const { options, seed } = e.data;
   const replay = simulateGame({
     presetId: "custom",

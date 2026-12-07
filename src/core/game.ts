@@ -9,8 +9,8 @@
 export type PlayerId = 0 | 1;
 
 export interface GameResult {
-  /** Winning player, or null for a draw. */
-  winner: PlayerId | null;
+  /** Winning player (0-based seat), or null for a draw. */
+  winner: number | null;
   /** The rule that ended the game, keyed into the game's rule text. */
   ruleId: string;
   /** Short plain-language reason, e.g. "Light has no pieces left". */
@@ -61,4 +61,13 @@ export interface SwitchInfo<O> {
   changes: string;
   /** Rule ids whose text this switch changes. */
   ruleIds: string[];
+}
+
+/** A game with dice: some steps are random rolls rather than a player's choice. */
+export interface ChanceEngine<S, M> extends GameEngine<S, M> {
+  /** True when the next step is a dice roll. */
+  needsRoll(state: S): boolean;
+  roll(state: S, rng: import("./rng").Rng): S;
+  /** Cheap, roughly sensible turn used inside rollouts (rolled dice required). */
+  quickTurn(state: S, rng: import("./rng").Rng): S;
 }
