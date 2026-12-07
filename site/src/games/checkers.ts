@@ -39,7 +39,7 @@ export const checkers: GameAdapter<CheckersOptions, CheckersState, Replay> = {
   }),
   aspect: 1,
   piecesLabel(s, p) {
-    const left = countPieces(s, p);
+    const left = countPieces(s, p as 0 | 1);
     const kings = left.kings ? `, ${left.kings} king${left.kings > 1 ? "s" : ""}` : "";
     return `${left.men + left.kings} pieces${kings}`;
   },

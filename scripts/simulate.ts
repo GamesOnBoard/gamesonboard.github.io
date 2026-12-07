@@ -13,6 +13,7 @@ import type { BotLevel } from "../src/bots/mcts";
 import * as checkers from "./games/checkers";
 import * as backgammon from "./games/backgammon";
 import * as morris from "./games/morris";
+import * as ludo from "./games/ludo";
 
 export interface GameScript {
   id: string;
@@ -21,8 +22,8 @@ export interface GameScript {
   defaultMatchups: string;
   simulate(args: { presetId: string; options: unknown; dark: BotLevel; light: BotLevel; seed: number }): {
     moves: unknown[];
-    players: [{ side: string; bot: BotLevel }, { side: string; bot: BotLevel }];
-    result: { winner: 0 | 1 | null; reason: string };
+    players: Array<{ side: string; bot: BotLevel }>;
+    result: { winner: number | null; reason: string };
     keyMoments: number[];
     id: string;
   };
@@ -32,6 +33,7 @@ const GAMES: Record<string, GameScript> = {
   checkers: checkers.script,
   backgammon: backgammon.script,
   morris: morris.script,
+  ludo: ludo.script,
 };
 
 const args = new Map<string, string>();
@@ -65,7 +67,7 @@ for (const game of games) {
         replays.push(replay);
         const secs = ((Date.now() - t0) / 1000).toFixed(1);
         console.log(
-          `${game.id}/${preset.id} #${seed} ${dark.name} vs ${light.name}: ${replay.moves.length} moves, ` +
+          `${game.id}/${preset.id} #${seed} ${replay.players.map((x) => x.bot.name).join(" vs ")}: ${replay.moves.length} moves, ` +
             `${replay.result.winner === null ? "draw" : replay.players[replay.result.winner].side + " wins"} (${secs}s)`,
         );
       }
@@ -84,8 +86,7 @@ for (const game of games) {
         presetId: p.id,
         replays: bundle.replays.map((r) => ({
           id: r.id,
-          dark: r.players[0].bot.name,
-          light: r.players[1].bot.name,
+          players: r.players.map((x) => `${x.side}: ${x.bot.name}`),
           moves: r.moves.length,
           result: r.result,
           keyMoments: r.keyMoments.length,

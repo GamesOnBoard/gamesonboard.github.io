@@ -11,9 +11,10 @@ import type { MoveText } from "../src/core/packet";
 import * as checkers from "../src/games/checkers/explain";
 import * as backgammon from "../src/games/backgammon/explain";
 import * as morris from "../src/games/morris/explain";
+import * as ludo from "../src/games/ludo/explain";
 
 type Explainer = { explainMove(p: never): MoveText; checkTextAgainstPacket(t: string, p: never): string[] };
-const GAMES: Record<string, Explainer> = { checkers, backgammon, morris } as unknown as Record<string, Explainer>;
+const GAMES: Record<string, Explainer> = { checkers, backgammon, morris, ludo } as unknown as Record<string, Explainer>;
 
 const only = process.argv[2];
 for (const [id, ex] of Object.entries(GAMES)) {

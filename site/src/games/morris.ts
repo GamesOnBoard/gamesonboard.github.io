@@ -44,7 +44,7 @@ export const morris: GameAdapter<MorrisOptions, MorrisState, MorrisReplay> = {
   aspect: 1,
   piecesLabel(s, p) {
     const hand = s.inHand[p];
-    return `${onBoard(s, p)} on board${hand ? ` · ${hand} in hand` : ""}`;
+    return `${onBoard(s, p as 0 | 1)} on board${hand ? ` · ${hand} in hand` : ""}`;
   },
   renderBoard(el, v) {
     const s = v.state;

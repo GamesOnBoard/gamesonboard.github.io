@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>OnBoard · Learn board games by watching bots play</title>
-    <meta name="claude:search" content="OnBoard's game library: board game boxes stand face-out on a walnut shelf in a dark green club room. Pick Checkers, Backgammon or Nine Men's Morris to watch two bots play a full game, with every move explained in plain language and the rules one click away. Ludo for game night is coming next." />
-    <meta name="description" content="Learn classic board games by watching two bots play, with every move explained. Checkers, Backgammon and Nine Men's Morris." />
+    <meta name="claude:search" content="OnBoard's game library: board game boxes stand face-out on a walnut shelf in a dark green club room. Pick Checkers, Backgammon, Nine Men's Morris or Ludo to watch bots play a full game, with every move explained in plain language and the rules one click away." />
+    <meta name="description" content="Learn classic board games by watching bots play, with every move explained. Checkers, Backgammon, Nine Men's Morris and Ludo." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -20,7 +20,7 @@
     <main class="lib">
       <div class="lib-intro">
         <h1>The game library</h1>
-        <p>Pick a box. Two bots play a full game at the table, and every move is explained: what happened, why the rules allow it, and why it was smart.</p>
+        <p>Pick a box. The bots play a full game at the table, and every move is explained: what happened, why the rules allow it, and why it was smart.</p>
       </div>
 
       <section class="shelf" aria-label="Games">
@@ -100,25 +100,29 @@
             </a>
             <p class="box-blurb">Place, slide, then fly. Make three in a row to take a piece. Played for over two thousand years.</p>
           </li>
-          <li class="soon">
-            <div class="box box-ludo" aria-disabled="true">
+          <li>
+            <a class="box box-ludo" href="./ludo.html">
               <span class="box-top">
                 <span class="box-kicker">Game night</span>
                 <span class="box-title">Ludo</span>
               </span>
               <svg class="box-art" viewBox="0 0 200 150" aria-hidden="true">
-                <g transform="translate(55 10)">
-                  <rect width="90" height="130" fill="none"/>
-                  <rect x="0" y="0" width="40" height="40" rx="4" fill="#b8423f"/><rect x="50" y="0" width="40" height="40" rx="4" fill="#2f6f8f"/>
-                  <rect x="0" y="90" width="40" height="40" rx="4" fill="#c9a23a"/><rect x="50" y="90" width="40" height="40" rx="4" fill="#3d7a52"/>
-                  <rect x="40" y="0" width="10" height="130" fill="#e8d8b9"/><rect x="0" y="45" width="90" height="40" fill="#e8d8b9"/>
-                  <polygon points="45,55 55,65 45,75 35,65" fill="#22262b"/>
+                <g transform="translate(40 4)">
+                  <rect x="0" y="0" width="120" height="142" rx="4" fill="#e8d8b9"/>
+                  <rect x="0" y="0" width="48" height="56" fill="#3d7a52"/><rect x="72" y="0" width="48" height="56" fill="#c9a23a"/>
+                  <rect x="0" y="86" width="48" height="56" fill="#b8423f"/><rect x="72" y="86" width="48" height="56" fill="#2f6f8f"/>
+                  <circle cx="24" cy="28" r="13" fill="#e8d8b9"/><circle cx="96" cy="28" r="13" fill="#e8d8b9"/><circle cx="24" cy="114" r="13" fill="#e8d8b9"/><circle cx="96" cy="114" r="13" fill="#e8d8b9"/>
+                  <polygon points="48,56 72,56 60,71" fill="#c9a23a"/><polygon points="48,86 72,86 60,71" fill="#b8423f"/>
+                  <polygon points="48,56 48,86 60,71" fill="#3d7a52"/><polygon points="72,56 72,86 60,71" fill="#2f6f8f"/>
+                  <circle cx="24" cy="28" r="7" fill="#3d7a52" stroke="#f6f1e7" stroke-width="2"/><circle cx="60" cy="40" r="7" fill="#b8423f" stroke="#f6f1e7" stroke-width="2"/>
+                  <circle cx="96" cy="78" r="7" fill="#c9a23a" stroke="#f6f1e7" stroke-width="2"/><circle cx="96" cy="114" r="7" fill="#2f6f8f" stroke="#f6f1e7" stroke-width="2"/>
                 </g>
+                <g transform="translate(150 98) rotate(14)"><rect width="26" height="26" rx="5" fill="#f6f1e7"/><circle cx="7" cy="7" r="2.5" fill="#22262b"/><circle cx="19" cy="7" r="2.5" fill="#22262b"/><circle cx="7" cy="13" r="2.5" fill="#22262b"/><circle cx="19" cy="13" r="2.5" fill="#22262b"/><circle cx="7" cy="19" r="2.5" fill="#22262b"/><circle cx="19" cy="19" r="2.5" fill="#22262b"/></g>
               </svg>
               <span class="box-foot"><span>2 to 4 players</span><span class="dot">·</span><span>Dice</span></span>
-              <span class="box-cta soon-cta">Coming next</span>
-            </div>
-            <p class="box-blurb">The family race game: roll, move your four pieces home, and send rivals back to start.</p>
+              <span class="box-cta">Watch the bots play →</span>
+            </a>
+            <p class="box-blurb">The family race game: roll a 6 to get out, race your four tokens home, and send rivals back to start.</p>
           </li>
         </ul>
         <div class="plank" aria-hidden="true"></div>

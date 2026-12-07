@@ -19,21 +19,13 @@ export function mountShell(title: string): void {
 
       <section class="stage">
         <div class="table">
-          <div class="seat" id="seat-1">
-            <div class="bot" id="bot-1" aria-hidden="true"></div>
-            <div class="plate"><strong id="name-1"></strong><span id="level-1" class="level"></span></div>
-            <span class="pieces-left" id="left-1"></span>
-          </div>
+          <div class="seat-row" id="seats-top"></div>
 
           <div class="board-frame">
             <div id="board" class="board" aria-label="Board"></div>
           </div>
 
-          <div class="seat" id="seat-0">
-            <div class="bot" id="bot-0" aria-hidden="true"></div>
-            <div class="plate"><strong id="name-0"></strong><span id="level-0" class="level"></span></div>
-            <span class="pieces-left" id="left-0"></span>
-          </div>
+          <div class="seat-row" id="seats-bottom"></div>
 
           <div class="controls">
             <button id="btn-first" type="button" title="Start" aria-label="Start">⏮</button>
@@ -71,8 +63,8 @@ export function mountShell(title: string): void {
           </div>
 
           <div class="meter" aria-label="Who is ahead, by the bots' estimates">
-            <div class="meter-labels"><span id="meter-0"></span><span id="meter-label">Bots' estimate</span><span id="meter-1"></span></div>
-            <div class="meter-track"><div id="meter-fill" class="meter-fill"></div></div>
+            <div class="meter-labels" id="meter-labels"></div>
+            <div class="meter-track" id="meter-track"></div>
           </div>
 
           <details class="panel">

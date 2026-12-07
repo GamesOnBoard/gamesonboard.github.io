@@ -14,6 +14,7 @@ export default defineConfig({
         checkers: resolve(__dirname, "checkers.html"),
         backgammon: resolve(__dirname, "backgammon.html"),
         morris: resolve(__dirname, "morris.html"),
+        ludo: resolve(__dirname, "ludo.html"),
       },
     },
   },

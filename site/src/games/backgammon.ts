@@ -77,7 +77,7 @@ export const backgammon: GameAdapter<BackgammonOptions, BackgammonState, Backgam
   rules: backgammonRules,
   initial(r, o) {
     if (!r || r.moves.length === 0) return initialState(o, 0, null);
-    return initialState(o, r.moves[0].packet.player, r.moves[0].dice);
+    return initialState(o, r.moves[0].packet.player as 0 | 1, r.moves[0].dice);
   },
   apply(s, m, i, r) {
     const next = applyMove({ ...s, dice: m.dice }, { dice: m.dice, steps: m.steps });
@@ -99,13 +99,13 @@ export const backgammon: GameAdapter<BackgammonOptions, BackgammonState, Backgam
   aspect: W / H,
   meterLabel: "Bots' estimate",
   piecesLabel(s, p) {
-    return `${pipCount(s, p)} pips to go · ${s.off[p]} off`;
+    return `${pipCount(s, p as 0 | 1)} pips to go · ${s.off[p]} off`;
   },
   renderBoard(el, v) {
     const s = v.state;
     const r = v.replay;
     const move = r && v.step > 0 ? r.moves[v.step - 1] : null;
-    const mover: 0 | 1 = move ? move.packet.player : r && r.moves.length ? r.moves[0].packet.player : 0;
+    const mover = (move ? move.packet.player : r && r.moves.length ? r.moves[0].packet.player : 0) as 0 | 1;
     const dice = move ? move.dice : r && r.moves.length ? r.moves[0].dice : null;
     // Points the last move touched, in absolute numbers.
     const absOf = (k: number) => (mover === 0 ? k : 25 - k);

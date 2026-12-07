@@ -11,19 +11,20 @@ The home page is a game library: box covers on a shelf. Each box opens that game
 | **Checkers** | English (default), International, Casual | Jumps, forced captures, crowning kings |
 | **Backgammon** | Standard without the doubling cube (default), Short game (3 checkers each), Casual (free dice) | Dice, hitting, the bar, making points, primes, bearing off, pip counts and the exact odds of being hit |
 | **Nine Men's Morris** | Nine men's (default), Twelve men's (diagonals), No flying | Placing, sliding and flying, mills, threats and blocks |
+| **Ludo** (game night) | Classic 4 players (default), Two players, Blocks | Getting out on a 6, captures, safe squares, blocks, racing home |
 
-Single rule switches can be flipped in each viewer's rules drawer; that game is then simulated in the visitor's browser. Ludo (game night, up to 4 players) is next.
+Single rule switches can be flipped in each viewer's rules drawer; that game is then simulated in the visitor's browser.
 
 ## How it works
 
 Every game is a package in `src/games/<game>/` with the same parts: `engine.ts`, `options.ts` (presets and switches), `rules-text.ts`, `explain.ts` and `simulate.ts`.
 
 1. **Rules engine** decides what is legal. Each game implements the small shared interface in `src/core/game.ts`; dice games add the chance steps (`ChanceEngine`).
-2. **Bots**: Checkers and Morris use Monte Carlo tree search (`src/bots/mcts.ts`); skill comes from the search budget. Backgammon uses a lookahead bot (`src/bots/lookahead.ts`) that scores each play, then averages over all 21 possible replies of the dice and the opponent's best answer. Both record each candidate move's estimated win rate.
+2. **Bots**: Checkers and Morris use Monte Carlo tree search (`src/bots/mcts.ts`); skill comes from the search budget. Ludo's bots judge each play by progress and safety and look one roll ahead (`src/games/ludo/bot.ts`). Backgammon uses a lookahead bot (`src/bots/lookahead.ts`) that scores each play, then averages over all 21 possible replies of the dice and the opponent's best answer. Both record each candidate move's estimated win rate.
 3. **Fact packets and explanations** (`src/games/<game>/explain.ts`, shared parts in `src/core/packet.ts`): code gathers the facts about each move (rules used, forced captures, candidates and win rates, threats, key moments), and sentence templates turn them into three layers: *what happened*, *why it is allowed*, and *why it matters* at key moments. A guardrail rejects any text naming a square or number that is not in the facts. No AI model is used in version 1.
 4. **Rule text** (`rules-text.ts`) is our own paraphrase, keyed by rule id, so official wording can replace it later.
 5. **Simulation** (`scripts/simulate.ts`) plays bot-vs-bot games and writes replay bundles to `site/public/replays/<game>/`.
-6. **Site** (`site/`): `index.html` is the library; each game page (`checkers.html`, `backgammon.html`, `morris.html`) runs the shared viewer (`site/src/viewer/`) with a small per-game adapter (`site/src/games/`) that draws the board.
+6. **Site** (`site/`): `index.html` is the library; each game page (`checkers.html`, `backgammon.html`, `morris.html`, `ludo.html`) runs the shared viewer (`site/src/viewer/`) with a small per-game adapter (`site/src/games/`) that draws the board.
 
 ## Commands
 

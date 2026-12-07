@@ -157,6 +157,15 @@ function describeResult(r: Replay): string {
   return `${r.players[r.result.winner].side} wins: ${r.result.reason}`;
 }
 
+/** "Expert bot vs Club bot", or "2 Expert bots, 2 Club bots" for more than two players. */
+function matchup(r: Replay): string {
+  const names = (game.seats ? game.seats(r.options) : [0, 1]).map((p) => r.players[p].bot.name);
+  if (names.length === 2) return `${names[0]} vs ${names[1]}`;
+  const counts = new Map<string, number>();
+  for (const n of names) counts.set(n, (counts.get(n) ?? 0) + 1);
+  return [...counts].map(([n, k]) => (k > 1 ? `${k} ${n}s` : `1 ${n}`)).join(", ");
+}
+
 function renderGameSelect() {
   const sel = $<HTMLSelectElement>("game-select");
   sel.innerHTML = "";
@@ -171,7 +180,7 @@ function renderGameSelect() {
   view.replays.forEach((r, i) => {
     const opt = document.createElement("option");
     opt.value = String(i);
-    opt.textContent = `Game ${i + 1}: ${r.players[0].bot.name} vs ${r.players[1].bot.name}`;
+    opt.textContent = `Game ${i + 1}: ${matchup(r)}`;
     sel.appendChild(opt);
   });
   sel.onchange = () => selectReplay(view.replays[Number(sel.value)]);
@@ -194,7 +203,8 @@ function selectReplay(r: Replay | null) {
     view.positions = [game.initial(null, view.options)];
     $("game-meta").textContent = "";
   }
-  for (const p of [0, 1] as const) {
+  buildSeats(r?.options ?? view.options);
+  for (const p of seats) {
     $(`name-${p}`).textContent = r ? r.players[p].bot.name : "Bot";
     $(`level-${p}`).textContent = `plays ${PLAYER_NAMES[p]}`;
   }
@@ -215,11 +225,33 @@ function renderBoard(animate: boolean) {
     animate,
     reducedMotion,
   });
-  for (const p of [0, 1] as const) $(`left-${p}`).textContent = game.piecesLabel(s, p);
+  for (const p of seats) $(`left-${p}`).textContent = game.piecesLabel(s, p);
+}
+
+/** Seats of the players in the current game, and where each one sits. */
+let seats: number[] = [0, 1];
+const sideOf = (p: number) => (game.seatSide ? game.seatSide(p) : p === 1 ? "top" : "bottom");
+
+function buildSeats(o: Options) {
+  const next = game.seats ? game.seats(o) : [0, 1];
+  if (next.join() === seats.join() && $("seats-top").childElementCount + $("seats-bottom").childElementCount > 0) return;
+  seats = next;
+  $("seats-top").innerHTML = "";
+  $("seats-bottom").innerHTML = "";
+  for (const p of seats) {
+    const seat = document.createElement("div");
+    seat.className = "seat";
+    seat.id = `seat-${p}`;
+    seat.innerHTML = `<div class="bot" id="bot-${p}" aria-hidden="true"></div>
+      <div class="plate"><strong id="name-${p}"></strong><span id="level-${p}" class="level"></span></div>
+      <span class="pieces-left" id="left-${p}"></span>`;
+    $(sideOf(p) === "top" ? "seats-top" : "seats-bottom").appendChild(seat);
+  }
+  document.querySelector(".table")!.classList.toggle("many-seats", seats.length > 2);
 }
 
 /** Each bot's latest estimate of its own chance to win, up to the current step. */
-function ownEstimate(player: 0 | 1): number {
+function ownEstimate(player: number): number {
   const r = view.replay;
   if (!r) return 50;
   for (let i = view.step - 1; i >= 0; i--) {
@@ -229,39 +261,40 @@ function ownEstimate(player: 0 | 1): number {
   return 50;
 }
 
-function moodFor(player: 0 | 1): Mood {
+function moodFor(player: number): Mood {
   const r = view.replay;
   if (r && view.step === r.moves.length && r.moves.length > 0) {
     if (r.result.winner === null) return "neutral";
     return r.result.winner === player ? "win" : "sad";
   }
   const est = ownEstimate(player);
-  if (est >= 65) return "happy";
-  if (est <= 35) return "worried";
+  const fair = 100 / seats.length;
+  if (est >= fair + 15) return "happy";
+  if (est <= fair - 15) return "worried";
   return "neutral";
 }
 
 /** The player whose move is shown (or who moves first at the start). */
-function currentMover(): 0 | 1 {
+function currentMover(): number {
   const r = view.replay;
   if (!r || view.step === 0) return game.firstMover(r, r?.options ?? view.options);
   return r.moves[view.step - 1].packet.player;
 }
 
-function renderBots(thinker: 0 | 1 | null) {
+function renderBots(thinker: number | null) {
   const speaker = thinker ?? currentMover();
-  for (const p of [0, 1] as const) {
-    $(`bot-${p}`).innerHTML = botSvg(p, thinker === p ? "neutral" : moodFor(p), thinker === p);
+  for (const p of seats) {
+    $(`bot-${p}`).innerHTML = botSvg(game.botLook ? game.botLook(p) : p, thinker === p ? "neutral" : moodFor(p), thinker === p);
     $(`seat-${p}`).classList.toggle("active", speaker === p);
   }
 }
 
 // ---------- the thought bubble ----------
 
-function placeBubble(player: 0 | 1) {
+function placeBubble(player: number) {
   const bubble = $("bubble");
-  bubble.classList.toggle("from-top", player === 1);
-  bubble.classList.toggle("from-bottom", player === 0);
+  bubble.classList.toggle("from-top", sideOf(player) === "top");
+  bubble.classList.toggle("from-bottom", sideOf(player) !== "top");
 }
 
 function renderBubble(animate: boolean) {
@@ -346,7 +379,7 @@ function renderBubble(animate: boolean) {
   }
 }
 
-function showThinking(player: 0 | 1) {
+function showThinking(player: number) {
   placeBubble(player);
   $("bubble-body").hidden = true;
   $("thinking").hidden = false;
@@ -357,10 +390,32 @@ function showThinking(player: 0 | 1) {
 
 function renderMeter() {
   const r = view.replay;
-  const dark = r && view.step > 0 ? r.moves[view.step - 1].packet.p0WinPct : 50;
-  $("meter-fill").style.width = `${dark}%`;
-  $("meter-0").textContent = `${PLAYER_NAMES[0]} ${dark}%`;
-  $("meter-1").textContent = `${PLAYER_NAMES[1]} ${100 - dark}%`;
+  const packet = r && view.step > 0 ? r.moves[view.step - 1].packet : null;
+  let pcts: number[];
+  if (seats.length === 2) {
+    const first = packet ? packet.p0WinPct : 50;
+    pcts = seats[0] === 0 ? [first, 100 - first] : [100 - first, first];
+  } else {
+    pcts = seats.map((p) => (packet?.winPcts ? packet.winPcts[p] : Math.round(100 / seats.length)));
+  }
+  const colors = seats.map((p, i) => (game.seatColor ? game.seatColor(p) : i === 0 ? "#2a2e33" : "var(--ivory-2)"));
+  const track = $("meter-track");
+  track.innerHTML = seats.map((_, i) => `<i style="width:${pcts[i]}%;background:${colors[i]}"></i>`).join("");
+  const labels = $("meter-labels");
+  if (seats.length === 2) {
+    labels.innerHTML = `<span></span><span></span><span></span>`;
+    const [a, b, c] = Array.from(labels.children) as HTMLElement[];
+    a.textContent = `${PLAYER_NAMES[seats[0]]} ${pcts[0]}%`;
+    b.textContent = game.meterLabel ?? "Bots' estimate";
+    c.textContent = `${PLAYER_NAMES[seats[1]]} ${pcts[1]}%`;
+  } else {
+    labels.innerHTML = seats.map(() => `<span class="legend"><b></b><span></span></span>`).join("");
+    seats.forEach((p, i) => {
+      const el = labels.children[i] as HTMLElement;
+      (el.querySelector("b") as HTMLElement).style.background = colors[i];
+      el.querySelector("span")!.textContent = `${PLAYER_NAMES[p]} ${pcts[i]}%`;
+    });
+  }
 }
 
 function renderMoveList() {
@@ -536,6 +591,5 @@ function fitBoard() {
 new ResizeObserver(fitBoard).observe(table);
 oneScreen.addEventListener("change", fitBoard);
 
-if (game.meterLabel) $("meter-label").textContent = game.meterLabel;
 start();
 }

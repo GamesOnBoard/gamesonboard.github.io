@@ -1,4 +1,4 @@
-import type { GameResult, PlayerId } from "./game";
+import type { GameResult } from "./game";
 import type { BotLevel } from "../bots/mcts";
 
 /**
@@ -7,7 +7,8 @@ import type { BotLevel } from "../bots/mcts";
  */
 export interface BasePacket {
   ply: number;
-  player: PlayerId;
+  /** Seat of the player who moved (0-based). */
+  player: number;
   notation: string;
   ruleIds: string[];
   legalMoveCount: number;
@@ -15,12 +16,14 @@ export interface BasePacket {
   candidates: Array<{ notation: string; winRate: number; visits: number }>;
   /** Mover's estimated chance to win after this move, 0..100. */
   winPct: number;
-  /** Player 0's estimated chance to win after this move, 0..100. */
+  /** Player 0's estimated chance to win after this move, 0..100 (two-player games). */
   p0WinPct: number;
+  /** Every seat's estimated chance to win after this move, 0..100 (games with more than two players). */
+  winPcts?: number[];
   /** Change in the mover's own estimate since their previous move. */
   swing: number;
   /** How the opponent's bot re-rated its own chances after this move. */
-  reaction: { player: PlayerId; winPct: number; swing: number } | null;
+  reaction: { player: number; winPct: number; swing: number } | null;
   keyMoment: boolean;
 }
 
@@ -47,7 +50,7 @@ export interface ReplayOf<O, RM extends { packet: BasePacket; text: MoveText }> 
   presetId: string;
   options: O;
   seed: number;
-  players: [{ side: string; bot: BotLevel }, { side: string; bot: BotLevel }];
+  players: Array<{ side: string; bot: BotLevel }>;
   moves: RM[];
   result: GameResult;
   keyMoments: number[];

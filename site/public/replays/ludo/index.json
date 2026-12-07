@@ -1,0 +1,305 @@
+[
+ {
+  "presetId": "classic",
+  "replays": [
+   {
+    "id": "classic-1001",
+    "players": [
+     "Red: Expert bot",
+     "Green: Club bot",
+     "Yellow: Expert bot",
+     "Blue: Club bot"
+    ],
+    "moves": 344,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Red brought all four tokens home first"
+    },
+    "keyMoments": 3
+   },
+   {
+    "id": "classic-1002",
+    "players": [
+     "Red: Expert bot",
+     "Green: Club bot",
+     "Yellow: Expert bot",
+     "Blue: Club bot"
+    ],
+    "moves": 361,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Red brought all four tokens home first"
+    },
+    "keyMoments": 2
+   },
+   {
+    "id": "classic-1003",
+    "players": [
+     "Red: Club bot",
+     "Green: Beginner bot",
+     "Yellow: Club bot",
+     "Blue: Beginner bot"
+    ],
+    "moves": 312,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Red brought all four tokens home first"
+    },
+    "keyMoments": 2
+   },
+   {
+    "id": "classic-1004",
+    "players": [
+     "Red: Club bot",
+     "Green: Beginner bot",
+     "Yellow: Club bot",
+     "Blue: Beginner bot"
+    ],
+    "moves": 346,
+    "result": {
+     "winner": 2,
+     "ruleId": "win",
+     "reason": "Yellow brought all four tokens home first"
+    },
+    "keyMoments": 1
+   },
+   {
+    "id": "classic-1005",
+    "players": [
+     "Red: Club bot",
+     "Green: Club bot",
+     "Yellow: Club bot",
+     "Blue: Club bot"
+    ],
+    "moves": 321,
+    "result": {
+     "winner": 2,
+     "ruleId": "win",
+     "reason": "Yellow brought all four tokens home first"
+    },
+    "keyMoments": 1
+   },
+   {
+    "id": "classic-1006",
+    "players": [
+     "Red: Club bot",
+     "Green: Club bot",
+     "Yellow: Club bot",
+     "Blue: Club bot"
+    ],
+    "moves": 298,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "Green brought all four tokens home first"
+    },
+    "keyMoments": 1
+   }
+  ]
+ },
+ {
+  "presetId": "duel",
+  "replays": [
+   {
+    "id": "duel-1001",
+    "players": [
+     "Red: Expert bot",
+     "Green: Not playing",
+     "Yellow: Expert bot",
+     "Blue: Not playing"
+    ],
+    "moves": 193,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Red brought all four tokens home first"
+    },
+    "keyMoments": 1
+   },
+   {
+    "id": "duel-1002",
+    "players": [
+     "Red: Expert bot",
+     "Green: Not playing",
+     "Yellow: Expert bot",
+     "Blue: Not playing"
+    ],
+    "moves": 130,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Red brought all four tokens home first"
+    },
+    "keyMoments": 0
+   },
+   {
+    "id": "duel-1003",
+    "players": [
+     "Red: Club bot",
+     "Green: Not playing",
+     "Yellow: Club bot",
+     "Blue: Not playing"
+    ],
+    "moves": 156,
+    "result": {
+     "winner": 2,
+     "ruleId": "win",
+     "reason": "Yellow brought all four tokens home first"
+    },
+    "keyMoments": 2
+   },
+   {
+    "id": "duel-1004",
+    "players": [
+     "Red: Club bot",
+     "Green: Not playing",
+     "Yellow: Club bot",
+     "Blue: Not playing"
+    ],
+    "moves": 165,
+    "result": {
+     "winner": 2,
+     "ruleId": "win",
+     "reason": "Yellow brought all four tokens home first"
+    },
+    "keyMoments": 1
+   },
+   {
+    "id": "duel-1005",
+    "players": [
+     "Red: Club bot",
+     "Green: Not playing",
+     "Yellow: Club bot",
+     "Blue: Not playing"
+    ],
+    "moves": 170,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Red brought all four tokens home first"
+    },
+    "keyMoments": 2
+   },
+   {
+    "id": "duel-1006",
+    "players": [
+     "Red: Club bot",
+     "Green: Not playing",
+     "Yellow: Club bot",
+     "Blue: Not playing"
+    ],
+    "moves": 205,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Red brought all four tokens home first"
+    },
+    "keyMoments": 6
+   }
+  ]
+ },
+ {
+  "presetId": "blocks",
+  "replays": [
+   {
+    "id": "blocks-1001",
+    "players": [
+     "Red: Expert bot",
+     "Green: Club bot",
+     "Yellow: Expert bot",
+     "Blue: Club bot"
+    ],
+    "moves": 473,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Red brought all four tokens home first"
+    },
+    "keyMoments": 7
+   },
+   {
+    "id": "blocks-1002",
+    "players": [
+     "Red: Expert bot",
+     "Green: Club bot",
+     "Yellow: Expert bot",
+     "Blue: Club bot"
+    ],
+    "moves": 487,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Red brought all four tokens home first"
+    },
+    "keyMoments": 3
+   },
+   {
+    "id": "blocks-1003",
+    "players": [
+     "Red: Club bot",
+     "Green: Beginner bot",
+     "Yellow: Club bot",
+     "Blue: Beginner bot"
+    ],
+    "moves": 371,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Red brought all four tokens home first"
+    },
+    "keyMoments": 3
+   },
+   {
+    "id": "blocks-1004",
+    "players": [
+     "Red: Club bot",
+     "Green: Beginner bot",
+     "Yellow: Club bot",
+     "Blue: Beginner bot"
+    ],
+    "moves": 414,
+    "result": {
+     "winner": 2,
+     "ruleId": "win",
+     "reason": "Yellow brought all four tokens home first"
+    },
+    "keyMoments": 4
+   },
+   {
+    "id": "blocks-1005",
+    "players": [
+     "Red: Club bot",
+     "Green: Club bot",
+     "Yellow: Club bot",
+     "Blue: Club bot"
+    ],
+    "moves": 299,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "Green brought all four tokens home first"
+    },
+    "keyMoments": 0
+   },
+   {
+    "id": "blocks-1006",
+    "players": [
+     "Red: Club bot",
+     "Green: Club bot",
+     "Yellow: Club bot",
+     "Blue: Club bot"
+    ],
+    "moves": 457,
+    "result": {
+     "winner": 2,
+     "ruleId": "win",
+     "reason": "Yellow brought all four tokens home first"
+    },
+    "keyMoments": 2
+   }
+  ]
+ }
+]

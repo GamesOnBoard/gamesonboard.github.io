@@ -2,15 +2,21 @@
 
 export type Mood = "happy" | "neutral" | "worried" | "win" | "sad";
 
-const LOOK = [
+export interface BotLook {
+  face: string;
+  feature: string;
+  ring: string;
+}
+
+const LOOK: BotLook[] = [
   // Dark side's bot: charcoal face, ivory features
   { face: "#22262b", feature: "#f6f1e7", ring: "#3a4047" },
   // Light side's bot: ivory face, charcoal features
   { face: "#f6f1e7", feature: "#22262b", ring: "#d6ccb8" },
 ];
 
-export function botSvg(player: 0 | 1, mood: Mood, thinking: boolean): string {
-  const c = LOOK[player];
+export function botSvg(player: number | BotLook, mood: Mood, thinking: boolean): string {
+  const c = typeof player === "number" ? LOOK[player] : player;
   const f = c.feature;
   const lookX = thinking ? 3 : 0;
   const lookY = thinking ? -3 : 0;
