@@ -394,7 +394,11 @@ async function start() {
 function updateHash() {
   if (view.presetId === "custom" || !view.replay) return;
   const game = view.replays.indexOf(view.replay) + 1;
-  history.replaceState(null, "", `#preset=${view.presetId}&game=${game}&move=${view.step}`);
+  try {
+    history.replaceState(null, "", `#preset=${view.presetId}&game=${game}&move=${view.step}`);
+  } catch {
+    // Some embedded viewers block history changes; deep links are optional.
+  }
 }
 
 start();
