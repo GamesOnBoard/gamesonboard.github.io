@@ -64,11 +64,16 @@ export const KEY_MOMENT_POINTS = 15;
  * created, rates its own chances very differently than before. Each bot is
  * compared only with itself.
  */
-export function attachReactions(packets: BasePacket[], points = KEY_MOMENT_POINTS): void {
+export function attachReactions(
+  packets: BasePacket[],
+  points = KEY_MOMENT_POINTS,
+  /** Replies with no estimate of their own. Yacht's opening roll is a single move but is still rated. */
+  unrated: (p: BasePacket) => boolean = (p) => p.legalMoveCount <= 1,
+): void {
   for (let i = 0; i + 1 < packets.length; i++) {
     const next = packets[i + 1];
     if (next.player === packets[i].player) continue;
-    if (next.legalMoveCount <= 1) continue; // forced replies are not searched
+    if (unrated(next)) continue; // forced replies are not searched
     packets[i].reaction = { player: next.player, winPct: next.winPct, swing: next.swing };
     packets[i].keyMoment = Math.abs(next.swing) >= points;
   }

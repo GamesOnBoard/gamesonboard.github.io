@@ -29,6 +29,12 @@ export function parseDeepLink(hash: string, presetIds: string[], fallback: strin
 }
 
 /** "1 key moment", "3 key moments". */
+/** "Dark wins", "Defenders win", "Geese win", "North and South win". */
+export function sideWins(side: string): string {
+  const many = /s$/.test(side) || / and /.test(side) || side === "Geese";
+  return `${side} ${many ? "win" : "wins"}`;
+}
+
 export function plural(n: number, word: string): string {
   return `${n} ${word}${n === 1 ? "" : "s"}`;
 }

@@ -8,13 +8,13 @@
      "Attackers: Expert bot",
      "Defenders: Club bot"
     ],
-    "moves": 49,
+    "moves": 106,
     "result": {
-     "winner": 0,
-     "ruleId": "king",
-     "reason": "the attackers captured the king"
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "the king escaped to a7"
     },
-    "keyMoments": 0
+    "keyMoments": 4
    },
    {
     "id": "brandubh-1002",
@@ -22,13 +22,13 @@
      "Attackers: Expert bot",
      "Defenders: Club bot"
     ],
-    "moves": 66,
+    "moves": 74,
     "result": {
      "winner": 1,
      "ruleId": "win",
      "reason": "the king escaped to a7"
     },
-    "keyMoments": 2
+    "keyMoments": 4
    },
    {
     "id": "brandubh-1003",
@@ -139,11 +139,11 @@
      "Attackers: Club bot",
      "Defenders: Beginner bot"
     ],
-    "moves": 200,
+    "moves": 31,
     "result": {
      "winner": null,
      "ruleId": "limit",
-     "reason": "the game hit the length limit"
+     "reason": "the same position came up three times"
     },
     "keyMoments": 3
    },
@@ -200,13 +200,13 @@
      "Attackers: Expert bot",
      "Defenders: Club bot"
     ],
-    "moves": 66,
+    "moves": 82,
     "result": {
      "winner": 1,
      "ruleId": "win",
-     "reason": "the king escaped to a7"
+     "reason": "the king escaped to g1"
     },
-    "keyMoments": 2
+    "keyMoments": 4
    },
    {
     "id": "strong-1003",

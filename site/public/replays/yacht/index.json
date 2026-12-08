@@ -14,7 +14,7 @@
      "ruleId": "end",
      "reason": "Dark scored 163 to 133"
     },
-    "keyMoments": 0
+    "keyMoments": 3
    },
    {
     "id": "classic-1002",
@@ -42,7 +42,7 @@
      "ruleId": "end",
      "reason": "Dark scored 116 to 87"
     },
-    "keyMoments": 0
+    "keyMoments": 1
    },
    {
     "id": "classic-1004",
@@ -56,7 +56,7 @@
      "ruleId": "end",
      "reason": "Dark scored 172 to 91"
     },
-    "keyMoments": 0
+    "keyMoments": 1
    },
    {
     "id": "classic-1005",
@@ -70,7 +70,7 @@
      "ruleId": "end",
      "reason": "Light scored 172 to 103"
     },
-    "keyMoments": 0
+    "keyMoments": 1
    },
    {
     "id": "classic-1006",
@@ -84,7 +84,7 @@
      "ruleId": "end",
      "reason": "Dark scored 165 to 155"
     },
-    "keyMoments": 0
+    "keyMoments": 4
    }
   ]
  },
@@ -103,7 +103,7 @@
      "ruleId": "end",
      "reason": "Dark scored 201 to 171"
     },
-    "keyMoments": 0
+    "keyMoments": 3
    },
    {
     "id": "bonus-1002",
@@ -145,7 +145,7 @@
      "ruleId": "end",
      "reason": "Dark scored 91 to 82"
     },
-    "keyMoments": 0
+    "keyMoments": 3
    },
    {
     "id": "bonus-1005",
@@ -159,7 +159,7 @@
      "ruleId": "end",
      "reason": "Light scored 190 to 134"
     },
-    "keyMoments": 0
+    "keyMoments": 2
    },
    {
     "id": "bonus-1006",
@@ -173,7 +173,7 @@
      "ruleId": "end",
      "reason": "Dark scored 291 to 108"
     },
-    "keyMoments": 0
+    "keyMoments": 1
    }
   ]
  },
@@ -192,7 +192,7 @@
      "ruleId": "end",
      "reason": "Light scored 266 to 240"
     },
-    "keyMoments": 0
+    "keyMoments": 5
    },
    {
     "id": "extended-1002",
@@ -206,7 +206,7 @@
      "ruleId": "end",
      "reason": "Dark scored 267 to 211"
     },
-    "keyMoments": 0
+    "keyMoments": 4
    },
    {
     "id": "extended-1003",
@@ -220,7 +220,7 @@
      "ruleId": "end",
      "reason": "Dark scored 240 to 114"
     },
-    "keyMoments": 0
+    "keyMoments": 2
    },
    {
     "id": "extended-1004",
@@ -234,7 +234,7 @@
      "ruleId": "end",
      "reason": "Dark scored 183 to 104"
     },
-    "keyMoments": 0
+    "keyMoments": 1
    },
    {
     "id": "extended-1005",
@@ -248,7 +248,7 @@
      "ruleId": "end",
      "reason": "Dark scored 267 to 242"
     },
-    "keyMoments": 0
+    "keyMoments": 7
    },
    {
     "id": "extended-1006",
@@ -262,7 +262,7 @@
      "ruleId": "end",
      "reason": "Dark scored 258 to 218"
     },
-    "keyMoments": 0
+    "keyMoments": 4
    }
   ]
  }

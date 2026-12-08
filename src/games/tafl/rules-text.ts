@@ -51,8 +51,8 @@ export function taflRules(o: TaflOptions): RuleText[] {
     },
     {
       id: "limit",
-      title: "Length limit (ours)",
-      summary: "Tafl games can circle forever, so we call a game a draw after 200 moves without a winner. The limit is ours; players often agree on a draw by repetition instead.",
+      title: "Repetition and length limit (ours)",
+      summary: "Tafl games can circle forever, so we call a game a draw when the same position comes up a third time with the same side to move, or after 200 moves without a winner. Both limits are ours; players often agree on a draw by repetition.",
     },
   ];
 }

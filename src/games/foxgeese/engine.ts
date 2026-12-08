@@ -15,6 +15,8 @@ export interface FoxGeeseState {
   ply: number;
   /** Geese at the start, so we can count captures. */
   startGeese: number;
+  /** Positions since the last capture or forward goose move, for the repetition draw. */
+  keys: string[];
 }
 
 /** A goose step (path of two points) or a fox move: a step, or a chain of jumps (path of 2+ points). */
@@ -60,13 +62,15 @@ export function initialState(options: FoxGeeseOptions): FoxGeeseState {
   }
   cells[24] = 2;
   const startGeese = cells.filter((v) => v === 1).length;
-  return { options, cells, toMove: 0, ply: 0, startGeese };
+  return { options, cells, toMove: 0, ply: 0, startGeese, keys: [positionKey(cells, 0)] };
 }
+
+const positionKey = (cells: number[], toMove: PlayerId) => cells.join("") + toMove;
 
 export function customState(options: FoxGeeseOptions, rows: string[], toMove: PlayerId, startGeese = 13): FoxGeeseState {
   const cells = new Array(49).fill(0);
   rows.forEach((row, r) => [...row].forEach((ch, k) => (cells[r * 7 + k] = ch === "g" ? 1 : ch === "F" ? 2 : 0)));
-  return { options, cells, toMove, ply: 0, startGeese };
+  return { options, cells, toMove, ply: 0, startGeese, keys: [positionKey(cells, toMove)] };
 }
 
 export const foxAt = (s: FoxGeeseState) => s.cells.indexOf(2);
@@ -138,8 +142,13 @@ export function applyMove(s: FoxGeeseState, mv: FoxGeeseMove): FoxGeeseState {
   const v = cells[mv.path[0]];
   for (const c of captured(s, mv)) cells[c] = 0;
   cells[mv.path[0]] = 0;
-  cells[mv.path[mv.path.length - 1]] = v;
-  return { ...s, cells, toMove: (1 - s.toMove) as PlayerId, ply: s.ply + 1 };
+  const to = mv.path[mv.path.length - 1];
+  cells[to] = v;
+  const toMove = (1 - s.toMove) as PlayerId;
+  // A capture or a goose stepping forward can never be undone, so earlier positions cannot come back.
+  const irreversible = captured(s, mv).length > 0 || (v === 1 && Math.floor(to / 7) !== Math.floor(mv.path[0] / 7));
+  const key = positionKey(cells, toMove);
+  return { ...s, cells, toMove, ply: s.ply + 1, keys: irreversible ? [key] : [...s.keys, key] };
 }
 
 /** The fox is above every goose. Geese never move up, so they can never trap it. */
@@ -157,8 +166,17 @@ export function gameResult(s: FoxGeeseState): GameResult | null {
     if (s.toMove === 1) return { winner: 0, ruleId: "win", reason: "the geese trapped the fox" };
     return { winner: 1, ruleId: "win", reason: "the geese have no move left" };
   }
+  if (repeated(s)) return { winner: null, ruleId: "repeat", reason: "the same position came up three times" };
   if (s.ply >= MAX_PLIES) return { winner: null, ruleId: "limit", reason: "the game hit the length limit" };
   return null;
+}
+
+/** The current position has come up three times (same pieces, same side to move). */
+export function repeated(s: Pick<FoxGeeseState, "keys">): boolean {
+  const last = s.keys[s.keys.length - 1];
+  let n = 0;
+  for (const k of s.keys) if (k === last) n++;
+  return n >= 3;
 }
 
 export function legalMoves(s: FoxGeeseState): FoxGeeseMove[] {

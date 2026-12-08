@@ -181,26 +181,12 @@
   "presetId": "stalemate",
   "replays": [
    {
-    "id": "stalemate-1001",
+    "id": "stalemate-2001",
     "players": [
      "Red: Expert bot",
      "Black: Club bot"
     ],
-    "moves": 73,
-    "result": {
-     "winner": 0,
-     "ruleId": "win",
-     "reason": "Red checkmated the black general"
-    },
-    "keyMoments": 0
-   },
-   {
-    "id": "stalemate-1002",
-    "players": [
-     "Red: Expert bot",
-     "Black: Club bot"
-    ],
-    "moves": 51,
+    "moves": 49,
     "result": {
      "winner": 0,
      "ruleId": "win",
@@ -209,60 +195,74 @@
     "keyMoments": 1
    },
    {
-    "id": "stalemate-1003",
+    "id": "stalemate-2002",
     "players": [
-     "Red: Club bot",
-     "Black: Beginner bot"
+     "Red: Expert bot",
+     "Black: Club bot"
     ],
-    "moves": 105,
+    "moves": 47,
     "result": {
      "winner": 0,
      "ruleId": "win",
      "reason": "Red checkmated the black general"
     },
-    "keyMoments": 4
+    "keyMoments": 1
    },
    {
-    "id": "stalemate-1004",
+    "id": "stalemate-2003",
     "players": [
      "Red: Club bot",
      "Black: Beginner bot"
     ],
-    "moves": 135,
+    "moves": 41,
     "result": {
      "winner": 0,
      "ruleId": "win",
      "reason": "Red checkmated the black general"
     },
-    "keyMoments": 4
+    "keyMoments": 5
    },
    {
-    "id": "stalemate-1005",
+    "id": "stalemate-2004",
+    "players": [
+     "Red: Club bot",
+     "Black: Beginner bot"
+    ],
+    "moves": 119,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Red checkmated the black general"
+    },
+    "keyMoments": 5
+   },
+   {
+    "id": "stalemate-2005",
     "players": [
      "Red: Club bot",
      "Black: Club bot"
     ],
-    "moves": 48,
+    "moves": 179,
     "result": {
-     "winner": 1,
-     "ruleId": "win",
-     "reason": "Black checkmated the red general"
+     "winner": null,
+     "ruleId": "limit",
+     "reason": "the game hit the length limit"
     },
     "keyMoments": 9
    },
    {
-    "id": "stalemate-1006",
+    "id": "stalemate-2006",
     "players": [
      "Red: Club bot",
      "Black: Club bot"
     ],
-    "moves": 264,
+    "moves": 35,
     "result": {
-     "winner": 1,
+     "winner": 0,
      "ruleId": "win",
-     "reason": "Black checkmated the red general"
+     "reason": "Red checkmated the black general"
     },
-    "keyMoments": 3
+    "keyMoments": 1
    }
   ]
  }

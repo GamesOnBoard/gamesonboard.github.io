@@ -2,7 +2,7 @@ import json, os, sys, time
 OUT = os.environ.get("QA_OUT", "/tmp/browser-qa"); os.makedirs(OUT, exist_ok=True)
 from selenium import webdriver
 from selenium.webdriver.webkitgtk.options import Options
-GAMES = "checkers backgammon morris ludo reversi fourrow mancala dots gomoku go halma hearts".split()
+GAMES = "checkers backgammon morris ludo reversi fourrow mancala dots gomoku go halma hearts dominoes ur hex tafl yacht liars eights xiangqi foxgeese chess shogi spades gin".split()
 w, h = int(sys.argv[1]), int(sys.argv[2])
 games = sys.argv[3].split(",") if len(sys.argv) > 3 and sys.argv[3] else GAMES
 custom = "--custom" in sys.argv

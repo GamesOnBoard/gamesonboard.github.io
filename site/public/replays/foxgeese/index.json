@@ -8,13 +8,13 @@
      "Geese: Expert bot",
      "Fox: Club bot"
     ],
-    "moves": 83,
+    "moves": 97,
     "result": {
      "winner": 0,
      "ruleId": "win",
      "reason": "the geese trapped the fox"
     },
-    "keyMoments": 23
+    "keyMoments": 24
    },
    {
     "id": "classic-1002",
@@ -64,13 +64,13 @@
      "Geese: Club bot",
      "Fox: Club bot"
     ],
-    "moves": 80,
+    "moves": 74,
     "result": {
      "winner": 1,
      "ruleId": "win",
      "reason": "the fox captured 5 geese, too many for the rest to trap it"
     },
-    "keyMoments": 2
+    "keyMoments": 4
    },
    {
     "id": "classic-1006",
@@ -111,13 +111,13 @@
      "Geese: Expert bot",
      "Fox: Club bot"
     ],
-    "moves": 300,
+    "moves": 96,
     "result": {
-     "winner": null,
-     "ruleId": "limit",
-     "reason": "the game hit the length limit"
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "the fox slipped behind every goose, so they can never trap it"
     },
-    "keyMoments": 136
+    "keyMoments": 32
    },
    {
     "id": "seventeen-1003",
@@ -214,13 +214,13 @@
      "Geese: Club bot",
      "Fox: Expert bot"
     ],
-    "moves": 120,
+    "moves": 104,
     "result": {
      "winner": 1,
      "ruleId": "win",
-     "reason": "the fox slipped behind every goose, so they can never trap it"
+     "reason": "the fox captured 5 geese, too many for the rest to trap it"
     },
-    "keyMoments": 20
+    "keyMoments": 19
    },
    {
     "id": "straight-1004",
@@ -242,13 +242,13 @@
      "Geese: Club bot",
      "Fox: Club bot"
     ],
-    "moves": 300,
+    "moves": 150,
     "result": {
-     "winner": null,
-     "ruleId": "limit",
-     "reason": "the game hit the length limit"
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "the fox slipped behind every goose, so they can never trap it"
     },
-    "keyMoments": 21
+    "keyMoments": 25
    },
    {
     "id": "straight-1006",
@@ -256,13 +256,13 @@
      "Geese: Club bot",
      "Fox: Club bot"
     ],
-    "moves": 300,
+    "moves": 105,
     "result": {
-     "winner": null,
-     "ruleId": "limit",
-     "reason": "the game hit the length limit"
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "the fox slipped behind every goose, so they can never trap it"
     },
-    "keyMoments": 3
+    "keyMoments": 12
    }
   ]
  }

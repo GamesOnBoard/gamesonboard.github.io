@@ -20,6 +20,8 @@ import {
 
 export interface HexPacket extends BasePacket {
   swap: boolean;
+  /** Red's first stone, placed while the swap rule is on. */
+  offer: boolean;
   /** The cell the stone went on (for a swap, the mirrored cell). */
   cell: string;
   /** The cell Red's stone stood on before a swap. */
@@ -71,6 +73,7 @@ export function buildFactPacket(before: HexState, move: HexMove, search: SearchR
     reaction: null,
     keyMoment: false,
     swap: move.swap,
+    offer: before.ply === 0 && before.options.swap && !move.swap,
     cell: name(move.cell),
     swappedFrom: move.swap ? name(before.cells.indexOf(1)) : null,
     chain: chain ? chain.map(name).sort() : [],
@@ -95,6 +98,7 @@ export function explainMove(p: HexPacket): MoveText {
   if (p.chain.length) what += ` That completes a chain joining ${edges(p.player)}, and ${who} wins.`;
   const why: string[] = [];
   if (p.swap) why.push("Under the swap rule, Blue may take over Red's first stone instead of placing one. It is mirrored across the long diagonal so it serves Blue's direction.");
+  else if (p.offer) why.push("Any empty cell is legal, but the swap rule is on: Blue may take this stone. So Red opens near the edge, a stone useful enough to matter but not so strong that taking it is an easy choice.");
   else why.push("Any empty cell is a legal place for a stone.");
   if (p.chain.length) why.push(`A chain of touching stones between your own two edges wins. ${who}'s edges are ${edges(p.player)}.`);
   if (p.legalMoveCount === 1) why.push(`This was ${who}'s only legal move.`);
@@ -126,6 +130,7 @@ export function strategyTags(p: HexPacket): StrategyTag[] {
     tags.push({ id: "king", label: "Swap", detail: `Blue judged Red's opening stone too strong to leave with Red, so Blue takes it.` });
     return tags;
   }
+  if (p.offer) tags.push({ id: "king", label: "Swap", detail: "Red keeps the first stone modest, so that Blue's choice to swap or not is a real one." });
   if (p.legalMoveCount === 1) tags.push({ id: "only", label: "Only move", detail: "Every other move was against the rules." });
   if (p.winCells.length >= 2) tags.push({ id: "multi", label: "Double threat", detail: `${who} can connect at ${list(p.winCells.slice(0, 3))}${p.winCells.length > 3 ? " and more" : ""}. ${foe} cannot block them all.` });
   else if (p.winCells.length === 1) tags.push({ id: "threat", label: "Threat", detail: `${who} connects at ${p.winCells[0]} next turn unless ${foe} blocks it.` });

@@ -48,7 +48,8 @@ export function simulateGame(args: SimulateArgs): YachtReplay {
     state = applyMove(state, move);
     args.onMove?.(state.ply);
   }
-  attachReactions(played.map((p) => p.packet));
+  // A turn opens with a roll: one move, but the bot rates the position, so it is the reply that shows a swing.
+  attachReactions(played.map((p) => p.packet), undefined, (p) => (p as YachtPacket).kind !== "roll" && p.legalMoveCount <= 1);
   const moves = played.map(({ move, packet }) => {
     const text = explainMove(packet);
     const problems = [text.what, text.why, text.smart ?? ""].flatMap((t) => checkTextAgainstPacket(t, packet));
