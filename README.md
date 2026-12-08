@@ -2,6 +2,8 @@
 
 Learn a board game by watching bots play it, one explained move at a time. Then go play real people.
 
+Live at https://gamesonboard.github.io/
+
 OnBoard is a learn-only website. Bots play complete games offline, every move gets a plain-language explanation built from the rules engine's facts, and the site serves those replays as static files. There is no playing against bots, no accounts and no server, so it costs nothing to run.
 
 The home page is a game library: box covers on a shelf. Each box opens that game's viewer.
@@ -72,7 +74,7 @@ Long simulation batches are meant to run on your own computer, ideally overnight
 
 - Preview images live in `site/public/og/`. After a board's look or a sample replay changes: `npm run build && npm run og-images` (needs Playwright installed globally).
 - Search engine ownership: set `GOOGLE_SITE_VERIFICATION` or `BING_SITE_VERIFICATION` (the meta tag's content value) in `site/seo/pages.ts` or as build env variables.
-- `robots.txt` only counts at a domain's root, so under `github.io/OnBoard/` submit the sitemap in Search Console instead. Set `SITE_URL` when moving to a custom domain.
+- The site is served from the domain root (`gamesonboard.github.io`, from the `GamesOnBoard/gamesonboard.github.io` repository), so `robots.txt` counts and points crawlers to the sitemap. Set `SITE_URL` when moving to a custom domain.
 
 ## Guesses to tune
 
@@ -80,4 +82,4 @@ Bot budgets, the weights in each game's position estimate, the 15-point key-mome
 
 ## Licensing
 
-All rights reserved for now; no open-source license is granted. Dependencies are dev tools under permissive licenses (MIT), and nothing in the product depends on BoardGameGeek data.
+© 2026 GamesOnBoard. All rights reserved; see [LICENSE](LICENSE). No open-source license is granted. Dependencies are dev tools under permissive licenses (MIT), and nothing in the product depends on BoardGameGeek data.

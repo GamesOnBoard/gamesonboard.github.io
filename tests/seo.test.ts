@@ -31,7 +31,7 @@ describe("search and social metadata", () => {
   });
 
   it("builds absolute URLs on the case-sensitive Pages path", () => {
-    expect(pageUrl("index")).toBe("https://bharat-goel.github.io/OnBoard/");
-    expect(pageUrl(GAMES[0].id)).toBe("https://bharat-goel.github.io/OnBoard/checkers.html");
+    expect(pageUrl("index")).toBe("https://gamesonboard.github.io/");
+    expect(pageUrl(GAMES[0].id)).toBe("https://gamesonboard.github.io/checkers.html");
   });
 });

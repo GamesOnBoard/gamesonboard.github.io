@@ -1,3 +1,4 @@
+import { COPYRIGHT } from "../src/copyright";
 import { basename } from "node:path";
 import type { Plugin } from "vite";
 import { backgammon } from "../src/games/backgammon";
@@ -170,6 +171,7 @@ function prerender(p: PageSeo): string {
   out.push(`<nav aria-label="More games"><h2>More games to learn</h2><ul>`);
   for (const o of others) out.push(`<li><a href="./${o.id}.html">How to play ${esc(o.game)}</a></li>`);
   out.push(`</ul></nav>`);
+  out.push(`<footer><p>${esc(COPYRIGHT)}</p></footer>`);
   out.push(`</main>`);
   return out.join("\n");
 }
@@ -183,9 +185,8 @@ function sitemap(today: string): string {
 }
 
 function robots(): string {
-  // Crawlers read robots.txt only at a host's root. On GitHub Pages under
-  // /OnBoard/ this file is not consulted (the sitemap is submitted in Search
-  // Console instead); it takes effect once the site has its own domain.
+  // Crawlers read robots.txt only at a host's root, which is where the site
+  // is served (gamesonboard.github.io/).
   return `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}sitemap.xml\n`;
 }
 
