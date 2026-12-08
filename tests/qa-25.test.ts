@@ -13,7 +13,7 @@ import { simulateGame as simYacht } from "../src/games/yacht/simulate";
 import { YACHT_LEVELS } from "../src/games/yacht/bot";
 import { CLASSIC as YACHT_CLASSIC } from "../src/games/yacht/options";
 import type { YachtPacket } from "../src/games/yacht/explain";
-import { sideWins } from "../site/src/viewer/links";
+import { keyButtonLabel, nextKeyStep, sideWins } from "../site/src/viewer/links";
 
 describe("QA pass on all 25 games", () => {
   it("Hex: under the swap rule Red opens near the edge, so the swap is a real choice", () => {
@@ -103,5 +103,18 @@ describe("QA pass on all 25 games", () => {
     expect(sideWins("Defenders")).toBe("Defenders win");
     expect(sideWins("Geese")).toBe("Geese win");
     expect(sideWins("North and South")).toBe("North and South win");
+  });
+});
+
+describe("Next key moment button", () => {
+  it("never jumps to the end when no key moment is left", () => {
+    expect(nextKeyStep([], 0)).toBeNull();
+    expect(keyButtonLabel([], 0)).toBe("No key moments");
+    // Key moment at ply 30 is shown at step 31.
+    expect(nextKeyStep([30, 50], 0)).toBe(31);
+    expect(nextKeyStep([30, 50], 31)).toBe(51);
+    expect(nextKeyStep([30, 50], 51)).toBeNull();
+    expect(keyButtonLabel([30, 50], 31)).toBe("Next key moment");
+    expect(keyButtonLabel([30, 50], 51)).toBe("No more key moments");
   });
 });

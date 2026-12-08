@@ -75,8 +75,11 @@ window.__qa = async function (opts) {
   click("btn-last");
   if ($("scrub").value !== $("scrub").max) note("End button did not reach the end");
   click("btn-first");
+  const noKeys = $("btn-key").disabled;
+  if (noKeys && !/No key moments/.test($("btn-key").textContent)) note("key-moment button disabled at the start: " + $("btn-key").textContent);
   click("btn-key"); await sleep(50);
-  if ($("scrub").value === "0") note("Next key moment did nothing");
+  if (!noKeys && $("scrub").value === "0") note("Next key moment did nothing");
+  if ($("scrub").value === $("scrub").max && Number($("scrub").max) > 0 && !$("btn-key").disabled) note("Next key moment jumped to the end");
   click("btn-first");
   click("btn-play"); await sleep(1200);
   if (!/Pause/.test($("btn-play").textContent)) note("Play button did not switch to Pause");

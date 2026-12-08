@@ -22,7 +22,7 @@ const js = fs.readFileSync(require('path').join(__dirname, 'inpage.js'), 'utf8')
     await p.waitForFunction(() => document.getElementById('game-meta').textContent.length > 0, null, { timeout: 15000 }).catch(() => tapIssues.push('load timeout'));
     await tap('#btn-next'); await p.waitForTimeout(700);
     if (await p.$eval('#scrub', e => e.value) !== '1') tapIssues.push('tap Next did not step');
-    await tap('#btn-key'); await p.waitForTimeout(100);
+    if (!(await p.$eval('#btn-key', e => e.disabled))) await tap('#btn-key'); await p.waitForTimeout(100);
     await tap('#rules-btn'); await p.waitForTimeout(500);
     if (!(await p.$eval('#drawer', e => e.classList.contains('open')))) tapIssues.push('tap Rules did not open drawer');
     await tap('#tab-guide'); await p.waitForTimeout(100);
