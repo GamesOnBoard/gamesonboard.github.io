@@ -681,3 +681,49 @@ body[data-game="mancala"] .board { background: #3b2412; border-radius: 40px; }
 .box-liars { --c1: #3d3a5c; --c2: #27253d; }
 .box-eights { --c1: #22566b; --c2: #153947; }
 .box-xiangqi { --c1: #5a2340; --c2: #3b152a; }
+
+/* Fox and Geese */
+.fg-frame { fill: #d9c49b; stroke: #6b4a22; stroke-width: 3; }
+.fg-line { stroke: #7a5a32; stroke-width: 2.4; stroke-linecap: round; }
+.fg-pt { fill: #7a5a32; }
+.fg-goose { fill: #f6f1e7; stroke: #3b2412; stroke-width: 2; }
+.fg-fox { fill: #c4572a; stroke: #5c2410; stroke-width: 2; }
+.fg-face { fill: #f3d9b8; stroke: #5c2410; stroke-width: 1.4; stroke-linejoin: round; }
+.fg-last { stroke: var(--red); stroke-width: 4; }
+.fg-trail { fill: none; stroke: var(--red); stroke-width: 4; stroke-dasharray: 7 6; opacity: 0.8; }
+.fg-from { fill: none; stroke: var(--red); stroke-width: 3; }
+.fg-x { fill: var(--red); font: 800 26px var(--body); text-anchor: middle; }
+.fg-coord { fill: rgba(59, 36, 18, 0.7); font: 600 15px var(--body); text-anchor: middle; }
+.box-foxgeese { --c1: #8a4a22; --c2: #5e3015; }
+
+/* Chess */
+.cs-frame { fill: #3b2412; }
+.cs-light { fill: #ecdcbc; }
+.cs-dark { fill: #a7835a; }
+.cs-sq.cs-hl { fill: #e7c66b; }
+.cs-sq.cs-dark.cs-hl { fill: #c9a443; }
+.cs-sq.cs-check { fill: #e58a7d; }
+.cs-piece { font: 58px "DejaVu Sans", "Segoe UI Symbol", "Apple Symbols", serif; text-anchor: middle; stroke-width: 1.6; paint-order: stroke; }
+.cs-white { fill: #fbf8f1; stroke: #22262b; }
+.cs-black { fill: #22262b; stroke: #8f846f; }
+.cs-coord { fill: rgba(233, 228, 216, 0.6); font: 600 15px var(--body); text-anchor: middle; }
+.box-chess { --c1: #2d2d33; --c2: #1b1b20; }
+
+/* Shogi */
+.sg-frame { fill: #b8873f; stroke: #6b4a22; stroke-width: 2; }
+.sg-sq { fill: #e3bf74; stroke: #6b4a22; stroke-width: 1.2; }
+.sg-sq.sg-hl { fill: #f0d28a; }
+.sg-sq.sg-check { fill: #e58a7d; }
+.sg-dot { fill: #6b4a22; }
+.sg-wood { fill: #f3dfb2; stroke: #8a6a42; stroke-width: 1.4; stroke-linejoin: round; }
+.sg-glyph { fill: #1d1d1d; font: 700 26px "Noto Serif CJK JP", "Hiragino Mincho ProN", "Yu Mincho", "MS Mincho", serif; text-anchor: middle; }
+.sg-glyph.sg-promoted { fill: #b3261e; }
+.sg-count { fill: #f6f1e7; font: 700 15px var(--body); }
+.sg-handlabel { fill: rgba(233, 228, 216, 0.55); font: 600 13px var(--body); text-anchor: end; }
+.sg-coord { fill: rgba(233, 228, 216, 0.6); font: 600 14px var(--body); text-anchor: middle; }
+.box-shogi { --c1: #6b5a2e; --c2: #47391b; }
+.box-spades { --c1: #2c3e5c; --c2: #1b273b; }
+.box-gin { --c1: #7a2f3a; --c2: #521f27; }
+.gn-loose rect { opacity: 0.72; }
+.gn-loose text { opacity: 0.75; }
+.box-spades { --c1: #23324a; --c2: #151f30; }

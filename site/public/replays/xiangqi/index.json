@@ -8,11 +8,11 @@
      "Red: Expert bot",
      "Black: Club bot"
     ],
-    "moves": 39,
+    "moves": 49,
     "result": {
      "winner": 0,
      "ruleId": "win",
-     "reason": "Red checkmated the black general"
+     "reason": "Black has no legal move left"
     },
     "keyMoments": 0
    },
@@ -22,11 +22,11 @@
      "Red: Expert bot",
      "Black: Club bot"
     ],
-    "moves": 297,
+    "moves": 51,
     "result": {
      "winner": 0,
      "ruleId": "win",
-     "reason": "Black has no legal move left"
+     "reason": "Red checkmated the black general"
     },
     "keyMoments": 1
    },
@@ -36,7 +36,7 @@
      "Red: Club bot",
      "Black: Beginner bot"
     ],
-    "moves": 181,
+    "moves": 105,
     "result": {
      "winner": 0,
      "ruleId": "win",
@@ -50,7 +50,7 @@
      "Red: Club bot",
      "Black: Beginner bot"
     ],
-    "moves": 299,
+    "moves": 135,
     "result": {
      "winner": 0,
      "ruleId": "win",
@@ -78,7 +78,7 @@
      "Red: Club bot",
      "Black: Club bot"
     ],
-    "moves": 288,
+    "moves": 264,
     "result": {
      "winner": 1,
      "ruleId": "win",
@@ -111,13 +111,13 @@
      "Red: Expert bot",
      "Black: Club bot"
     ],
-    "moves": 297,
+    "moves": 203,
     "result": {
      "winner": 0,
      "ruleId": "win",
-     "reason": "Red checkmated the black general"
+     "reason": "Black has no legal move left"
     },
-    "keyMoments": 4
+    "keyMoments": 3
    },
    {
     "id": "nocannons-1003",
@@ -125,13 +125,13 @@
      "Red: Club bot",
      "Black: Beginner bot"
     ],
-    "moves": 123,
+    "moves": 300,
     "result": {
-     "winner": 0,
-     "ruleId": "win",
-     "reason": "Red checkmated the black general"
+     "winner": null,
+     "ruleId": "limit",
+     "reason": "the game hit the length limit"
     },
-    "keyMoments": 2
+    "keyMoments": 4
    },
    {
     "id": "nocannons-1004",
@@ -139,7 +139,7 @@
      "Red: Club bot",
      "Black: Beginner bot"
     ],
-    "moves": 299,
+    "moves": 101,
     "result": {
      "winner": 0,
      "ruleId": "win",
@@ -173,7 +173,7 @@
      "ruleId": "win",
      "reason": "Black has no legal move left"
     },
-    "keyMoments": 10
+    "keyMoments": 8
    }
   ]
  },
@@ -186,7 +186,7 @@
      "Red: Expert bot",
      "Black: Club bot"
     ],
-    "moves": 39,
+    "moves": 73,
     "result": {
      "winner": 0,
      "ruleId": "win",
@@ -200,7 +200,7 @@
      "Red: Expert bot",
      "Black: Club bot"
     ],
-    "moves": 297,
+    "moves": 51,
     "result": {
      "winner": 0,
      "ruleId": "win",
@@ -214,7 +214,7 @@
      "Red: Club bot",
      "Black: Beginner bot"
     ],
-    "moves": 181,
+    "moves": 105,
     "result": {
      "winner": 0,
      "ruleId": "win",
@@ -228,7 +228,7 @@
      "Red: Club bot",
      "Black: Beginner bot"
     ],
-    "moves": 299,
+    "moves": 135,
     "result": {
      "winner": 0,
      "ruleId": "win",
@@ -256,7 +256,7 @@
      "Red: Club bot",
      "Black: Club bot"
     ],
-    "moves": 288,
+    "moves": 264,
     "result": {
      "winner": 1,
      "ruleId": "win",

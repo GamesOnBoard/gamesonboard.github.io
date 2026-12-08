@@ -1,0 +1,161 @@
+[
+ {
+  "presetId": "short",
+  "replays": [
+   {
+    "id": "short-1001",
+    "players": [
+     "North and South: Expert bot",
+     "East and West: Club bot",
+     "North and South: Expert bot",
+     "East and West: Club bot"
+    ],
+    "moves": 224,
+    "result": {
+     "winner": 0,
+     "ruleId": "score",
+     "reason": "North and South reached 250 first, 292 to 256"
+    },
+    "keyMoments": 44
+   },
+   {
+    "id": "short-1002",
+    "players": [
+     "North and South: Club bot",
+     "East and West: Beginner bot",
+     "North and South: Club bot",
+     "East and West: Beginner bot"
+    ],
+    "moves": 392,
+    "result": {
+     "winner": 0,
+     "ruleId": "score",
+     "reason": "North and South reached 250 first, 257 to -347"
+    },
+    "keyMoments": 21
+   },
+   {
+    "id": "short-1003",
+    "players": [
+     "North and South: Club bot",
+     "East and West: Club bot",
+     "North and South: Club bot",
+     "East and West: Club bot"
+    ],
+    "moves": 224,
+    "result": {
+     "winner": 0,
+     "ruleId": "score",
+     "reason": "North and South reached 250 first, 312 to 209"
+    },
+    "keyMoments": 51
+   }
+  ]
+ },
+ {
+  "presetId": "standard",
+  "replays": [
+   {
+    "id": "standard-1001",
+    "players": [
+     "North and South: Expert bot",
+     "East and West: Club bot",
+     "North and South: Expert bot",
+     "East and West: Club bot"
+    ],
+    "moves": 504,
+    "result": {
+     "winner": 0,
+     "ruleId": "score",
+     "reason": "North and South reached 500 first, 567 to 423"
+    },
+    "keyMoments": 37
+   },
+   {
+    "id": "standard-1002",
+    "players": [
+     "North and South: Club bot",
+     "East and West: Beginner bot",
+     "North and South: Club bot",
+     "East and West: Beginner bot"
+    ],
+    "moves": 952,
+    "result": {
+     "winner": 0,
+     "ruleId": "score",
+     "reason": "North and South reached 500 first, 543 to -309"
+    },
+    "keyMoments": 13
+   },
+   {
+    "id": "standard-1003",
+    "players": [
+     "North and South: Club bot",
+     "East and West: Club bot",
+     "North and South: Club bot",
+     "East and West: Club bot"
+    ],
+    "moves": 448,
+    "result": {
+     "winner": 0,
+     "ruleId": "score",
+     "reason": "North and South reached 500 first, 559 to 139"
+    },
+    "keyMoments": 16
+   }
+  ]
+ },
+ {
+  "presetId": "simple",
+  "replays": [
+   {
+    "id": "simple-1001",
+    "players": [
+     "North and South: Expert bot",
+     "East and West: Club bot",
+     "North and South: Expert bot",
+     "East and West: Club bot"
+    ],
+    "moves": 392,
+    "result": {
+     "winner": 1,
+     "ruleId": "score",
+     "reason": "East and West reached 250 first, 317 to 231"
+    },
+    "keyMoments": 55
+   },
+   {
+    "id": "simple-1002",
+    "players": [
+     "North and South: Club bot",
+     "East and West: Beginner bot",
+     "North and South: Club bot",
+     "East and West: Beginner bot"
+    ],
+    "moves": 336,
+    "result": {
+     "winner": 0,
+     "ruleId": "score",
+     "reason": "North and South reached 250 first, 310 to 105"
+    },
+    "keyMoments": 21
+   },
+   {
+    "id": "simple-1003",
+    "players": [
+     "North and South: Club bot",
+     "East and West: Club bot",
+     "North and South: Club bot",
+     "East and West: Club bot"
+    ],
+    "moves": 392,
+    "result": {
+     "winner": 0,
+     "ruleId": "score",
+     "reason": "North and South reached 250 first, 289 to 205"
+    },
+    "keyMoments": 53
+   }
+  ]
+ }
+]
