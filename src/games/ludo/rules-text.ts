@@ -1,4 +1,5 @@
 import type { RuleText } from "../../core/game";
+import { MAX_PLIES } from "./engine";
 import type { LudoOptions } from "./options";
 
 /** Ludo rules in our own words, keyed by rule id. */
@@ -66,6 +67,11 @@ export function ludoRules(o: LudoOptions): RuleText[] {
       id: "win",
       title: "Winning",
       summary: "The first player to bring all four tokens home wins. These replays stop there; at a real table the others often play on for second place.",
+    },
+    {
+      id: "limit",
+      title: "Length limit (ours)",
+      summary: `Ludo cannot end in a draw at the table. A game that reaches ${MAX_PLIES.toLocaleString("en")} moves in all without a winner is stopped and counted as a draw. Real games never last that long; the limit is ours, so a simulation always ends.`,
     },
   ];
 }

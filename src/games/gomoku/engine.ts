@@ -219,7 +219,9 @@ export function playoutMove(s: GomokuState, rng: () => number): GomokuMove {
 export function heuristic(s: GomokuState, player: PlayerId): number {
   const n = s.n;
   const me = mark(player);
-  const W = [0, 0.01, 0.05, 0.25, 1.2];
+  // A window already full of one colour only exists inside a line of six or
+  // more under the exact-five rule, where it cannot win: it counts nothing.
+  const W = [0, 0.01, 0.05, 0.25, 1.2, 0];
   let z = 0;
   for (let r = 0; r < n; r++)
     for (let c = 0; c < n; c++)

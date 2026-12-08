@@ -1,4 +1,5 @@
 import type { RuleText } from "../../core/game";
+import { MAX_PLIES } from "./engine";
 import type { MorrisOptions } from "./options";
 
 /** Morris rules in our own words, keyed by rule id. */
@@ -48,6 +49,11 @@ export function morrisRules(o: MorrisOptions): RuleText[] {
       id: "draw",
       title: "Draws",
       summary: `The game is drawn if ${o.drawAfterQuietPlies} moves in a row pass after placing with no piece removed${o.twelve ? ", or if all 24 points fill up during placing" : ""}. Club rules vary here; this limit is ours.`,
+    },
+    {
+      id: "limit",
+      title: "Length limit (ours)",
+      summary: `A game that reaches ${MAX_PLIES / 2} moves each without a result is called a draw, even if pieces are still being removed. The limit is ours, so a simulation always ends.`,
     },
   ];
 }

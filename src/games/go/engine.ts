@@ -181,12 +181,13 @@ export function scores(s: GoState): [number, number] {
 }
 
 export function gameResult(s: GoState): GameResult | null {
-  const done = s.passes >= 2 ? "both players passed" : s.ply >= maxPlies(s.n) ? "the game hit the length limit" : null;
+  const done = s.passes >= 2 ? "both players passed" : s.ply >= maxPlies(s.n) ? "the game hit our length limit" : null;
   if (!done) return null;
   const [d, l] = scores(s);
-  if (d === l) return { winner: null, ruleId: "score", reason: `${done}: Dark ${d}, Light ${l} with komi, so the game is drawn` };
+  const ruleId = s.passes >= 2 ? "score" : "limit";
+  if (d === l) return { winner: null, ruleId, reason: `${done}: Dark ${d}, Light ${l} with komi, so the game is drawn` };
   const w: PlayerId = d > l ? 0 : 1;
-  return { winner: w, ruleId: "score", reason: `${done}: Dark ${d}, Light ${l} with komi, so ${PLAYER_NAMES[w]} wins by ${Math.abs(d - l)}` };
+  return { winner: w, ruleId, reason: `${done}: Dark ${d}, Light ${l} with komi, so ${PLAYER_NAMES[w]} wins by ${Math.abs(d - l)}` };
 }
 
 export function legalMoves(s: GoState): GoMove[] {

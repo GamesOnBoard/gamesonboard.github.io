@@ -1,4 +1,5 @@
 import type { RuleText } from "../../core/game";
+import { MAX_PLIES } from "./engine";
 import type { BackgammonOptions } from "./options";
 
 /** Backgammon rules in our own words, keyed by rule id. */
@@ -83,6 +84,11 @@ export function backgammonRules(o: BackgammonOptions): RuleText[] {
       title: "The doubling cube (not used here)",
       summary:
         "Match and money players add a doubling cube: before rolling, a player may offer to double the stakes, and the opponent must accept or give up the game. These replays leave it out so you can learn the checker play first.",
+    },
+    {
+      id: "limit",
+      title: "Length limit (ours)",
+      summary: `Backgammon cannot end in a draw at the table. A game that reaches ${MAX_PLIES / 2} turns each without a winner is stopped and counted as a draw. Real games never last that long; the limit is ours, so a simulation always ends.`,
     },
   ];
 }

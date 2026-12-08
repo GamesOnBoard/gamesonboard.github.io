@@ -97,7 +97,7 @@
      "Dark: Club bot",
      "Light: Beginner bot"
     ],
-    "moves": 17,
+    "moves": 19,
     "result": {
      "winner": 0,
      "ruleId": "win",
@@ -111,7 +111,7 @@
      "Dark: Club bot",
      "Light: Beginner bot"
     ],
-    "moves": 11,
+    "moves": 17,
     "result": {
      "winner": 0,
      "ruleId": "win",
@@ -125,13 +125,13 @@
      "Dark: Club bot",
      "Light: Club bot"
     ],
-    "moves": 23,
+    "moves": 17,
     "result": {
      "winner": 0,
      "ruleId": "win",
      "reason": "Dark made five in a row"
     },
-    "keyMoments": 3
+    "keyMoments": 4
    },
    {
     "id": "exact-1004",
@@ -139,13 +139,13 @@
      "Dark: Club bot",
      "Light: Club bot"
     ],
-    "moves": 13,
+    "moves": 225,
     "result": {
-     "winner": 0,
-     "ruleId": "win",
-     "reason": "Dark made five in a row"
+     "winner": null,
+     "ruleId": "draw",
+     "reason": "the board is full with no five in a row"
     },
-    "keyMoments": 4
+    "keyMoments": 8
    },
    {
     "id": "exact-1005",
@@ -153,13 +153,13 @@
      "Dark: Expert bot",
      "Light: Club bot"
     ],
-    "moves": 12,
+    "moves": 17,
     "result": {
-     "winner": 1,
+     "winner": 0,
      "ruleId": "win",
-     "reason": "Light made five in a row"
+     "reason": "Dark made five in a row"
     },
-    "keyMoments": 4
+    "keyMoments": 2
    },
    {
     "id": "exact-1006",
@@ -167,13 +167,13 @@
      "Dark: Expert bot",
      "Light: Club bot"
     ],
-    "moves": 16,
+    "moves": 17,
     "result": {
-     "winner": 1,
+     "winner": 0,
      "ruleId": "win",
-     "reason": "Light made five in a row"
+     "reason": "Dark made five in a row"
     },
-    "keyMoments": 4
+    "keyMoments": 3
    }
   ]
  },

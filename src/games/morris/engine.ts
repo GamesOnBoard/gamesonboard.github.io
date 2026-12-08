@@ -222,7 +222,7 @@ export function gameResult(s: MorrisState): GameResult | null {
   if (s.quietPlies >= s.options.drawAfterQuietPlies) {
     return { winner: null, ruleId: "draw", reason: `${s.options.drawAfterQuietPlies} moves in a row passed with no piece removed` };
   }
-  if (s.ply >= MAX_PLIES) return { winner: null, ruleId: "draw", reason: "the game hit the length limit" };
+  if (s.ply >= MAX_PLIES) return { winner: null, ruleId: "limit", reason: "the game hit our length limit" };
   return null;
 }
 

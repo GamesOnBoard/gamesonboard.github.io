@@ -183,7 +183,7 @@ export function gameResult(s: LudoState): GameResult | null {
       return { winner: q, ruleId: "win", reason: `${PLAYER_NAMES[q]} brought all four tokens home first` };
     }
   }
-  if (s.ply >= MAX_PLIES) return { winner: null, ruleId: "win", reason: "the game hit the length limit" };
+  if (s.ply >= MAX_PLIES) return { winner: null, ruleId: "limit", reason: "the game hit our length limit" };
   return null;
 }
 

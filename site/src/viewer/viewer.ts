@@ -1,5 +1,6 @@
 import { botSvg, type Mood } from "../bots";
 import { mountShell } from "./shell";
+import { parseDeepLink, plural } from "./links";
 import type { GameAdapter, ViewerReplay } from "./types";
 
 /**
@@ -198,7 +199,7 @@ function selectReplay(r: Replay | null) {
       s = game.apply(s, m, i, r);
       view.positions.push(s);
     });
-    $("game-meta").textContent = `${r.moves.length} moves · ${describeResult(r)} · ${r.keyMoments.length} key moments`;
+    $("game-meta").textContent = `${plural(r.moves.length, "move")} · ${describeResult(r)} · ${plural(r.keyMoments.length, "key moment")}`;
   } else {
     view.positions = [game.initial(null, view.options)];
     $("game-meta").textContent = "";
@@ -319,9 +320,11 @@ function renderBubble(animate: boolean) {
   $("bubble-key").hidden = true;
 
   let ruleCount = 0;
+  const shown = new Set<string>();
   const addRule = (id: string) => {
     const rule = rules.find((x) => x.id === id);
-    if (!rule) return;
+    if (!rule || shown.has(id)) return;
+    shown.add(id);
     const d = document.createElement("div");
     d.className = "rule-item";
     d.innerHTML = `<strong></strong><p></p>`;
@@ -436,7 +439,7 @@ function renderMoveList() {
 function show(step: number, animate = false) {
   view.thinkToken++;
   const max = view.replay ? view.replay.moves.length : 0;
-  view.step = Math.max(0, Math.min(max, step));
+  view.step = Number.isNaN(step) ? 0 : Math.max(0, Math.min(max, step));
   $<HTMLInputElement>("scrub").value = String(view.step);
   renderBoard(animate);
   renderBots(null);
@@ -547,26 +550,40 @@ document.addEventListener("keydown", (e) => {
 
 // Deep links: #preset=english&game=2&move=20
 async function start() {
-  const params = new URLSearchParams(location.hash.slice(1));
-  const presetId = PRESETS.some((p) => p.id === params.get("preset")) ? params.get("preset")! : view.presetId;
-  await selectPreset(presetId);
-  const game = Number(params.get("game") ?? 1) - 1;
-  if (view.replays[game]) {
-    $<HTMLSelectElement>("game-select").value = String(game);
-    selectReplay(view.replays[game]);
+  const link = parseDeepLink(location.hash, PRESETS.map((p) => p.id), PRESETS[0].id);
+  await selectPreset(link.presetId);
+  if (view.replays[link.game]) {
+    $<HTMLSelectElement>("game-select").value = String(link.game);
+    selectReplay(view.replays[link.game]);
   }
-  if (params.has("move")) show(Number(params.get("move")));
+  if (link.move !== null) show(link.move);
+}
+
+/** The link this view would have, or "" when it cannot be linked (custom games). */
+function currentHash(): string {
+  if (view.presetId === "custom" || !view.replay) return "";
+  const game = view.replays.indexOf(view.replay) + 1;
+  return `#preset=${view.presetId}&game=${game}&move=${view.step}`;
 }
 
 function updateHash() {
-  if (view.presetId === "custom" || !view.replay) return;
-  const game = view.replays.indexOf(view.replay) + 1;
   try {
-    history.replaceState(null, "", `#preset=${view.presetId}&game=${game}&move=${view.step}`);
+    const hash = currentHash();
+    // A custom game cannot be linked: drop the old link so it is not copied by mistake.
+    history.replaceState(null, "", hash || location.pathname + location.search);
   } catch {
     // Some embedded viewers block history changes; deep links are optional.
   }
 }
+
+// Links to another game on this page, typed or edited addresses, and Back or
+// Forward between them change only the hash: follow them.
+window.addEventListener("hashchange", () => {
+  if (location.hash !== currentHash()) {
+    stop();
+    void start();
+  }
+});
 
 // Fit the board into the space between the seats on desktop (any aspect ratio),
 // then match the players' seats and slider to the board's width.

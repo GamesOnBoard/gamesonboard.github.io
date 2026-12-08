@@ -313,7 +313,7 @@ export function gameResult(s: BackgammonState): GameResult | null {
     }
     return { winner: p, ruleId: "goal", reason: `${name} bore off all ${n} checkers first` };
   }
-  if (s.ply >= MAX_PLIES) return { winner: null, ruleId: "goal", reason: "the game hit the length limit" };
+  if (s.ply >= MAX_PLIES) return { winner: null, ruleId: "limit", reason: "the game hit our length limit" };
   return null;
 }
 

@@ -157,6 +157,7 @@ export function buildFactPacket(
 }
 
 const NUM = ["no", "one", "two", "three", "four"];
+const capitalise = (w: string) => w.charAt(0).toUpperCase() + w.slice(1);
 
 /** Version 1 explanations: sentence templates filled only from the packet. */
 export function explainMove(p: BackgammonPacket): MoveText {
@@ -173,7 +174,7 @@ export function explainMove(p: BackgammonPacket): MoveText {
     if (p.madePoints.length) {
       what += ` ${who} makes the ${list(p.madePoints.map(String))} point${p.madePoints.length > 1 ? "s" : ""}.`;
     }
-    if (p.borneOff > 0) what += ` ${p.borneOff === 1 ? "One checker is" : `${NUM[p.borneOff] ?? p.borneOff} checkers are`} borne off.`;
+    if (p.borneOff > 0) what += ` ${p.borneOff === 1 ? "One checker is" : `${capitalise(String(NUM[p.borneOff] ?? p.borneOff))} checkers are`} borne off.`;
   }
 
   const why: string[] = [];

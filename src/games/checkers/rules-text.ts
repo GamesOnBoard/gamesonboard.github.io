@@ -1,4 +1,5 @@
 import type { RuleText } from "../../core/game";
+import { MAX_PLIES } from "./engine";
 import type { CheckersOptions } from "./options";
 
 /**
@@ -82,6 +83,11 @@ export function checkersRules(o: CheckersOptions): RuleText[] {
       id: "draw.quiet-moves",
       title: "Draws",
       summary: `The game is a draw when neither player can make progress. Here, a game is drawn after ${o.drawAfterQuietPlies / 2} moves each with no capture and no man moved. Players can also agree to a draw.`,
+    },
+    {
+      id: "limit",
+      title: "Length limit (ours)",
+      summary: `A game that reaches ${MAX_PLIES / 2} moves each without a result is called a draw. Real games never last that long; the limit is ours, so a simulation always ends.`,
     },
   ];
 }

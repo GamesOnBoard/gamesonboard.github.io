@@ -292,7 +292,7 @@ export function gameResult(state: CheckersState): GameResult | null {
     };
   }
   if (state.ply >= MAX_PLIES) {
-    return { winner: null, ruleId: "draw.quiet-moves", reason: "the game ran too long and was called a draw" };
+    return { winner: null, ruleId: "limit", reason: `the game reached ${MAX_PLIES / 2} moves each, our length limit` };
   }
   return null;
 }
