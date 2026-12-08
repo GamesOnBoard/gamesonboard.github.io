@@ -70,6 +70,27 @@ export const urGuide: StrategyGuide = {
       ],
       tags: ["Bear off", "New piece"],
     },
+    {
+      id: "race-over",
+      title: "When the race is over",
+      lead: "Once no capture is possible, the game becomes pure counting.",
+      points: [
+        "When every piece of yours has passed every enemy piece, nothing can be hit any more. From then on, choose moves that waste the fewest rolls.",
+        "Rosettes still matter in the race: an extra roll is worth about two squares on average.",
+        "Avoid stacking several pieces where they need the same exact roll to finish. Spread them so a 1, a 2 and a 3 each have a use.",
+      ],
+    },
+    {
+      id: "mistakes",
+      title: "Common beginner mistakes",
+      lead: "What our bots punish most often.",
+      points: [
+        "Leaving a piece two squares in front of an enemy piece in the shared row, the most likely capture of all.",
+        "Moving a piece off the middle rosette for a small gain, which frees the square for the opponent.",
+        "Bringing every piece into the shared row at once, so there is no reserve on the safe row to strike back.",
+        "Skipping the rosette on square 14 to jump straight off, and losing the extra roll.",
+      ],
+    },
   ],
   sources: [
     {

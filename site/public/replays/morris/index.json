@@ -4,8 +4,10 @@
   "replays": [
    {
     "id": "nine-1001",
-    "dark": "Club bot",
-    "light": "Beginner bot",
+    "players": [
+     "Dark: Club bot",
+     "Light: Beginner bot"
+    ],
     "moves": 39,
     "result": {
      "winner": 0,
@@ -16,8 +18,10 @@
    },
    {
     "id": "nine-1002",
-    "dark": "Club bot",
-    "light": "Beginner bot",
+    "players": [
+     "Dark: Club bot",
+     "Light: Beginner bot"
+    ],
     "moves": 31,
     "result": {
      "winner": 0,
@@ -28,8 +32,10 @@
    },
    {
     "id": "nine-1003",
-    "dark": "Club bot",
-    "light": "Club bot",
+    "players": [
+     "Dark: Club bot",
+     "Light: Club bot"
+    ],
     "moves": 31,
     "result": {
      "winner": 0,
@@ -40,8 +46,10 @@
    },
    {
     "id": "nine-1004",
-    "dark": "Club bot",
-    "light": "Club bot",
+    "players": [
+     "Dark: Club bot",
+     "Light: Club bot"
+    ],
     "moves": 32,
     "result": {
      "winner": 1,
@@ -52,8 +60,10 @@
    },
    {
     "id": "nine-1005",
-    "dark": "Expert bot",
-    "light": "Club bot",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Club bot"
+    ],
     "moves": 18,
     "result": {
      "winner": 1,
@@ -64,8 +74,10 @@
    },
    {
     "id": "nine-1006",
-    "dark": "Expert bot",
-    "light": "Club bot",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Club bot"
+    ],
     "moves": 41,
     "result": {
      "winner": 0,
@@ -73,6 +85,34 @@
      "reason": "Light has only 2 pieces left"
     },
     "keyMoments": 2
+   },
+   {
+    "id": "nine-1007",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Expert bot"
+    ],
+    "moves": 55,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Light has only 2 pieces left"
+    },
+    "keyMoments": 3
+   },
+   {
+    "id": "nine-1008",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Expert bot"
+    ],
+    "moves": 34,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "Dark has only 2 pieces left"
+    },
+    "keyMoments": 0
    }
   ]
  },
@@ -81,8 +121,10 @@
   "replays": [
    {
     "id": "twelve-1001",
-    "dark": "Club bot",
-    "light": "Beginner bot",
+    "players": [
+     "Dark: Club bot",
+     "Light: Beginner bot"
+    ],
     "moves": 49,
     "result": {
      "winner": 0,
@@ -93,8 +135,10 @@
    },
    {
     "id": "twelve-1002",
-    "dark": "Club bot",
-    "light": "Beginner bot",
+    "players": [
+     "Dark: Club bot",
+     "Light: Beginner bot"
+    ],
     "moves": 25,
     "result": {
      "winner": 0,
@@ -105,8 +149,10 @@
    },
    {
     "id": "twelve-1003",
-    "dark": "Club bot",
-    "light": "Club bot",
+    "players": [
+     "Dark: Club bot",
+     "Light: Club bot"
+    ],
     "moves": 40,
     "result": {
      "winner": 1,
@@ -117,8 +163,10 @@
    },
    {
     "id": "twelve-1004",
-    "dark": "Club bot",
-    "light": "Club bot",
+    "players": [
+     "Dark: Club bot",
+     "Light: Club bot"
+    ],
     "moves": 34,
     "result": {
      "winner": 1,
@@ -129,8 +177,10 @@
    },
    {
     "id": "twelve-1005",
-    "dark": "Expert bot",
-    "light": "Club bot",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Club bot"
+    ],
     "moves": 41,
     "result": {
      "winner": 0,
@@ -141,8 +191,10 @@
    },
    {
     "id": "twelve-1006",
-    "dark": "Expert bot",
-    "light": "Club bot",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Club bot"
+    ],
     "moves": 54,
     "result": {
      "winner": 1,
@@ -150,6 +202,34 @@
      "reason": "Dark has only 2 pieces left"
     },
     "keyMoments": 2
+   },
+   {
+    "id": "twelve-1007",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Expert bot"
+    ],
+    "moves": 27,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Light is blocked and cannot move"
+    },
+    "keyMoments": 0
+   },
+   {
+    "id": "twelve-1008",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Expert bot"
+    ],
+    "moves": 51,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Light has only 2 pieces left"
+    },
+    "keyMoments": 0
    }
   ]
  },
@@ -158,8 +238,10 @@
   "replays": [
    {
     "id": "strict-1001",
-    "dark": "Club bot",
-    "light": "Beginner bot",
+    "players": [
+     "Dark: Club bot",
+     "Light: Beginner bot"
+    ],
     "moves": 29,
     "result": {
      "winner": 0,
@@ -170,8 +252,10 @@
    },
    {
     "id": "strict-1002",
-    "dark": "Club bot",
-    "light": "Beginner bot",
+    "players": [
+     "Dark: Club bot",
+     "Light: Beginner bot"
+    ],
     "moves": 29,
     "result": {
      "winner": 0,
@@ -182,8 +266,10 @@
    },
    {
     "id": "strict-1003",
-    "dark": "Club bot",
-    "light": "Club bot",
+    "players": [
+     "Dark: Club bot",
+     "Light: Club bot"
+    ],
     "moves": 47,
     "result": {
      "winner": 0,
@@ -194,8 +280,10 @@
    },
    {
     "id": "strict-1004",
-    "dark": "Club bot",
-    "light": "Club bot",
+    "players": [
+     "Dark: Club bot",
+     "Light: Club bot"
+    ],
     "moves": 39,
     "result": {
      "winner": 0,
@@ -206,8 +294,10 @@
    },
    {
     "id": "strict-1005",
-    "dark": "Expert bot",
-    "light": "Club bot",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Club bot"
+    ],
     "moves": 35,
     "result": {
      "winner": 0,
@@ -218,8 +308,10 @@
    },
    {
     "id": "strict-1006",
-    "dark": "Expert bot",
-    "light": "Club bot",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Club bot"
+    ],
     "moves": 32,
     "result": {
      "winner": 1,
@@ -227,6 +319,34 @@
      "reason": "Dark has only 2 pieces left"
     },
     "keyMoments": 0
+   },
+   {
+    "id": "strict-1007",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Expert bot"
+    ],
+    "moves": 22,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "Dark is blocked and cannot move"
+    },
+    "keyMoments": 1
+   },
+   {
+    "id": "strict-1008",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Expert bot"
+    ],
+    "moves": 44,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "Dark has only 2 pieces left"
+    },
+    "keyMoments": 1
    }
   ]
  }

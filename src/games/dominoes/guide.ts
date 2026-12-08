@@ -59,6 +59,26 @@ export const dominoGuide: StrategyGuide = {
       ],
       tags: ["Blocked"],
     },
+    {
+      id: "first-tile",
+      title: "The first tile",
+      lead: "The opening tile sets the two numbers everyone plays to.",
+      points: [
+        "Lead a tile whose numbers you hold several of. Both ends then show numbers you can follow.",
+        "A heavy double is a fine opening when you have other tiles of that number: it gets weight out of your hand and you can play on it.",
+        "Avoid opening with a tile whose numbers you hold none of; you hand both ends to your opponent.",
+      ],
+    },
+    {
+      id: "boneyard",
+      title: "With the boneyard",
+      lead: "When stuck players must draw, the hand plays differently.",
+      points: [
+        "Drawing adds tiles and pips to your hand, so forcing your opponent to draw is worth even more than forcing a pass.",
+        "Tiles left in the boneyard are hidden from both players. Count them in with the unseen tiles when you work out what your opponent may hold.",
+        "With the draw rule hands rarely block, so racing to go out matters more than holding a low pip count.",
+      ],
+    },
   ],
   sources: [
     { ...FOSTER_HOYLE, note: "The block and draw games for two players and their scoring; its general advice on playing heavy tiles and doubles early. Rules in our own words." },

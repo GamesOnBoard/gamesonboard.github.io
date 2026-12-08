@@ -59,6 +59,26 @@ export const heartsGuide: StrategyGuide = {
       ],
     },
     {
+      id: "voids",
+      title: "Using a void",
+      lead: "Once you are out of a suit, every trick in it is a chance to unload.",
+      points: [
+        "When you cannot follow suit, throw the Q♠ first if you still hold it. Nothing else costs as much.",
+        "Next, throw high hearts, then high cards in suits where you might be forced to win a trick later.",
+        "Watch for the reverse: once an opponent shows out of a suit, leading that suit invites them to throw points on whoever wins it, which may be you.",
+      ],
+    },
+    {
+      id: "scoreboard",
+      title: "Play to the scoreboard",
+      lead: "The match ends when anyone reaches the limit, and the lowest score wins.",
+      points: [
+        "If you are far ahead (lowest), try to end the match: points dumped on the player near the limit push them over.",
+        "If you are behind, avoid ending it: do not hand a high-scoring player the points that finish the game while someone else leads.",
+        "When choosing who should take an unavoidable trick, prefer the current leader. A point on the leader is worth more to you than a point on someone already far behind.",
+      ],
+    },
+    {
       id: "mistakes",
       title: "Common beginner mistakes",
       lead: "",

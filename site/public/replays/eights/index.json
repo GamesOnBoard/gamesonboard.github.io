@@ -85,6 +85,34 @@
      "reason": "South reached 100 points first, 141 to 30"
     },
     "keyMoments": 1
+   },
+   {
+    "id": "standard-1007",
+    "players": [
+     "South: Expert bot",
+     "North: Expert bot"
+    ],
+    "moves": 168,
+    "result": {
+     "winner": 0,
+     "ruleId": "match",
+     "reason": "South reached 100 points first, 149 to 19"
+    },
+    "keyMoments": 0
+   },
+   {
+    "id": "standard-1008",
+    "players": [
+     "South: Expert bot",
+     "North: Expert bot"
+    ],
+    "moves": 317,
+    "result": {
+     "winner": 1,
+     "ruleId": "match",
+     "reason": "North reached 100 points first, 113 to 68"
+    },
+    "keyMoments": 1
    }
   ]
  },
@@ -174,6 +202,34 @@
      "reason": "North reached 100 points first, 105 to 79"
     },
     "keyMoments": 8
+   },
+   {
+    "id": "drawone-1007",
+    "players": [
+     "South: Expert bot",
+     "North: Expert bot"
+    ],
+    "moves": 411,
+    "result": {
+     "winner": 0,
+     "ruleId": "match",
+     "reason": "South reached 100 points first, 113 to 71"
+    },
+    "keyMoments": 4
+   },
+   {
+    "id": "drawone-1008",
+    "players": [
+     "South: Expert bot",
+     "North: Expert bot"
+    ],
+    "moves": 256,
+    "result": {
+     "winner": 0,
+     "ruleId": "match",
+     "reason": "South reached 100 points first, 104 to 32"
+    },
+    "keyMoments": 0
    }
   ]
  },
@@ -263,6 +319,34 @@
      "reason": "South reached 50 points first, 102 to 38"
     },
     "keyMoments": 9
+   },
+   {
+    "id": "short-1007",
+    "players": [
+     "South: Expert bot",
+     "North: Expert bot"
+    ],
+    "moves": 83,
+    "result": {
+     "winner": 1,
+     "ruleId": "match",
+     "reason": "North reached 50 points first, 60 to 45"
+    },
+    "keyMoments": 4
+   },
+   {
+    "id": "short-1008",
+    "players": [
+     "South: Expert bot",
+     "North: Expert bot"
+    ],
+    "moves": 269,
+    "result": {
+     "winner": 0,
+     "ruleId": "match",
+     "reason": "South reached 50 points first, 57 to 26"
+    },
+    "keyMoments": 5
    }
   ]
  }

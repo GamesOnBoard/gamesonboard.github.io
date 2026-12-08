@@ -11,7 +11,7 @@ import type { FoxGeeseOptions } from "./options";
 export const FOXGEESE_LEVELS: Record<string, AlphaBetaLevel> = {
   beginner: { id: "beginner", name: "Beginner bot", iterations: 0, playoutDepth: 0, depth: 1, noise: 0.1 },
   club: { id: "club", name: "Club bot", iterations: 0, playoutDepth: 0, depth: 2, noise: 0.02 },
-  expert: { id: "expert", name: "Expert bot", iterations: 0, playoutDepth: 0, depth: 4, noise: 0 },
+  expert: { id: "expert", name: "Expert bot", iterations: 0, playoutDepth: 0, depth: 4, noise: 0.004 },
 };
 
 export interface FoxGeeseReplayMove extends FoxGeeseMove {

@@ -85,6 +85,34 @@
      "reason": "Dark filled the opposite point"
     },
     "keyMoments": 1
+   },
+   {
+    "id": "standard-1007",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Expert bot"
+    ],
+    "moves": 96,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "Light filled the opposite point"
+    },
+    "keyMoments": 3
+   },
+   {
+    "id": "standard-1008",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Expert bot"
+    ],
+    "moves": 93,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Dark filled the opposite point"
+    },
+    "keyMoments": 2
    }
   ]
  },
@@ -174,6 +202,34 @@
      "reason": "Light filled the opposite point"
     },
     "keyMoments": 7
+   },
+   {
+    "id": "quick-1007",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Expert bot"
+    ],
+    "moves": 71,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Dark filled the opposite point"
+    },
+    "keyMoments": 0
+   },
+   {
+    "id": "quick-1008",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Expert bot"
+    ],
+    "moves": 70,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "Light filled the opposite point"
+    },
+    "keyMoments": 1
    }
   ]
  },
@@ -263,6 +319,34 @@
      "reason": "Dark filled the opposite point"
     },
     "keyMoments": 2
+   },
+   {
+    "id": "long-1007",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Expert bot"
+    ],
+    "moves": 72,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "Light filled the opposite point"
+    },
+    "keyMoments": 0
+   },
+   {
+    "id": "long-1008",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Expert bot"
+    ],
+    "moves": 98,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "Light filled the opposite point"
+    },
+    "keyMoments": 1
    }
   ]
  }

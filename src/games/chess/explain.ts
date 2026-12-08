@@ -168,6 +168,8 @@ export function strategyTags(p: ChessPacket): StrategyTag[] {
     else if (p.piece === "queen" && p.ply < 10) tags.push({ id: "risk", label: "Early queen", detail: "An early queen can be chased by smaller pieces, losing time." });
   }
   if (p.piece === "pawn" && !p.captured && !p.promo && (p.player === 0 ? p.to[1] >= "6" : p.to[1] <= "3")) tags.push({ id: "threat", label: "Push the pawn", detail: "An advanced pawn heads for promotion." });
+  if (p.piece === "king" && !p.castle && !p.check && Math.max(...p.material) <= 16 && "cdef".includes(p.to[0]) && "3456".includes(p.to[1]))
+    tags.push({ id: "safe", label: "Active king", detail: "With most pieces traded, the king is safe to walk to the centre, where it supports pawns and attacks enemy ones." });
   if (p.exposed) tags.push({ id: "risk", label: "Exposed", detail: `The ${p.promo ?? p.piece} on ${p.to} can be taken at a loss next move.` });
   if (tags.length === 0 || (tags.length === 1 && tags[0].id === "only")) tags.push({ id: "quiet", label: "Improve a piece", detail: "A quiet move that gives a piece more scope." });
   return tags;

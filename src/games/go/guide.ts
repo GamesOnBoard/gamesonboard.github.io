@@ -60,6 +60,38 @@ export const goGuide: StrategyGuide = {
       tags: ["Build up", "Pass", "Game over"],
     },
     {
+      id: "ladders",
+      title: "Ladders and nets",
+      lead: "Two ways to capture a stone that is trying to run.",
+      points: [
+        "A ladder chases a stone in a zigzag with atari after atari until it hits the edge and dies. Before starting one, trace the zigzag across the board: a friendly stone of the runner's in its path breaks the ladder and leaves your chasing stones full of holes.",
+        "A net (also called a loose capture) does not give atari at all. It places a stone a little away so the runner has nowhere to go, whichever way it turns.",
+        "Use a net when the ladder does not work. It is often the quieter and stronger move.",
+      ],
+    },
+    {
+      id: "eye-shapes",
+      title: "Eye space: who plays the vital point",
+      lead: "Small eye shapes live or die by one key point.",
+      points: [
+        "Three empty points in a row inside a group: whoever plays the middle point first decides. If the owner plays it, two eyes; if the opponent does, one.",
+        "Four empty points in a straight line inside a group is alive on its own, since the opponent cannot take both middle points.",
+        "A square block of four empty points is dead whatever the owner does. A bent line of four in the middle of the board is usually alive.",
+        "Near the edge and in the corner, eye space shrinks. Expand the group's space before the opponent reduces it.",
+      ],
+    },
+    {
+      id: "endgame",
+      title: "The endgame: borders and sente",
+      lead: "Close borders in order of size, and keep the initiative when you can.",
+      points: [
+        "A sente move is one the opponent must answer. Play your sente endgame moves early: they gain points and keep the turn.",
+        "A gote move gains points but hands the turn over. Compare its size with the sente moves before you play it.",
+        "Moves on the first line are usually smallest; moves that block a border on the second or third line are often worth several points each.",
+        "Under area scoring (used here), filling the last neutral points also counts. Do not pass while a point can still be claimed.",
+      ],
+    },
+    {
       id: "mistakes",
       title: "Common beginner mistakes",
       lead: "",

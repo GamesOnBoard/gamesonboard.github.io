@@ -49,6 +49,22 @@
      "reason": "a score reached 50: South has the lowest score, 25"
     },
     "keyMoments": 13
+   },
+   {
+    "id": "quick-1004",
+    "players": [
+     "South: Expert bot",
+     "West: Expert bot",
+     "North: Expert bot",
+     "East: Expert bot"
+    ],
+    "moves": 260,
+    "result": {
+     "winner": 3,
+     "ruleId": "end",
+     "reason": "a score reached 50: East has the lowest score, 8"
+    },
+    "keyMoments": 4
    }
   ]
  },
@@ -100,6 +116,22 @@
      "winner": 0,
      "ruleId": "end",
      "reason": "a score reached 100: South has the lowest score, 53"
+    },
+    "keyMoments": 16
+   },
+   {
+    "id": "classic-1004",
+    "players": [
+     "South: Expert bot",
+     "West: Expert bot",
+     "North: Expert bot",
+     "East: Expert bot"
+    ],
+    "moves": 496,
+    "result": {
+     "winner": 2,
+     "ruleId": "end",
+     "reason": "a score reached 100: North has the lowest score, 45"
     },
     "keyMoments": 16
    }
@@ -155,6 +187,22 @@
      "reason": "a score reached 100: East has the lowest score, 47"
     },
     "keyMoments": 52
+   },
+   {
+    "id": "jack-1004",
+    "players": [
+     "South: Expert bot",
+     "West: Expert bot",
+     "North: Expert bot",
+     "East: Expert bot"
+    ],
+    "moves": 936,
+    "result": {
+     "winner": 0,
+     "ruleId": "end",
+     "reason": "a score reached 100: South has the lowest score, 4"
+    },
+    "keyMoments": 9
    }
   ]
  }

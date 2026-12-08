@@ -86,7 +86,9 @@ export function strategyTags(p: LiarsPacket): StrategyTag[] {
   const who = PLAYER_NAMES[p.player];
   if (p.kind !== "bid") {
     const right = p.loser !== p.player;
-    return [{ id: right ? "capture" : "risk", label: right ? "Good call" : "Bad call", detail: `${who} ${right ? "was right" : "was wrong"}: ${p.actual} counted against a bid of ${p.standing!.q}.` }];
+    const call: StrategyTag = { id: right ? "capture" : "risk", label: right ? "Good call" : "Bad call", detail: `${who} ${right ? "was right" : "was wrong"}: ${p.actual} counted against a bid of ${p.standing!.q}.` };
+    if (p.kind === "spot") return [call, { id: "threat", label: "Spot-on call", detail: "Claims the count is exactly the bid: a long shot that pays only on an exact match." }];
+    return [call];
   }
   if (p.bluff) return [{ id: "risk", label: "Bluff", detail: `${who} holds no ${p.bid!.f}s${p.wild ? " or 1s" : ""} at all.` }];
   if (!p.standing) return [{ id: "quiet", label: "Opening bid", detail: `${who} holds ${p.own} that count for this bid.` }];

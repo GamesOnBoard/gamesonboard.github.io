@@ -47,6 +47,28 @@ export const morrisGuide: StrategyGuide = {
         "When a player is down to three pieces they may fly to any empty point (unless the No flying rule is set). Three flying pieces are dangerous, so do not let the opponent keep two open lines.",
         "With more pieces against a flying player, make sure every one of their potential mills is blocked before you attack.",
       ],
+      tags: ["Fly"],
+    },
+    {
+      id: "removals",
+      title: "Choosing what to remove",
+      lead: "A mill wins a piece, but which piece matters as much as the mill.",
+      points: [
+        "Pieces standing in a closed mill are protected: you can only take one if every enemy piece is in a mill.",
+        "First take a piece that is one step from closing a mill, so the threat disappears with it.",
+        "Next best is a piece that blocks one of your own half-built lines. Removing it reopens your threat.",
+        "Late in the game, take the piece that gives your opponent room to move. A player with no legal move loses, whatever the count.",
+      ],
+    },
+    {
+      id: "count",
+      title: "Count pieces in hand",
+      lead: "In the placing phase, the last piece placed often decides a race.",
+      points: [
+        "Both sides place the same number of pieces, so whoever moves second places the last one. That last piece can block or close a line with no reply.",
+        "If you are about to run out of pieces in hand, make sure your own pieces on the board still have free neighbours for the moving phase.",
+        "A two-in-a-row with its third point empty is worth more while your opponent has pieces in hand to block it, so build several at once rather than one at a time.",
+      ],
     },
     {
       id: "mistakes",

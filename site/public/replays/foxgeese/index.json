@@ -85,6 +85,34 @@
      "reason": "the fox captured 5 geese, too many for the rest to trap it"
     },
     "keyMoments": 0
+   },
+   {
+    "id": "classic-1007",
+    "players": [
+     "Geese: Expert bot",
+     "Fox: Expert bot"
+    ],
+    "moves": 28,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "the fox captured 5 geese, too many for the rest to trap it"
+    },
+    "keyMoments": 0
+   },
+   {
+    "id": "classic-1008",
+    "players": [
+     "Geese: Expert bot",
+     "Fox: Expert bot"
+    ],
+    "moves": 54,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "the fox captured 6 geese, too many for the rest to trap it"
+    },
+    "keyMoments": 0
    }
   ]
  },
@@ -174,6 +202,34 @@
      "reason": "the fox captured 10 geese, too many for the rest to trap it"
     },
     "keyMoments": 10
+   },
+   {
+    "id": "seventeen-1007",
+    "players": [
+     "Geese: Expert bot",
+     "Fox: Expert bot"
+    ],
+    "moves": 62,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "the fox slipped behind every goose, so they can never trap it"
+    },
+    "keyMoments": 12
+   },
+   {
+    "id": "seventeen-1008",
+    "players": [
+     "Geese: Expert bot",
+     "Fox: Expert bot"
+    ],
+    "moves": 76,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "the fox captured 9 geese, too many for the rest to trap it"
+    },
+    "keyMoments": 9
    }
   ]
  },
@@ -263,6 +319,34 @@
      "reason": "the fox slipped behind every goose, so they can never trap it"
     },
     "keyMoments": 12
+   },
+   {
+    "id": "straight-1007",
+    "players": [
+     "Geese: Expert bot",
+     "Fox: Expert bot"
+    ],
+    "moves": 90,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "the fox slipped behind every goose, so they can never trap it"
+    },
+    "keyMoments": 18
+   },
+   {
+    "id": "straight-1008",
+    "players": [
+     "Geese: Expert bot",
+     "Fox: Expert bot"
+    ],
+    "moves": 110,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "the fox captured 5 geese, too many for the rest to trap it"
+    },
+    "keyMoments": 11
    }
   ]
  }

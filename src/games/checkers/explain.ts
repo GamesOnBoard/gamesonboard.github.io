@@ -262,7 +262,14 @@ export function strategyTags(p: FactPacket): StrategyTag[] {
   }
   if (p.promotes) tags.push({ id: "king", label: "Crown a king", detail: "A king can move backward too, which makes it far stronger than a man." });
   if (p.threats.length > 0) tags.push({ id: "threat", label: "Make a threat", detail: `Now attacks ${list(p.threats)}.` });
-  if (p.piecesAtRisk.length > 0) {
+  if (p.piecesAtRisk.length > 0 && p.captured.length === 0 && p.legalMoveCount > 1 && p.winPct >= 60 && p.swing >= 0) {
+    // Gives a man away while the bot's own estimate holds up: the forced reply should pay it back.
+    tags.push({
+      id: "threat",
+      label: "Set up a shot",
+      detail: `Leaves ${list(p.piecesAtRisk)} open to capture, yet the bot still rates its chances at ${p.winPct}%. The forced jump should open something up.`,
+    });
+  } else if (p.piecesAtRisk.length > 0) {
     tags.push({
       id: "risk",
       label: p.captured.length > 0 ? "Trade" : "Offer a trade",

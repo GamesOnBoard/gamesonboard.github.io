@@ -48,6 +48,26 @@ export const fourrowGuide: StrategyGuide = {
       ],
     },
     {
+      id: "follow-up",
+      title: "Follow-up: answering in the same column",
+      lead: "A simple habit that gives the second player a solid defence.",
+      points: [
+        "If you are the second player, answering each move directly on top of it, in the same column, means you claim every even-row cell in those columns. Analysts call this follow-up play claimeven.",
+        "Follow-up only works where the opponent has no odd-row threats. Use it in columns where it is safe, and break off to block when it is not.",
+        "The first player beats it by building a threat on an odd row, so that following up would hand over the winning cell.",
+      ],
+    },
+    {
+      id: "seven-trap",
+      title: "Shapes that make two threats",
+      lead: "Some small patterns turn into a double threat by themselves.",
+      points: [
+        "The seven: three discs along a row plus two going up a diagonal from one end form a 7 shape that threatens two cells at once. Look for it in the lower rows.",
+        "Two threats in the same column, one directly above the other, win: once the opponent blocks the lower one, you play on top of it.",
+        "On the larger 9x7 grid there is more room to the sides, so horizontal threats are harder to stop and the centre matters a little less.",
+      ],
+    },
+    {
       id: "mistakes",
       title: "Common beginner mistakes",
       lead: "",

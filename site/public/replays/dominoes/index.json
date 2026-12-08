@@ -85,6 +85,34 @@
      "reason": "South reached 50 points first, 60 to 5"
     },
     "keyMoments": 2
+   },
+   {
+    "id": "block-1007",
+    "players": [
+     "South: Expert bot",
+     "North: Expert bot"
+    ],
+    "moves": 91,
+    "result": {
+     "winner": 0,
+     "ruleId": "match",
+     "reason": "South reached 50 points first, 61 to 33"
+    },
+    "keyMoments": 4
+   },
+   {
+    "id": "block-1008",
+    "players": [
+     "South: Expert bot",
+     "North: Expert bot"
+    ],
+    "moves": 76,
+    "result": {
+     "winner": 1,
+     "ruleId": "match",
+     "reason": "North reached 50 points first, 52 to 10"
+    },
+    "keyMoments": 3
    }
   ]
  },
@@ -174,6 +202,34 @@
      "reason": "North reached 50 points first, 58 to 0"
     },
     "keyMoments": 0
+   },
+   {
+    "id": "draw-1007",
+    "players": [
+     "South: Expert bot",
+     "North: Expert bot"
+    ],
+    "moves": 119,
+    "result": {
+     "winner": 0,
+     "ruleId": "match",
+     "reason": "South reached 50 points first, 58 to 26"
+    },
+    "keyMoments": 1
+   },
+   {
+    "id": "draw-1008",
+    "players": [
+     "South: Expert bot",
+     "North: Expert bot"
+    ],
+    "moves": 73,
+    "result": {
+     "winner": 0,
+     "ruleId": "match",
+     "reason": "South reached 50 points first, 64 to 14"
+    },
+    "keyMoments": 1
    }
   ]
  },
@@ -261,6 +317,34 @@
      "winner": 1,
      "ruleId": "match",
      "reason": "North reached 100 points first, 103 to 84"
+    },
+    "keyMoments": 3
+   },
+   {
+    "id": "long-1007",
+    "players": [
+     "South: Expert bot",
+     "North: Expert bot"
+    ],
+    "moves": 133,
+    "result": {
+     "winner": 0,
+     "ruleId": "match",
+     "reason": "South reached 100 points first, 105 to 48"
+    },
+    "keyMoments": 1
+   },
+   {
+    "id": "long-1008",
+    "players": [
+     "South: Expert bot",
+     "North: Expert bot"
+    ],
+    "moves": 163,
+    "result": {
+     "winner": 1,
+     "ruleId": "match",
+     "reason": "North reached 100 points first, 101 to 12"
     },
     "keyMoments": 3
    }

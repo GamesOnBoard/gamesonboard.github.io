@@ -61,6 +61,17 @@ export const hexGuide: StrategyGuide = {
       tags: ["Advance", "Allows a win"],
     },
     {
+      id: "ladders",
+      title: "Ladders along the edge",
+      lead: "A row of forced moves along an edge decides many games.",
+      points: [
+        "A ladder happens when you push along the second row toward your edge and the opponent blocks each step on the first row. Each of your stones threatens to connect, so they must answer every time.",
+        "Ladders favour the defender unless they run into one of your stones further along. That stone is called a ladder escape: plan for one before you start the ladder.",
+        "If you are the one blocking, check where the ladder leads. If it ends at an escape for your opponent, cut it short earlier.",
+        "Ladders on the third row exist too, and are easier for the attacker, because a stone on the third row is often already safely connected.",
+      ],
+    },
+    {
       id: "mistakes",
       title: "Common beginner mistakes",
       lead: "",

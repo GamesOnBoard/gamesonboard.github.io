@@ -150,6 +150,7 @@ export function strategyTags(p: MorrisPacket): StrategyTag[] {
   } else if (p.threats.length === 1) {
     tags.push({ id: "threat", label: "Threaten a mill", detail: `${who} can close a mill at ${p.threats[0]} next turn unless ${foe} blocks it.` });
   }
+  if (p.flew && !p.removed) tags.push({ id: "king", label: "Fly", detail: `With only three pieces, ${who} may jump to any empty point.` });
   if (p.opensMill) tags.push({ id: "king", label: "Open a mill", detail: "Steps out of a mill so it can step back in and close it again next turn." });
   if (p.foeThreats.length > 0 && !p.removed) {
     tags.push({ id: "risk", label: "Allows a threat", detail: `${foe} can close a mill at ${list(p.foeThreats)}.` });

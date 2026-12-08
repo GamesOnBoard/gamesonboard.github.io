@@ -48,6 +48,26 @@ export const spadesGuide: StrategyGuide = {
       ],
       tags: ["Set", "Bags", "Win the trick", "High card", "Play under", "Only card"],
     },
+    {
+      id: "nil",
+      title: "When to bid nil",
+      lead: "With the Nil rule, a hand with no tricks in it can be worth 100 points.",
+      points: [
+        "A good nil hand has no high spades, few spades overall, and low cards in the other suits. A void in a side suit helps, since you can throw dangerous cards when it is led.",
+        "A single ace or king anywhere is usually enough to sink a nil. Bid it only if your partner is likely to be able to cover that suit.",
+        "If your partner bids nil, your job changes: win the tricks they might be stuck with, and lead suits where they can play low.",
+      ],
+    },
+    {
+      id: "trick-play",
+      title: "Second hand low, third hand high",
+      lead: "Old rules of thumb that still guide trick play.",
+      points: [
+        "Second to play to a trick, play low: your partner plays last and can win it more cheaply.",
+        "Third to play, play high enough to beat the cards already down, so the last player has to use a big card to take it.",
+        "Lead from a suit where you hold a sequence of high cards, such as king and queen together. It is hard for the opponents to win the trick cheaply.",
+      ],
+    },
   ],
   sources: [
     {

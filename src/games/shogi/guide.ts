@@ -49,6 +49,40 @@ export const shogiGuide: StrategyGuide = {
       ],
       tags: ["Checkmate", "Improve a piece", "Only move"],
     },
+    {
+      id: "rook-styles",
+      title: "Static rook or ranging rook",
+      lead: "The first big choice in shogi is where your rook will fight.",
+      points: [
+        "Static rook openings leave the rook on its home file and push the pawn in front of it, aiming the attack down the right side of the board.",
+        "Ranging rook openings swing the rook across to the centre or the left, then build the castle on the side the rook left. The game becomes slower, and the defender counter-attacks.",
+        "Whichever you pick, castle on the side away from your rook. The rook attacks; the king hides where the fighting is not.",
+        "Static rook players often use the Yagura or Funabori castles; ranging rook players favour the Mino castle, which is quick to build and hard to break from the side.",
+      ],
+      tags: ["Swing the rook"],
+    },
+    {
+      id: "endgame-race",
+      title: "The endgame is a race",
+      lead: "Near the end, speed counts for more than material.",
+      points: [
+        "Count moves, not pieces: if you can mate in three and your opponent needs four, ignore their threats and attack.",
+        "A brinkmate threat (a position where mate follows next move whatever the defender does, unless they find a check) is often stronger than giving check now.",
+        "Attack the king's castle from the side or with pawn drops to the head of its defenders. Pieces in hand make this possible from anywhere.",
+        "Mind the drop rules: you may not drop a pawn on a file where you already have an unpromoted pawn, and you may not give checkmate by dropping a pawn.",
+      ],
+    },
+    {
+      id: "mistakes",
+      title: "Common beginner mistakes",
+      lead: "What our bots punish most often.",
+      points: [
+        "Forgetting that every captured piece changes sides. A trade that looks even can hand your opponent a strong drop.",
+        "Leaving the king in its starting square while the attack starts.",
+        "Promoting silvers or knights without thinking: an unpromoted silver can step back diagonally, which a gold cannot.",
+        "Advancing too many pawns early, which leaves holes where enemy pieces can be dropped.",
+      ],
+    },
   ],
   sources: [
     {

@@ -51,6 +51,18 @@ export const mancalaGuide: StrategyGuide = {
       tags: ["No clean sweep"],
     },
     {
+      id: "quiet",
+      title: "Kalah: moves that wait",
+      lead: "When no free turn or capture is on, keep seeds home and spoil nothing.",
+      points: [
+        "A quiet move that stops short of the opponent's side keeps those seeds counting for you if the game ends suddenly.",
+        "Moving a small pit far from your store often changes the counts of several pits at once. Check that you have not just broken a free turn you were saving.",
+        "Count the opponent's options after your move. A quiet move that removes their free turn or capture is worth more than any seed you could take.",
+        "Watch the seed totals: once you hold more than half of all seeds in your store, the game is won.",
+      ],
+      tags: ["Build up"],
+    },
+    {
       id: "mistakes",
       title: "Common beginner mistakes",
       lead: "",

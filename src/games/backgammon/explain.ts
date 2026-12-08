@@ -227,6 +227,9 @@ export function strategyTags(p: BackgammonPacket): StrategyTag[] {
   const home = p.madePoints.filter((k) => k <= 6);
   if (home.length) {
     tags.push({ id: "king", label: "Close a home point", detail: `${foe} can no longer land on the ${list(home.map(String))} point, which matters if ${foe} is ever hit.` });
+  } else if (p.madePoints.some((k) => k >= 19)) {
+    const deep = p.madePoints.filter((k) => k >= 19);
+    tags.push({ id: "safe", label: "Anchor", detail: `Holds the ${list(deep.map(String))} point in ${foe}'s home board: a safe landing spot that ${foe} can never hit.` });
   } else if (p.madePoints.length) {
     tags.push({ id: "king", label: "Make a point", detail: `Two checkers on the ${list(p.madePoints.map(String))} point block ${foe} and are safe from hits.` });
   }

@@ -85,6 +85,34 @@
      "reason": "Black checkmated the red general"
     },
     "keyMoments": 3
+   },
+   {
+    "id": "standard-1007",
+    "players": [
+     "Red: Expert bot",
+     "Black: Expert bot"
+    ],
+    "moves": 172,
+    "result": {
+     "winner": null,
+     "ruleId": "limit",
+     "reason": "the game hit the length limit"
+    },
+    "keyMoments": 1
+   },
+   {
+    "id": "standard-1008",
+    "players": [
+     "Red: Expert bot",
+     "Black: Expert bot"
+    ],
+    "moves": 193,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Red checkmated the black general"
+    },
+    "keyMoments": 5
    }
   ]
  },
@@ -174,6 +202,34 @@
      "reason": "Black has no legal move left"
     },
     "keyMoments": 8
+   },
+   {
+    "id": "nocannons-1007",
+    "players": [
+     "Red: Expert bot",
+     "Black: Expert bot"
+    ],
+    "moves": 55,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Red checkmated the black general"
+    },
+    "keyMoments": 4
+   },
+   {
+    "id": "nocannons-1008",
+    "players": [
+     "Red: Expert bot",
+     "Black: Expert bot"
+    ],
+    "moves": 263,
+    "result": {
+     "winner": null,
+     "ruleId": "limit",
+     "reason": "the game hit the length limit"
+    },
+    "keyMoments": 4
    }
   ]
  },
@@ -263,6 +319,34 @@
      "reason": "Red checkmated the black general"
     },
     "keyMoments": 1
+   },
+   {
+    "id": "stalemate-2007",
+    "players": [
+     "Red: Expert bot",
+     "Black: Expert bot"
+    ],
+    "moves": 161,
+    "result": {
+     "winner": null,
+     "ruleId": "limit",
+     "reason": "the game hit the length limit"
+    },
+    "keyMoments": 3
+   },
+   {
+    "id": "stalemate-2008",
+    "players": [
+     "Red: Expert bot",
+     "Black: Expert bot"
+    ],
+    "moves": 258,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "Black checkmated the red general"
+    },
+    "keyMoments": 3
    }
   ]
  }

@@ -51,6 +51,26 @@ export const ginGuide: StrategyGuide = {
       tags: ["Lay off"],
     },
     {
+      id: "live-cards",
+      title: "Live and dead cards",
+      lead: "A card in the discard pile cannot help anyone again.",
+      points: [
+        "If two of the four sevens are already discarded, your pair of sevens can never become a set. Keep pairs and runs whose missing cards are still live.",
+        "A card next to discards in its suit is safer to throw: if 8♣ and 9♣ are gone, your 7♣ cannot fit a club run with them.",
+        "Late in the hand, count what is still possible for you. A hand full of dead pairs is just deadwood.",
+      ],
+    },
+    {
+      id: "gin-only",
+      title: "With the Gin only rule",
+      lead: "No knocking means every hand is a race to a perfect hand.",
+      points: [
+        "Deadwood only matters when the stock runs out, so you can keep high pairs and long shots far longer.",
+        "Look for flexible cards that fit both a set and a run, such as a 7♥ when you hold 7♣ and 8♥. They double your ways to finish.",
+        "Watch your opponent's pickups even more closely. With no early knock to fear, stopping their last meld is the main defence.",
+      ],
+    },
+    {
       id: "mistakes",
       title: "Common beginner mistakes",
       lead: "",

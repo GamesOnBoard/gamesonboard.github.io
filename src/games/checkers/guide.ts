@@ -35,7 +35,7 @@ export const checkersGuide: StrategyGuide = {
         "Before every move, look at what your opponent will be forced to do, and what that opens up.",
         "The same weapon cuts both ways: a move that leaves one man hanging can let the other side force a whole chain.",
       ],
-      tags: ["Multi-jump", "Make a threat", "Win material"],
+      tags: ["Multi-jump", "Make a threat", "Win material", "Set up a shot"],
     },
     {
       id: "trades",
@@ -67,6 +67,27 @@ export const checkersGuide: StrategyGuide = {
         "Kings fly across any number of empty squares, so even one king is a huge threat. Keep files and diagonals closed to stop an early king.",
         "You must take the largest capture available, which makes long combinations both possible and easy to walk into.",
         "Men capture backwards too, so a man that looks safe from behind is not.",
+      ],
+    },
+    {
+      id: "openings",
+      title: "The first moves",
+      lead: "Openings are about building a sound formation, not winning anything yet.",
+      points: [
+        "In the English game, the most trusted first move is the one the old square numbering calls 11-15: a man from beside the centre steps toward the middle. Classic books rate it the soundest start, and it is still the most played.",
+        "Develop toward the centre and keep your men in touching groups. Early moves along the side leave gaps behind them that the other side can aim at later.",
+        "The main lines are so well known that a strong player rarely loses from the first moves. That is why tournaments draw the first two or three moves by lot (the three-move ballot): it forces players into less familiar positions.",
+      ],
+    },
+    {
+      id: "holes",
+      title: "Holes and the two corners",
+      lead: "Where the empty squares are matters as much as where the men are.",
+      points: [
+        "A hole is an empty square inside your own formation that an enemy man can walk into or jump through. Fill a hole before you push further forward.",
+        "The double corner is the corner with two playing squares side by side. A lone king that reaches it is very hard to catch, which is why so many endings with few pieces are draws.",
+        "The single corner has only one playing square, and a king there has just one way out along the long diagonal. Drive a defending king toward it, not toward the double corner.",
+        "With an extra king, the winning plan is to take away squares one at a time and force the defender out of the double corner. Do not chase with a single king: it takes two pieces working together.",
       ],
     },
     {
