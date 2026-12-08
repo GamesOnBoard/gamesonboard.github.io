@@ -1,3 +1,4 @@
+import { ludoGuide } from "../../../src/games/ludo/guide";
 import { applyMove, HOME, initialState, LAST_TRACK, PLAYER_NAMES, seatsOf, START, trackIndex, YARD, type LudoState } from "../../../src/games/ludo/engine";
 import { strategyTags, type LudoPacket } from "../../../src/games/ludo/explain";
 import { PRESETS, SWITCHES, type LudoOptions } from "../../../src/games/ludo/options";
@@ -93,6 +94,7 @@ function die(x: number, y: number, n: number): string {
 export const ludo: GameAdapter<LudoOptions, LudoState, LudoReplay> = {
   id: "ludo",
   title: "Ludo",
+  guide: ludoGuide,
   playerNames: PLAYER_NAMES as unknown as readonly [string, string],
   presets: PRESETS,
   presetLabels: { classic: "Classic", duel: "Two players", blocks: "Blocks" },

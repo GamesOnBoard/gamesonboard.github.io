@@ -1,3 +1,4 @@
+import { heartsGuide } from "../../../src/games/hearts/guide";
 import { applyMove, cardName, initialState, PLAYER_NAMES, suitOf, type HeartsState } from "../../../src/games/hearts/engine";
 import { strategyTags, type HeartsPacket } from "../../../src/games/hearts/explain";
 import { PRESETS, SWITCHES, type HeartsOptions } from "../../../src/games/hearts/options";
@@ -36,6 +37,7 @@ const TRICK_AT: Array<[number, number]> = [
 export const hearts: GameAdapter<HeartsOptions, HeartsState, HeartsReplay> = {
   id: "hearts",
   title: "Hearts",
+  guide: heartsGuide,
   playerNames: PLAYER_NAMES as unknown as readonly [string, string],
   presets: PRESETS,
   presetLabels: { quick: "Short match", classic: "Classic", jack: "Jack of diamonds" },

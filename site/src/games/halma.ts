@@ -1,3 +1,4 @@
+import { halmaGuide } from "../../../src/games/halma/guide";
 import { applyMove, CELLS, home, initialState, inTarget, NAMES, PLAYER_NAMES, type HalmaState } from "../../../src/games/halma/engine";
 import { strategyTags, type HalmaPacket } from "../../../src/games/halma/explain";
 import { PRESETS, SWITCHES, type HalmaOptions } from "../../../src/games/halma/options";
@@ -17,6 +18,7 @@ const STAR = (() => {
 export const halma: GameAdapter<HalmaOptions, HalmaState, HalmaReplay> = {
   id: "halma",
   title: "Chinese Checkers",
+  guide: halmaGuide,
   playerNames: PLAYER_NAMES,
   presets: PRESETS,
   presetLabels: { standard: "10 pegs", quick: "6 pegs", long: "Long hops" },

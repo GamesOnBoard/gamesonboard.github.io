@@ -1,3 +1,4 @@
+import { goGuide } from "../../../src/games/go/guide";
 import { applyMove, initialState, komi, LETTERS, parsePoint, PLAYER_NAMES, pointName, regions, type GoState } from "../../../src/games/go/engine";
 import { strategyTags, type GoPacket } from "../../../src/games/go/explain";
 import { PRESETS, SWITCHES, type GoOptions } from "../../../src/games/go/options";
@@ -8,6 +9,7 @@ import type { GameAdapter } from "../viewer/types";
 export const go: GameAdapter<GoOptions, GoState, GoReplay> = {
   id: "go",
   title: "Go",
+  guide: goGuide,
   playerNames: PLAYER_NAMES,
   presets: PRESETS,
   presetLabels: { nine: "9x9", seven: "7x7", territory: "Territory scoring" },

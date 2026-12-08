@@ -1,3 +1,4 @@
+import { mancalaGuide } from "../../../src/games/mancala/guide";
 import { applyMove, initialState, pitName, PLAYER_NAMES, sideSeeds, STORE, type MancalaState } from "../../../src/games/mancala/engine";
 import { strategyTags, type MancalaPacket } from "../../../src/games/mancala/explain";
 import { PRESETS, SWITCHES, type MancalaOptions } from "../../../src/games/mancala/options";
@@ -34,6 +35,7 @@ function seedDots(cx: number, cy: number, k: number, radius: number): string {
 export const mancala: GameAdapter<MancalaOptions, MancalaState, MancalaReplay> = {
   id: "mancala",
   title: "Mancala",
+  guide: mancalaGuide,
   playerNames: PLAYER_NAMES,
   presets: PRESETS,
   presetLabels: { kalah: "Kalah", oware: "Oware", quick: "Quick Kalah" },

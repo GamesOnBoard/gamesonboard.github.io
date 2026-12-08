@@ -2,6 +2,7 @@ import { botSvg, type Mood } from "../bots";
 import { mountShell } from "./shell";
 import { parseDeepLink, plural } from "./links";
 import type { GameAdapter, ViewerReplay } from "./types";
+import { sectionForTag, SOURCE_USE_LABEL, type GuideSection } from "../../../src/core/guide";
 
 /**
  * The shared replay viewer: a felt table with the board in the middle, the two
@@ -341,6 +342,7 @@ function renderBubble(animate: boolean) {
     $("why").textContent = start.why;
     for (const id of start.ruleIds) addRule(id);
     $("smart").textContent = "";
+    $("guide-links").innerHTML = "";
     $("part-strategy").hidden = true;
     return;
   }
@@ -364,6 +366,7 @@ function renderBubble(animate: boolean) {
     span.querySelector("span")!.textContent = t.detail;
     tagBox.appendChild(span);
   }
+  renderGuideLinks(game.strategyTags(p).map((t) => t.label));
   $("smart").textContent = m.text.smart ?? "";
   if (p.legalMoveCount > 1 && p.candidates.length > 1) {
     const h = document.createElement("div");
@@ -520,18 +523,120 @@ $("btn-play").onclick = play;
 $("btn-key").onclick = nextKeyMoment;
 $("custom-run").onclick = runCustom;
 
+// ---------- strategy guide ----------
+
+const guide = game.guide;
+
+/** Links from a move's strategy tags to the guide sections that teach them. */
+function renderGuideLinks(labels: string[]) {
+  const box = $("guide-links");
+  box.innerHTML = "";
+  const seen = new Set<string>();
+  for (const label of labels) {
+    const sec = sectionForTag(guide, label);
+    if (!sec || seen.has(sec.id)) continue;
+    seen.add(sec.id);
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "guide-link";
+    b.textContent = `Guide: ${sec.title}`;
+    b.onclick = () => openGuideSection(sec.id);
+    box.appendChild(b);
+  }
+}
+
+function renderGuide() {
+  if (!guide) return;
+  $("guide-intro").textContent = guide.intro;
+  const box = $("guide-list");
+  box.innerHTML = "";
+  for (const sec of guide.sections) box.appendChild(guideItem(sec));
+  const list = $("guide-sources");
+  list.innerHTML = "";
+  for (const src of guide.sources) {
+    const li = document.createElement("li");
+    li.innerHTML = `<div class="source-head"><span class="source-title"></span><span class="source-use"></span></div><span class="source-by"></span><p></p>`;
+    const title = li.querySelector(".source-title")!;
+    if (src.url) {
+      const a = document.createElement("a");
+      a.href = src.url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = src.title;
+      title.appendChild(a);
+    } else title.textContent = src.title;
+    const use = li.querySelector(".source-use") as HTMLElement;
+    use.textContent = SOURCE_USE_LABEL[src.use];
+    use.dataset.use = src.use;
+    li.querySelector(".source-by")!.textContent = src.by;
+    li.querySelector("p")!.textContent = src.note;
+    list.appendChild(li);
+  }
+}
+
+function guideItem(sec: GuideSection): HTMLElement {
+  const d = document.createElement("details");
+  d.className = "rule-acc guide-acc";
+  d.id = `guide-${sec.id}`;
+  d.innerHTML = `<summary><span class="guide-sum"><span class="guide-title"></span><span class="guide-lead"></span></span></summary><ul></ul>`;
+  d.querySelector(".guide-title")!.textContent = sec.title;
+  const lead = d.querySelector(".guide-lead") as HTMLElement;
+  lead.textContent = sec.lead;
+  lead.hidden = !sec.lead;
+  const ul = d.querySelector("ul")!;
+  for (const pt of sec.points) {
+    const li = document.createElement("li");
+    li.textContent = pt;
+    ul.appendChild(li);
+  }
+  return d;
+}
+
+function openGuideSection(id: string) {
+  setDrawer(true, "guide");
+  const d = document.getElementById(`guide-${id}`) as HTMLDetailsElement | null;
+  if (!d) return;
+  for (const other of document.querySelectorAll<HTMLDetailsElement>(".guide-acc")) other.open = other === d;
+  d.scrollIntoView({ block: "start", behavior: reducedMotion ? "auto" : "smooth" });
+  d.querySelector("summary")?.focus({ preventScroll: true });
+}
+
+if (!guide) {
+  $("guide-btn").hidden = true;
+  $("tab-guide").hidden = true;
+} else renderGuide();
+
 // ---------- rules drawer ----------
 
-function setDrawer(open: boolean) {
+type Tab = "rules" | "guide";
+let drawerTab: Tab = "rules";
+
+function setTab(tab: Tab) {
+  drawerTab = tab;
+  for (const t of ["rules", "guide"] as const) {
+    const on = t === tab;
+    $(`tab-${t}`).classList.toggle("active", on);
+    $(`tab-${t}`).setAttribute("aria-selected", String(on));
+    $(`pane-${t}`).hidden = !on;
+  }
+}
+$("tab-rules").onclick = () => setTab("rules");
+$("tab-guide").onclick = () => setTab("guide");
+
+function setDrawer(open: boolean, tab?: Tab) {
+  if (tab) setTab(tab);
   const drawer = $("drawer");
   drawer.classList.toggle("open", open);
   drawer.setAttribute("aria-hidden", String(!open));
   $("backdrop").hidden = !open;
-  $("rules-btn").setAttribute("aria-expanded", String(open));
+  $("rules-btn").setAttribute("aria-expanded", String(open && drawerTab === "rules"));
+  $("guide-btn").setAttribute("aria-expanded", String(open && drawerTab === "guide"));
   if (open) $("drawer-close").focus();
 }
-$("rules-btn").onclick = () => setDrawer(!$("drawer").classList.contains("open"));
-$("open-rules").onclick = () => setDrawer(true);
+const isOpenOn = (tab: Tab) => $("drawer").classList.contains("open") && drawerTab === tab;
+$("rules-btn").onclick = () => setDrawer(!isOpenOn("rules"), "rules");
+$("guide-btn").onclick = () => setDrawer(!isOpenOn("guide"), "guide");
+$("open-rules").onclick = () => setDrawer(true, "rules");
 $("drawer-close").onclick = () => setDrawer(false);
 $("backdrop").onclick = () => setDrawer(false);
 $<HTMLInputElement>("scrub").oninput = (e) => (stop(), show(Number((e.target as HTMLInputElement).value)));

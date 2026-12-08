@@ -1,3 +1,4 @@
+import { reversiGuide } from "../../../src/games/reversi/guide";
 import { applyMove, count, initialState, PLAYER_NAMES, parseSquare, squareName, type ReversiState } from "../../../src/games/reversi/engine";
 import { strategyTags, type ReversiPacket } from "../../../src/games/reversi/explain";
 import { PRESETS, SWITCHES, type ReversiOptions } from "../../../src/games/reversi/options";
@@ -8,6 +9,7 @@ import type { GameAdapter } from "../viewer/types";
 export const reversi: GameAdapter<ReversiOptions, ReversiState, ReversiReplay> = {
   id: "reversi",
   title: "Reversi",
+  guide: reversiGuide,
   playerNames: PLAYER_NAMES,
   presets: PRESETS,
   presetLabels: { standard: "Standard", small: "6x6", original: "Empty centre" },

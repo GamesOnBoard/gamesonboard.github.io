@@ -533,3 +533,38 @@ body[data-game="mancala"] .board { background: #3b2412; border-radius: 40px; }
 .hc-name { fill: rgba(233, 228, 216, 0.75); font: 600 14px var(--body); text-anchor: middle; }
 .hc-note { fill: var(--ivory); font: 600 16px var(--body); text-anchor: middle; }
 .hc-broken { fill: #e5484d; font: 700 13px var(--body); text-anchor: middle; letter-spacing: 0.06em; }
+
+/* ---------- strategy guide (drawer tab) ---------- */
+.rules-btn.ghost { background: transparent; color: var(--ivory); border: 1px solid var(--felt-line); }
+.rules-btn.ghost:hover { background: rgba(246, 241, 231, 0.08); }
+.drawer-tabs { display: inline-flex; gap: 2px; padding: 3px; border-radius: 10px; background: rgba(0, 0, 0, 0.25); border: 1px solid var(--felt-line); }
+.drawer-tabs button {
+  min-height: 38px; padding: 6px 16px; border: 0; border-radius: 8px; background: transparent;
+  color: var(--on-felt-muted); font-weight: 600; cursor: pointer;
+}
+.drawer-tabs button:hover { color: var(--ivory); }
+.drawer-tabs button.active { background: var(--ivory); color: var(--ink); }
+.pane-title { font-size: 1.25rem; color: var(--ivory); margin-top: 16px; }
+.guide-acc summary { padding: 10px 0; }
+.guide-sum { display: grid; gap: 2px; padding-right: 12px; }
+.guide-lead { font-weight: 400; font-size: 0.9rem; color: var(--on-felt-muted); }
+.guide-acc ul { margin: 0 0 16px; padding-left: 20px; color: var(--on-felt-muted); display: grid; gap: 6px; }
+.guide-acc li::marker { color: var(--red); }
+.source-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.source-list li { display: grid; gap: 2px; }
+.source-head { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.source-title { font-weight: 600; color: var(--ivory); }
+.source-title a { color: inherit; text-decoration-color: rgba(246, 241, 231, 0.35); text-underline-offset: 3px; }
+.source-use { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.02em; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--felt-line); color: var(--on-felt-muted); }
+.source-use[data-use="public-domain"] { color: #8fd3b6; border-color: rgba(143, 211, 182, 0.4); }
+.source-use[data-use="ideas-only"] { color: #e6c27a; border-color: rgba(230, 194, 122, 0.4); }
+.source-by { font-size: 0.86rem; color: var(--on-felt-muted); }
+.source-list p { margin: 0; font-size: 0.88rem; color: var(--on-felt-muted); }
+.guide-links { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 10px; }
+.guide-link {
+  min-height: 32px; padding: 4px 12px; border-radius: 999px; cursor: pointer; font-size: 0.85rem; font-weight: 600;
+  background: transparent; color: var(--red-deep); border: 1px solid rgba(196, 54, 59, 0.45);
+}
+.guide-link:hover { background: rgba(229, 72, 77, 0.08); }
+.guide-link::after { content: " ›"; }
+.guide-sources { border-top: 0; margin-top: 18px; padding-top: 0; }

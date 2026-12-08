@@ -1,3 +1,4 @@
+import { dotsGuide } from "../../../src/games/dots/guide";
 import { applyMove, boxSides, initialState, lineEnds, PLAYER_NAMES, type DotsState } from "../../../src/games/dots/engine";
 import { strategyTags, type DotsPacket } from "../../../src/games/dots/explain";
 import { PRESETS, SWITCHES, type DotsOptions } from "../../../src/games/dots/options";
@@ -8,6 +9,7 @@ import type { GameAdapter } from "../viewer/types";
 export const dots: GameAdapter<DotsOptions, DotsState, DotsReplay> = {
   id: "dots",
   title: "Dots and Boxes",
+  guide: dotsGuide,
   playerNames: PLAYER_NAMES,
   presets: PRESETS,
   presetLabels: { small: "3x3", large: "5x5", border: "Border drawn" },

@@ -1,3 +1,4 @@
+import { gomokuGuide } from "../../../src/games/gomoku/guide";
 import { applyMove, initialState, LETTERS, parsePoint, PLAYER_NAMES, pointName, type GomokuState } from "../../../src/games/gomoku/engine";
 import { strategyTags, type GomokuPacket } from "../../../src/games/gomoku/explain";
 import { PRESETS, SWITCHES, type GomokuOptions } from "../../../src/games/gomoku/options";
@@ -8,6 +9,7 @@ import type { GameAdapter } from "../viewer/types";
 export const gomoku: GameAdapter<GomokuOptions, GomokuState, GomokuReplay> = {
   id: "gomoku",
   title: "Gomoku",
+  guide: gomokuGuide,
   playerNames: PLAYER_NAMES,
   presets: PRESETS,
   presetLabels: { freestyle: "Freestyle", exact: "Exactly five", big: "19x19" },

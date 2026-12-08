@@ -7,6 +7,7 @@ export function mountShell(title: string): void {
         <a class="shelf-link" href="./index.html">All games</a>
         <div id="presets" class="presets" role="tablist" aria-label="Rules"></div>
         <select id="game-select" aria-label="Game"></select>
+        <button id="guide-btn" type="button" class="rules-btn ghost" aria-controls="drawer" aria-expanded="false">Strategy</button>
         <button id="rules-btn" type="button" class="rules-btn" aria-controls="drawer" aria-expanded="false">Rules</button>
       </nav>
     </header>
@@ -50,6 +51,7 @@ export function mountShell(title: string): void {
               <div class="part" id="part-strategy">
                 <h2>Strategy</h2>
                 <div id="tags" class="tags"></div>
+                <div id="guide-links" class="guide-links"></div>
                 <p id="smart" class="smart"></p>
                 <div id="options" class="options"></div>
               </div>
@@ -76,12 +78,26 @@ export function mountShell(title: string): void {
     </main>
 
     <div id="backdrop" class="backdrop" hidden></div>
-    <aside id="drawer" class="drawer" aria-label="Rules" aria-hidden="true">
+    <aside id="drawer" class="drawer" aria-label="Rules and strategy" aria-hidden="true">
       <div class="drawer-head">
-        <h2 id="rules-title">The rules</h2>
-        <button id="drawer-close" type="button" class="drawer-close" aria-label="Close rules">✕</button>
+        <div class="drawer-tabs" role="tablist" aria-label="Drawer">
+          <button id="tab-rules" type="button" role="tab" aria-controls="pane-rules" aria-selected="true" class="active">Rules</button>
+          <button id="tab-guide" type="button" role="tab" aria-controls="pane-guide" aria-selected="false">Strategy</button>
+        </div>
+        <button id="drawer-close" type="button" class="drawer-close" aria-label="Close">✕</button>
       </div>
-      <div class="drawer-body">
+      <div class="drawer-body" id="pane-guide" role="tabpanel" aria-labelledby="tab-guide" hidden>
+        <h2 class="pane-title">How to play well</h2>
+        <p id="guide-intro" class="preset-desc"></p>
+        <div id="guide-list" class="rules-list"></div>
+        <section class="house guide-sources">
+          <h3>Sources</h3>
+          <p class="drawer-note">Everything above is written in our own words. Ideas and facts come from these sources.</p>
+          <ul id="guide-sources" class="source-list"></ul>
+        </section>
+      </div>
+      <div class="drawer-body" id="pane-rules" role="tabpanel" aria-labelledby="tab-rules">
+        <h2 id="rules-title" class="pane-title">The rules</h2>
         <p id="preset-desc" class="preset-desc"></p>
         <div id="rules-list" class="rules-list"></div>
         <section class="house">
