@@ -8,7 +8,7 @@
      "Attackers: Expert bot",
      "Defenders: Club bot"
     ],
-    "moves": 33,
+    "moves": 49,
     "result": {
      "winner": 0,
      "ruleId": "king",
@@ -97,7 +97,7 @@
      "Attackers: Expert bot",
      "Defenders: Club bot"
     ],
-    "moves": 43,
+    "moves": 49,
     "result": {
      "winner": 0,
      "ruleId": "king",
@@ -111,7 +111,7 @@
      "Attackers: Expert bot",
      "Defenders: Club bot"
     ],
-    "moves": 29,
+    "moves": 41,
     "result": {
      "winner": 0,
      "ruleId": "king",

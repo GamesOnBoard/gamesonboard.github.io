@@ -42,7 +42,7 @@ export const LIBRARY: PageSeo = {
   game: "",
   title: "OnBoard: Learn Board Games by Watching Bots Play",
   description:
-    "Learn the rules and strategy of 20 classic board games by watching bots play full games, with every move explained in plain language. Free, no sign-up.",
+    "Learn the rules and strategy of 22 classic board games by watching bots play full games, with every move explained in plain language. Free, no sign-up.",
 };
 
 export const GAMES: PageSeo[] = [
@@ -199,6 +199,22 @@ export const GAMES: PageSeo[] = [
     description:
       "Learn Xiangqi, Chinese chess, by watching two bots play. How every piece moves, the river and palace, cannon screens, checks, forks and checkmate.",
     alsoKnownAs: ["Chinese chess", "Elephant chess"],
+  },
+  {
+    id: "foxgeese",
+    game: "Fox and Geese",
+    title: "How to Play Fox and Geese: Rules and Strategy | OnBoard",
+    description:
+      "Learn the old hunt game Fox and Geese by watching two bots play. How the geese build a wall to trap the fox, and how the fox jumps its way free.",
+    alsoKnownAs: ["Fox and hounds", "Asalto"],
+  },
+  {
+    id: "chess",
+    game: "Chess",
+    title: "How to Play Chess: Rules and Strategy for Beginners | OnBoard",
+    description:
+      "Learn chess by watching two bots play, with every move explained. How each piece moves, castling, en passant, checkmate, forks and opening principles.",
+    alsoKnownAs: ["Western chess", "International chess"],
   },
 ];
 

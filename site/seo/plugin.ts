@@ -20,6 +20,8 @@ import { yacht } from "../src/games/yacht";
 import { liars } from "../src/games/liars";
 import { eights } from "../src/games/eights";
 import { xiangqi } from "../src/games/xiangqi";
+import { foxgeese } from "../src/games/foxgeese";
+import { chess } from "../src/games/chess";
 import type { RuleText } from "../../src/core/game";
 import type { StrategyGuide } from "../../src/core/guide";
 import { ALL_PAGES, GAMES, SITE_NAME, SITE_URL, VERIFY, imageUrl, pageUrl, type PageSeo } from "./pages";
@@ -33,7 +35,7 @@ interface GameText {
 }
 
 const ADAPTERS: Record<string, GameText> = Object.fromEntries(
-  [checkers, backgammon, morris, ludo, reversi, fourrow, mancala, dots, gomoku, go, halma, hearts, dominoes, ur, hex, tafl, yacht, liars, eights, xiangqi].map((a) => [
+  [checkers, backgammon, morris, ludo, reversi, fourrow, mancala, dots, gomoku, go, halma, hearts, dominoes, ur, hex, tafl, yacht, liars, eights, xiangqi, foxgeese, chess].map((a) => [
     a.id,
     a as unknown as GameText,
   ]),

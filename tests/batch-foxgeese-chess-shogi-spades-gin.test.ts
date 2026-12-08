@@ -1,0 +1,103 @@
+import { describe, expect, it } from "vitest";
+import { mulberry32 } from "../src/core/rng";
+import * as fg from "../src/games/foxgeese/engine";
+import { PRESETS as FG_PRESETS } from "../src/games/foxgeese/options";
+import { simulateGame as simFg, FOXGEESE_LEVELS } from "../src/games/foxgeese/simulate";
+
+describe("Fox and Geese", () => {
+  const o = { seventeen: false, diagonals: true, forcedJump: false };
+  it("has 33 points and starts with 13 or 17 geese", () => {
+    expect(fg.POINTS.length).toBe(33);
+    expect(fg.geeseLeft(fg.initialState(o))).toBe(13);
+    expect(fg.geeseLeft(fg.initialState({ ...o, seventeen: true }))).toBe(17);
+    expect(fg.cellName(fg.foxAt(fg.initialState(o)))).toBe("d4");
+  });
+  it("only draws diagonals through every other point", () => {
+    expect(fg.dirsFrom(o, fg.parseCell("d4")).length).toBe(8);
+    expect(fg.dirsFrom(o, fg.parseCell("d5")).length).toBe(4);
+    expect(fg.dirsFrom({ ...o, diagonals: false }, fg.parseCell("d4")).length).toBe(4);
+  });
+  it("lets the fox chain jumps and never lets geese move backward", () => {
+    const s = fg.customState(o, ["  ...  ", "  ...  ", ".......", "...g...", "...F...", "  ...  ", "  ...  "].map((r) => r.replace(/ /g, ".")), 1);
+    const t = fg.customState(o, ["..g....", "..g....", ".......", "...g...", "...F...", ".......", "......."], 1);
+    expect(fg.foxMoves(s).some((m) => fg.captured(s, m).length === 1)).toBe(true);
+    // d4 jumps d5 to d6... then no goose next to d6 to chain.
+    const chain = fg.customState(o, [".......", ".......", "...g...", ".......", "...g...", "...F...", "......."], 1);
+    expect(fg.foxMoves(chain).some((m) => fg.captured(chain, m).length === 2)).toBe(true);
+    for (const m of fg.geeseMoves({ ...t, toMove: 0 })) expect(Math.floor(m.path[1] / 7)).toBeGreaterThanOrEqual(Math.floor(m.path[0] / 7));
+  });
+  it("forces the jump only under the switch", () => {
+    const s = fg.customState({ ...o, forcedJump: true }, [".......", ".......", ".......", "...g...", "...F...", ".......", "......."], 1);
+    expect(fg.legalMoves(s).every((m) => fg.captured(s, m).length > 0)).toBe(true);
+  });
+  it("scores a trapped fox, too few geese, and a fox behind the line", () => {
+    const trapped = fg.customState({ ...o, diagonals: false }, ["..gFg..", "..ggg..", "...g...", "ggggg..", ".......", ".......", "......."], 1);
+    expect(fg.gameResult(trapped)?.winner).toBe(0);
+    const behind = fg.customState(o, ["..F....", ".......", "ggggggg", "ggggg..", ".......", ".......", "......."], 0);
+    expect(fg.gameResult(behind)?.winner).toBe(1);
+    const few = fg.customState(o, [".......", ".......", "gggggg.", "..g....", "...F...", ".......", "......."], 0);
+    expect(fg.gameResult(few)?.winner).toBe(1);
+  });
+  it("plays random games under every preset", () => {
+    for (const p of FG_PRESETS) {
+      const rng = mulberry32(3);
+      for (let g = 0; g < 20; g++) {
+        let s = fg.initialState(p.options);
+        while (!fg.gameResult(s)) {
+          const ms = fg.legalMoves(s);
+          s = fg.applyMove(s, ms[Math.floor(rng() * ms.length)]);
+          expect(fg.geeseLeft(s) + 1).toBe(s.cells.filter((v) => v > 0).length);
+        }
+      }
+    }
+  });
+  it("bots finish a game with checked explanations", () => {
+    const r = simFg({ presetId: "classic", options: FG_PRESETS[0].options, dark: FOXGEESE_LEVELS.club, light: FOXGEESE_LEVELS.club, seed: 5 });
+    expect(r.result).toBeTruthy();
+    expect(r.moves.length).toBeGreaterThan(5);
+  }, 60_000);
+});
+
+import * as ch from "../src/games/chess/engine";
+import { PRESETS as CH_PRESETS } from "../src/games/chess/options";
+
+describe("Chess", () => {
+  const o = CH_PRESETS[0].options;
+  const perft = (s: ch.ChessState, d: number): number => (d === 0 ? 1 : ch.movesOf(s).reduce((n, m) => n + perft(ch.applyMove(s, m), d - 1), 0));
+  it("matches published perft counts (start, Kiwipete, position 3, position 5)", () => {
+    expect(perft(ch.initialState(o), 3)).toBe(8902);
+    const kiwi = ch.customState(o, ["r...k..r", "p.ppqpb.", "bn..pnp.", "...PN...", ".p..P...", "..N..Q.p", "PPPBBPPP", "R...K..R"], 0, 15);
+    expect(perft(kiwi, 2)).toBe(2039);
+    const p3 = ch.customState(o, ["........", "..p.....", "...p....", "KP.....r", ".R...p.k", "........", "....P.P.", "........"], 0);
+    expect(perft(p3, 3)).toBe(2812);
+    const p5 = ch.customState(o, ["rnbq.k.r", "pp.Pbppp", "..p.....", "........", "..B.....", "........", "PPP.NnPP", "RNBQK..R"], 0, 3);
+    expect(perft(p5, 2)).toBe(1486);
+  });
+  it("writes standard notation", () => {
+    const s = ch.initialState(o);
+    expect(ch.moveNotation(s, { from: ch.parseCell("g1"), to: ch.parseCell("f3"), promo: 0 })).toBe("Nf3");
+    const mate = ch.customState(o, ["......k.", ".....ppp", "........", "........", "........", "........", "........", "R.....K."], 0);
+    expect(ch.moveNotation(mate, { from: ch.parseCell("a1"), to: ch.parseCell("a8"), promo: 0 })).toBe("Ra8#");
+  });
+  it("scores mate, stalemate (and the stalemate-wins switch), repetition and bare kings", () => {
+    const mated = ch.customState(o, ["R.....k.", ".....ppp", "........", "........", "........", "........", "........", "......K."], 1);
+    expect(ch.gameResult(mated)?.winner).toBe(0);
+    const stale = ch.customState(o, ["k.......", "..Q.....", ".K......", "........", "........", "........", "........", "........"], 1);
+    expect(ch.gameResult(stale)?.winner).toBe(null);
+    expect(ch.gameResult({ ...stale, options: { ...o, stalemateWins: true } })?.winner).toBe(0);
+    const bare = ch.customState(o, ["k.......", "........", ".K......", "........", "........", "........", "........", "......N."], 1);
+    expect(ch.gameResult(bare)?.ruleId).toBe("draw");
+    let s = ch.customState(o, ["k.......", "........", "........", "........", "........", "........", "R.......", "......K."], 0);
+    const shuffle = [["g1", "h1"], ["a8", "b8"], ["h1", "g1"], ["b8", "a8"]];
+    for (let i = 0; i < 8; i++) {
+      const [f, t] = shuffle[i % 4];
+      s = ch.applyMove(s, { from: ch.parseCell(f), to: ch.parseCell(t), promo: 0 });
+    }
+    expect(ch.gameResult(s)?.reason).toContain("three times");
+  });
+  it("starts the learning game with kings and pawns only and no castling", () => {
+    const s = ch.initialState(CH_PRESETS[1].options);
+    expect(s.board.filter((v) => v !== 0).length).toBe(18);
+    expect(s.castling).toBe(0);
+  });
+});

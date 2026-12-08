@@ -41,7 +41,8 @@ export function alphaBetaSearch<S, M>(
     const r = engine.result(s);
     // Faster wins (and slower losses) score slightly better.
     if (r) return r.winner === null ? 0.5 : r.winner === me ? 1 - ply * 1e-4 : ply * 1e-4;
-    if (depth === 0) return engine.heuristic!(s, me as PlayerId);
+    // Estimates stay strictly between a certain loss and a certain win, so a real mate always beats a good-looking position.
+    if (depth === 0) return 0.01 + 0.98 * engine.heuristic!(s, me as PlayerId);
     const maximizing = engine.currentPlayer(s) === me;
     let best = maximizing ? -1 : 2;
     for (const m of shortlist(s)) {
