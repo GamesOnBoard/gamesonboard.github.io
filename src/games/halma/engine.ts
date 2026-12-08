@@ -189,9 +189,9 @@ export function gameResult(s: HalmaState): GameResult | null {
   if (s.ply >= MAX_PLIES) {
     const d0 = distance(s, 0);
     const d1 = distance(s, 1);
-    if (d0 === d1) return { winner: null, ruleId: "draw", reason: "the game hit the length limit with both sides equally far from home" };
+    if (d0 === d1) return { winner: null, ruleId: "win", reason: "the game hit the length limit with both sides equally far from home" };
     const w: PlayerId = d0 < d1 ? 0 : 1;
-    return { winner: w, ruleId: "draw", reason: `the game hit the length limit and ${PLAYER_NAMES[w]} was closer to home` };
+    return { winner: w, ruleId: "win", reason: `the game hit the length limit and ${PLAYER_NAMES[w]} was closer to home` };
   }
   return null;
 }

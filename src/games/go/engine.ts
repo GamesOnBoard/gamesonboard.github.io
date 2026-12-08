@@ -184,6 +184,7 @@ export function gameResult(s: GoState): GameResult | null {
   const done = s.passes >= 2 ? "both players passed" : s.ply >= maxPlies(s.n) ? "the game hit the length limit" : null;
   if (!done) return null;
   const [d, l] = scores(s);
+  if (d === l) return { winner: null, ruleId: "score", reason: `${done}: Dark ${d}, Light ${l} with komi, so the game is drawn` };
   const w: PlayerId = d > l ? 0 : 1;
   return { winner: w, ruleId: "score", reason: `${done}: Dark ${d}, Light ${l} with komi, so ${PLAYER_NAMES[w]} wins by ${Math.abs(d - l)}` };
 }

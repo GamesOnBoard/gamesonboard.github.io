@@ -16,7 +16,7 @@ export function goRules(o: GoOptions): RuleText[] {
       title: "Scoring",
       summary: o.territory
         ? `Each player counts the empty points surrounded only by their stones, plus the stones they captured. Light adds ${komi(o)}. Higher total wins. Our bots play until the dead stones are actually captured, so every stone left on the board counts as alive.`
-        : `Each player counts their stones on the board plus the empty points surrounded only by their stones. Light adds ${komi(o)}. Higher total wins. Our bots play until the dead stones are actually captured, so every stone left on the board counts as alive.`,
+        : `Each player counts their stones on the board plus the empty points surrounded only by their stones. Light adds ${komi(o)}. Higher total wins; equal totals are a draw. Our bots play until the dead stones are actually captured, so every stone left on the board counts as alive.`,
     },
   ];
 }
