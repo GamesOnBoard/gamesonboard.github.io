@@ -48,6 +48,26 @@ export const halmaGuide: StrategyGuide = {
       ],
     },
     {
+      id: "opening",
+      title: "The first few moves",
+      lead: "The opening is about building a road out of your triangle.",
+      points: [
+        "Start by stepping a peg from the front corners of your triangle toward the middle. It becomes the first rung of a ladder for the pegs behind it.",
+        "Then hop pegs from the back over the front ones. Within a few moves your triangle should be a long line pointing at the target.",
+        "Do not empty one side of your triangle first. Pegs left on the other side end up stranded with nothing to hop over.",
+      ],
+    },
+    {
+      id: "blocking",
+      title: "Blocking in the middle",
+      lead: "With two players, your pegs can get in each other's way.",
+      points: [
+        "A peg parked in the middle of your opponent's ladder breaks their long hop. It costs you a move, but can cost them several rows.",
+        "Blocking pays off most near the end, when one long hop decides the race. Early on, your own progress usually matters more.",
+        "Do not leave a peg parked too long in the middle: it will need to get home too, and the opponent's pegs may soon block its way.",
+      ],
+    },
+    {
       id: "mistakes",
       title: "Common beginner mistakes",
       lead: "",

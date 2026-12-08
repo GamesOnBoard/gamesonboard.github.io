@@ -85,6 +85,34 @@
      "reason": "Dark made five in a row"
     },
     "keyMoments": 11
+   },
+   {
+    "id": "freestyle-1007",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Expert bot"
+    ],
+    "moves": 28,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "Light made five in a row"
+    },
+    "keyMoments": 3
+   },
+   {
+    "id": "freestyle-1008",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Expert bot"
+    ],
+    "moves": 104,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "Light made five in a row"
+    },
+    "keyMoments": 8
    }
   ]
  },
@@ -174,6 +202,34 @@
      "reason": "Dark made five in a row"
     },
     "keyMoments": 3
+   },
+   {
+    "id": "exact-1007",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Expert bot"
+    ],
+    "moves": 42,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "Light made five in a row"
+    },
+    "keyMoments": 3
+   },
+   {
+    "id": "exact-1008",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Expert bot"
+    ],
+    "moves": 21,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Dark made five in a row"
+    },
+    "keyMoments": 0
    }
   ]
  },
@@ -263,6 +319,34 @@
      "reason": "Dark made five in a row"
     },
     "keyMoments": 5
+   },
+   {
+    "id": "big-1007",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Expert bot"
+    ],
+    "moves": 66,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "Light made five in a row"
+    },
+    "keyMoments": 8
+   },
+   {
+    "id": "big-1008",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Expert bot"
+    ],
+    "moves": 19,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Dark made five in a row"
+    },
+    "keyMoments": 0
    }
   ]
  }

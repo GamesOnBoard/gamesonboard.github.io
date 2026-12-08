@@ -50,6 +50,26 @@ export const gomokuGuide: StrategyGuide = {
       tags: ["Build up"],
     },
     {
+      id: "forcing",
+      title: "Winning with a chain of fours",
+      lead: "Strong players look for a sequence of forcing moves that ends in a double threat.",
+      points: [
+        "Every four you make must be blocked at once, so a run of fours lets you place stones where you want while the opponent only answers.",
+        "Before you start, check that each four leaves the opponent no four of their own to answer with, and that the chain ends in a four-three or double four.",
+        "A sequence of threes works the same way but is weaker, because the opponent can answer a three with a four and take the initiative.",
+      ],
+    },
+    {
+      id: "first-move",
+      title: "The first player's edge",
+      lead: "In freestyle gomoku the first player has a proven win.",
+      points: [
+        "Computer analysis in the 1990s showed that the first player can always win on the 15x15 board with perfect play.",
+        "That is why tournament play uses opening rules: an agreed set of first stones, a swap so the second player can choose sides, or restrictions on the first player (as in renju).",
+        "In practice the second player should defend actively from the start: block on the side that also builds your own shape, and look for chances to make a four first.",
+      ],
+    },
+    {
       id: "mistakes",
       title: "Common beginner mistakes",
       lead: "",

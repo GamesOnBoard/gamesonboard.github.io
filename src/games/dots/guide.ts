@@ -40,6 +40,17 @@ export const dotsGuide: StrategyGuide = {
       tags: ["Claim", "Last line"],
     },
     {
+      id: "chain-count",
+      title: "Changing the chain count",
+      lead: "If the long chain count is wrong for you, change it before the end.",
+      points: [
+        "A chain of three or more boxes is long. Whoever is forced to open the first long chain usually loses, so both players fight over how many long chains form.",
+        "You can change the count by joining two chains into one, by splitting one, or by turning a corridor into short pieces. Each costs little early and gains control later.",
+        "Giving away one or two boxes on purpose to get the right count is often a winning trade. A few boxes now buy a whole long chain later.",
+        "Loops count differently from chains: when a loop is opened, the player in control must give back four boxes to keep control, not two.",
+      ],
+    },
+    {
       id: "mistakes",
       title: "Common beginner mistakes",
       lead: "",

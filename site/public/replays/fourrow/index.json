@@ -85,6 +85,34 @@
      "reason": "Dark lined up four"
     },
     "keyMoments": 1
+   },
+   {
+    "id": "standard-1007",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Expert bot"
+    ],
+    "moves": 26,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "Light lined up four"
+    },
+    "keyMoments": 4
+   },
+   {
+    "id": "standard-1008",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Expert bot"
+    ],
+    "moves": 35,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Dark lined up four"
+    },
+    "keyMoments": 3
    }
   ]
  },
@@ -174,6 +202,34 @@
      "reason": "Light lined up four"
     },
     "keyMoments": 3
+   },
+   {
+    "id": "large-1007",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Expert bot"
+    ],
+    "moves": 51,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Dark lined up four"
+    },
+    "keyMoments": 2
+   },
+   {
+    "id": "large-1008",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Expert bot"
+    ],
+    "moves": 63,
+    "result": {
+     "winner": null,
+     "ruleId": "draw",
+     "reason": "the grid is full with no line of four"
+    },
+    "keyMoments": 0
    }
   ]
  },
@@ -263,6 +319,34 @@
      "reason": "Dark lined up four"
     },
     "keyMoments": 4
+   },
+   {
+    "id": "pop-1007",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Expert bot"
+    ],
+    "moves": 18,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "Light lined up four"
+    },
+    "keyMoments": 1
+   },
+   {
+    "id": "pop-1008",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Expert bot"
+    ],
+    "moves": 16,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "Light lined up four"
+    },
+    "keyMoments": 1
    }
   ]
  }

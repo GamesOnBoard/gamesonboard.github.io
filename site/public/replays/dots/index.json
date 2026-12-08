@@ -85,6 +85,34 @@
      "reason": "every box is claimed: Light has 6 to 3"
     },
     "keyMoments": 3
+   },
+   {
+    "id": "small-1007",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Expert bot"
+    ],
+    "moves": 24,
+    "result": {
+     "winner": 0,
+     "ruleId": "end",
+     "reason": "every box is claimed: Dark has 6 to 3"
+    },
+    "keyMoments": 3
+   },
+   {
+    "id": "small-1008",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Expert bot"
+    ],
+    "moves": 24,
+    "result": {
+     "winner": 0,
+     "ruleId": "end",
+     "reason": "every box is claimed: Dark has 5 to 4"
+    },
+    "keyMoments": 3
    }
   ]
  },
@@ -174,6 +202,34 @@
      "reason": "every box is claimed: Dark has 17 to 8"
     },
     "keyMoments": 3
+   },
+   {
+    "id": "large-1007",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Expert bot"
+    ],
+    "moves": 60,
+    "result": {
+     "winner": 1,
+     "ruleId": "end",
+     "reason": "every box is claimed: Light has 14 to 11"
+    },
+    "keyMoments": 6
+   },
+   {
+    "id": "large-1008",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Expert bot"
+    ],
+    "moves": 60,
+    "result": {
+     "winner": 0,
+     "ruleId": "end",
+     "reason": "every box is claimed: Dark has 14 to 11"
+    },
+    "keyMoments": 3
    }
   ]
  },
@@ -261,6 +317,34 @@
      "winner": 0,
      "ruleId": "end",
      "reason": "every box is claimed: Dark has 24 to 1"
+    },
+    "keyMoments": 3
+   },
+   {
+    "id": "border-1007",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Expert bot"
+    ],
+    "moves": 40,
+    "result": {
+     "winner": 0,
+     "ruleId": "end",
+     "reason": "every box is claimed: Dark has 14 to 11"
+    },
+    "keyMoments": 4
+   },
+   {
+    "id": "border-1008",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Expert bot"
+    ],
+    "moves": 40,
+    "result": {
+     "winner": 1,
+     "ruleId": "end",
+     "reason": "every box is claimed: Light has 23 to 2"
     },
     "keyMoments": 3
    }
