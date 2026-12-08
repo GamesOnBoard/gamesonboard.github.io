@@ -12,6 +12,14 @@ The home page is a game library: box covers on a shelf. Each box opens that game
 | **Backgammon** | Standard without the doubling cube (default), Short game (3 checkers each), Casual (free dice) | Dice, hitting, the bar, making points, primes, bearing off, pip counts and the exact odds of being hit |
 | **Nine Men's Morris** | Nine men's (default), Twelve men's (diagonals), No flying | Placing, sliding and flying, mills, threats and blocks |
 | **Ludo** (game night) | Classic 4 players (default), Two players, Blocks | Getting out on a 6, captures, safe squares, blocks, racing home |
+| **Reversi** | Standard 8x8 (default), 6x6, Empty centre | Flipping, corners, edges, mobility and quiet moves |
+| **Four in a Row** | Standard 7x6 (default), 9x7 grid, Pull from the bottom | Threats, blocks, stacked threats, the centre columns |
+| **Mancala** | Kalah (default), Oware, Quick Kalah (3 seeds) | Sowing, extra turns, captures, feeding (Oware) |
+| **Dots and Boxes** | 3x3 boxes (default), 5x5 boxes, Border drawn | Claiming boxes, safe lines, giving away chains |
+| **Gomoku** | Freestyle 15x15 (default), Exactly five, 19x19 | Fours, open threes, blocks, double threats |
+| **Go** | 9x9 area scoring (default), 7x7, Territory scoring | Liberties, capture, atari, ko, counting |
+| **Chinese Checkers** (two players) | 10 pegs (default), 6 pegs, Long hops | Steps, hop chains, ladders, stragglers |
+| **Hearts** (four players, open hands) | Short match to 50 (default), Classic to 100, Jack of diamonds | Following suit, ducking, dumping the Q♠, passing, shooting the moon |
 
 Single rule switches can be flipped in each viewer's rules drawer; that game is then simulated in the visitor's browser.
 
@@ -20,11 +28,11 @@ Single rule switches can be flipped in each viewer's rules drawer; that game is 
 Every game is a package in `src/games/<game>/` with the same parts: `engine.ts`, `options.ts` (presets and switches), `rules-text.ts`, `explain.ts` and `simulate.ts`.
 
 1. **Rules engine** decides what is legal. Each game implements the small shared interface in `src/core/game.ts`; dice games add the chance steps (`ChanceEngine`).
-2. **Bots**: Checkers and Morris use Monte Carlo tree search (`src/bots/mcts.ts`); skill comes from the search budget. Ludo's bots judge each play by progress and safety and look one roll ahead (`src/games/ludo/bot.ts`). Backgammon uses a lookahead bot (`src/bots/lookahead.ts`) that scores each play, then averages over all 21 possible replies of the dice and the opponent's best answer. Both record each candidate move's estimated win rate.
+2. **Bots**: Checkers, Morris, Reversi, Four in a Row, Mancala, Dots and Boxes, Gomoku, Go and Chinese Checkers use Monte Carlo tree search (`src/bots/mcts.ts`); skill comes from the search budget. Games where random playouts mislead (Four in a Row, Dots and Boxes, Gomoku, Go, Chinese Checkers) give the search a simple playout rule through the engine's optional `playoutMove`, and games with many legal moves (Gomoku, Go, Chinese Checkers) give it a shortlist through `searchMoves`. Hearts bots (`src/games/hearts/bot.ts`) deal the unseen cards at random many times, play each hand out with simple rules, and pick the card that takes the fewest points on average. Ludo's bots judge each play by progress and safety and look one roll ahead (`src/games/ludo/bot.ts`). Backgammon uses a lookahead bot (`src/bots/lookahead.ts`) that scores each play, then averages over all 21 possible replies of the dice and the opponent's best answer. Both record each candidate move's estimated win rate.
 3. **Fact packets and explanations** (`src/games/<game>/explain.ts`, shared parts in `src/core/packet.ts`): code gathers the facts about each move (rules used, forced captures, candidates and win rates, threats, key moments), and sentence templates turn them into three layers: *what happened*, *why it is allowed*, and *why it matters* at key moments. A guardrail rejects any text naming a square or number that is not in the facts. No AI model is used in version 1.
 4. **Rule text** (`rules-text.ts`) is our own paraphrase, keyed by rule id, so official wording can replace it later.
 5. **Simulation** (`scripts/simulate.ts`) plays bot-vs-bot games and writes replay bundles to `site/public/replays/<game>/`.
-6. **Site** (`site/`): `index.html` is the library; each game page (`checkers.html`, `backgammon.html`, `morris.html`, `ludo.html`) runs the shared viewer (`site/src/viewer/`) with a small per-game adapter (`site/src/games/`) that draws the board.
+6. **Site** (`site/`): `index.html` is the library; each game page (`checkers.html`, `backgammon.html`, `morris.html`, `ludo.html`, `reversi.html`, `fourrow.html`, `mancala.html`, `dots.html`, `gomoku.html`, `go.html`, `halma.html`, `hearts.html`) runs the shared viewer (`site/src/viewer/`) with a small per-game adapter (`site/src/games/`) that draws the board.
 
 ## Commands
 
@@ -47,7 +55,7 @@ Long simulation batches are meant to run on your own computer, ideally overnight
 
 ## Guesses to tune
 
-Bot budgets, the weights in each game's position estimate, the 15-point key-moment threshold, the draw rules for quiet moves (Checkers, Morris) and the twelve men's morris "full board is a draw" rule are first guesses. Backgammon win chances are rough estimates from a hand-written evaluation, not a trained network.
+Bot budgets, the weights in each game's position estimate, the 15-point key-moment threshold, the draw rules for quiet moves (Checkers, Morris) the twelve men's morris "full board is a draw" rule, the length limits for Oware and pull-from-the-bottom Four in a Row, the position estimates for the newer games, and Hearts win chances (a rough projection from scores and expected points) are first guesses. Go games are played out until dead stones are captured, so every stone left at the end counts as alive. Backgammon win chances are rough estimates from a hand-written evaluation, not a trained network.
 
 ## Licensing
 

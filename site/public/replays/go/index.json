@@ -1,0 +1,269 @@
+[
+ {
+  "presetId": "nine",
+  "replays": [
+   {
+    "id": "nine-1001",
+    "players": [
+     "Dark: Club bot",
+     "Light: Beginner bot"
+    ],
+    "moves": 78,
+    "result": {
+     "winner": 0,
+     "ruleId": "score",
+     "reason": "both players passed: Dark 47, Light 39 with komi, so Dark wins by 8"
+    },
+    "keyMoments": 0
+   },
+   {
+    "id": "nine-1002",
+    "players": [
+     "Dark: Club bot",
+     "Light: Beginner bot"
+    ],
+    "moves": 85,
+    "result": {
+     "winner": 0,
+     "ruleId": "score",
+     "reason": "both players passed: Dark 46, Light 38 with komi, so Dark wins by 8"
+    },
+    "keyMoments": 3
+   },
+   {
+    "id": "nine-1003",
+    "players": [
+     "Dark: Club bot",
+     "Light: Club bot"
+    ],
+    "moves": 97,
+    "result": {
+     "winner": 1,
+     "ruleId": "score",
+     "reason": "both players passed: Dark 36, Light 52 with komi, so Light wins by 16"
+    },
+    "keyMoments": 0
+   },
+   {
+    "id": "nine-1004",
+    "players": [
+     "Dark: Club bot",
+     "Light: Club bot"
+    ],
+    "moves": 80,
+    "result": {
+     "winner": 1,
+     "ruleId": "score",
+     "reason": "both players passed: Dark 41, Light 46 with komi, so Light wins by 5"
+    },
+    "keyMoments": 3
+   },
+   {
+    "id": "nine-1005",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Club bot"
+    ],
+    "moves": 78,
+    "result": {
+     "winner": 0,
+     "ruleId": "score",
+     "reason": "both players passed: Dark 47, Light 41 with komi, so Dark wins by 6"
+    },
+    "keyMoments": 2
+   },
+   {
+    "id": "nine-1006",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Club bot"
+    ],
+    "moves": 94,
+    "result": {
+     "winner": 0,
+     "ruleId": "score",
+     "reason": "both players passed: Dark 45, Light 43 with komi, so Dark wins by 2"
+    },
+    "keyMoments": 0
+   }
+  ]
+ },
+ {
+  "presetId": "seven",
+  "replays": [
+   {
+    "id": "seven-1001",
+    "players": [
+     "Dark: Club bot",
+     "Light: Beginner bot"
+    ],
+    "moves": 62,
+    "result": {
+     "winner": 0,
+     "ruleId": "score",
+     "reason": "both players passed: Dark 30, Light 26 with komi, so Dark wins by 4"
+    },
+    "keyMoments": 3
+   },
+   {
+    "id": "seven-1002",
+    "players": [
+     "Dark: Club bot",
+     "Light: Beginner bot"
+    ],
+    "moves": 39,
+    "result": {
+     "winner": 0,
+     "ruleId": "score",
+     "reason": "both players passed: Dark 25, Light 23 with komi, so Dark wins by 2"
+    },
+    "keyMoments": 1
+   },
+   {
+    "id": "seven-1003",
+    "players": [
+     "Dark: Club bot",
+     "Light: Club bot"
+    ],
+    "moves": 58,
+    "result": {
+     "winner": 1,
+     "ruleId": "score",
+     "reason": "both players passed: Dark 20, Light 35 with komi, so Light wins by 15"
+    },
+    "keyMoments": 0
+   },
+   {
+    "id": "seven-1004",
+    "players": [
+     "Dark: Club bot",
+     "Light: Club bot"
+    ],
+    "moves": 47,
+    "result": {
+     "winner": 1,
+     "ruleId": "score",
+     "reason": "both players passed: Dark 23, Light 31 with komi, so Light wins by 8"
+    },
+    "keyMoments": 2
+   },
+   {
+    "id": "seven-1005",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Club bot"
+    ],
+    "moves": 53,
+    "result": {
+     "winner": 0,
+     "ruleId": "score",
+     "reason": "both players passed: Dark 31, Light 16 with komi, so Dark wins by 15"
+    },
+    "keyMoments": 2
+   },
+   {
+    "id": "seven-1006",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Club bot"
+    ],
+    "moves": 48,
+    "result": {
+     "winner": 0,
+     "ruleId": "score",
+     "reason": "both players passed: Dark 30, Light 24 with komi, so Dark wins by 6"
+    },
+    "keyMoments": 1
+   }
+  ]
+ },
+ {
+  "presetId": "territory",
+  "replays": [
+   {
+    "id": "territory-1001",
+    "players": [
+     "Dark: Club bot",
+     "Light: Beginner bot"
+    ],
+    "moves": 57,
+    "result": {
+     "winner": 0,
+     "ruleId": "score",
+     "reason": "both players passed: Dark 24, Light 13.5 with komi, so Dark wins by 10.5"
+    },
+    "keyMoments": 1
+   },
+   {
+    "id": "territory-1002",
+    "players": [
+     "Dark: Club bot",
+     "Light: Beginner bot"
+    ],
+    "moves": 80,
+    "result": {
+     "winner": 0,
+     "ruleId": "score",
+     "reason": "both players passed: Dark 25, Light 16.5 with komi, so Dark wins by 8.5"
+    },
+    "keyMoments": 2
+   },
+   {
+    "id": "territory-1003",
+    "players": [
+     "Dark: Club bot",
+     "Light: Club bot"
+    ],
+    "moves": 70,
+    "result": {
+     "winner": 1,
+     "ruleId": "score",
+     "reason": "both players passed: Dark 21, Light 30.5 with komi, so Light wins by 9.5"
+    },
+    "keyMoments": 1
+   },
+   {
+    "id": "territory-1004",
+    "players": [
+     "Dark: Club bot",
+     "Light: Club bot"
+    ],
+    "moves": 72,
+    "result": {
+     "winner": 1,
+     "ruleId": "score",
+     "reason": "both players passed: Dark 15, Light 27.5 with komi, so Light wins by 12.5"
+    },
+    "keyMoments": 0
+   },
+   {
+    "id": "territory-1005",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Club bot"
+    ],
+    "moves": 78,
+    "result": {
+     "winner": 1,
+     "ruleId": "score",
+     "reason": "both players passed: Dark 14, Light 25.5 with komi, so Light wins by 11.5"
+    },
+    "keyMoments": 0
+   },
+   {
+    "id": "territory-1006",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Club bot"
+    ],
+    "moves": 93,
+    "result": {
+     "winner": 0,
+     "ruleId": "score",
+     "reason": "both players passed: Dark 35, Light 25.5 with komi, so Dark wins by 9.5"
+    },
+    "keyMoments": 0
+   }
+  ]
+ }
+]

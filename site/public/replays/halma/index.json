@@ -1,0 +1,269 @@
+[
+ {
+  "presetId": "standard",
+  "replays": [
+   {
+    "id": "standard-1001",
+    "players": [
+     "Dark: Club bot",
+     "Light: Beginner bot"
+    ],
+    "moves": 113,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Dark filled the opposite point"
+    },
+    "keyMoments": 11
+   },
+   {
+    "id": "standard-1002",
+    "players": [
+     "Dark: Club bot",
+     "Light: Beginner bot"
+    ],
+    "moves": 105,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Dark filled the opposite point"
+    },
+    "keyMoments": 2
+   },
+   {
+    "id": "standard-1003",
+    "players": [
+     "Dark: Club bot",
+     "Light: Club bot"
+    ],
+    "moves": 122,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "Light filled the opposite point"
+    },
+    "keyMoments": 6
+   },
+   {
+    "id": "standard-1004",
+    "players": [
+     "Dark: Club bot",
+     "Light: Club bot"
+    ],
+    "moves": 109,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Dark filled the opposite point"
+    },
+    "keyMoments": 7
+   },
+   {
+    "id": "standard-1005",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Club bot"
+    ],
+    "moves": 92,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "Light filled the opposite point"
+    },
+    "keyMoments": 4
+   },
+   {
+    "id": "standard-1006",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Club bot"
+    ],
+    "moves": 103,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Dark filled the opposite point"
+    },
+    "keyMoments": 1
+   }
+  ]
+ },
+ {
+  "presetId": "quick",
+  "replays": [
+   {
+    "id": "quick-1001",
+    "players": [
+     "Dark: Club bot",
+     "Light: Beginner bot"
+    ],
+    "moves": 81,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Dark filled the opposite point"
+    },
+    "keyMoments": 3
+   },
+   {
+    "id": "quick-1002",
+    "players": [
+     "Dark: Club bot",
+     "Light: Beginner bot"
+    ],
+    "moves": 85,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Dark filled the opposite point"
+    },
+    "keyMoments": 3
+   },
+   {
+    "id": "quick-1003",
+    "players": [
+     "Dark: Club bot",
+     "Light: Club bot"
+    ],
+    "moves": 85,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Dark filled the opposite point"
+    },
+    "keyMoments": 6
+   },
+   {
+    "id": "quick-1004",
+    "players": [
+     "Dark: Club bot",
+     "Light: Club bot"
+    ],
+    "moves": 75,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Dark filled the opposite point"
+    },
+    "keyMoments": 5
+   },
+   {
+    "id": "quick-1005",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Club bot"
+    ],
+    "moves": 65,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Dark filled the opposite point"
+    },
+    "keyMoments": 2
+   },
+   {
+    "id": "quick-1006",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Club bot"
+    ],
+    "moves": 72,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "Light filled the opposite point"
+    },
+    "keyMoments": 7
+   }
+  ]
+ },
+ {
+  "presetId": "long",
+  "replays": [
+   {
+    "id": "long-1001",
+    "players": [
+     "Dark: Club bot",
+     "Light: Beginner bot"
+    ],
+    "moves": 81,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Dark filled the opposite point"
+    },
+    "keyMoments": 11
+   },
+   {
+    "id": "long-1002",
+    "players": [
+     "Dark: Club bot",
+     "Light: Beginner bot"
+    ],
+    "moves": 69,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Dark filled the opposite point"
+    },
+    "keyMoments": 7
+   },
+   {
+    "id": "long-1003",
+    "players": [
+     "Dark: Club bot",
+     "Light: Club bot"
+    ],
+    "moves": 74,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "Light filled the opposite point"
+    },
+    "keyMoments": 8
+   },
+   {
+    "id": "long-1004",
+    "players": [
+     "Dark: Club bot",
+     "Light: Club bot"
+    ],
+    "moves": 63,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Dark filled the opposite point"
+    },
+    "keyMoments": 4
+   },
+   {
+    "id": "long-1005",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Club bot"
+    ],
+    "moves": 65,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Dark filled the opposite point"
+    },
+    "keyMoments": 1
+   },
+   {
+    "id": "long-1006",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Club bot"
+    ],
+    "moves": 79,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Dark filled the opposite point"
+    },
+    "keyMoments": 2
+   }
+  ]
+ }
+]

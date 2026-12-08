@@ -1,0 +1,161 @@
+[
+ {
+  "presetId": "quick",
+  "replays": [
+   {
+    "id": "quick-1001",
+    "players": [
+     "South: Expert bot",
+     "West: Club bot",
+     "North: Expert bot",
+     "East: Club bot"
+    ],
+    "moves": 260,
+    "result": {
+     "winner": 1,
+     "ruleId": "end",
+     "reason": "a score reached 50: West has the lowest score, 1"
+    },
+    "keyMoments": 7
+   },
+   {
+    "id": "quick-1002",
+    "players": [
+     "South: Club bot",
+     "West: Beginner bot",
+     "North: Club bot",
+     "East: Beginner bot"
+    ],
+    "moves": 260,
+    "result": {
+     "winner": 0,
+     "ruleId": "end",
+     "reason": "a score reached 50: South has the lowest score, 21"
+    },
+    "keyMoments": 13
+   },
+   {
+    "id": "quick-1003",
+    "players": [
+     "South: Club bot",
+     "West: Club bot",
+     "North: Club bot",
+     "East: Club bot"
+    ],
+    "moves": 260,
+    "result": {
+     "winner": 0,
+     "ruleId": "end",
+     "reason": "a score reached 50: South has the lowest score, 25"
+    },
+    "keyMoments": 13
+   }
+  ]
+ },
+ {
+  "presetId": "classic",
+  "replays": [
+   {
+    "id": "classic-1001",
+    "players": [
+     "South: Expert bot",
+     "West: Club bot",
+     "North: Expert bot",
+     "East: Club bot"
+    ],
+    "moves": 608,
+    "result": {
+     "winner": 1,
+     "ruleId": "end",
+     "reason": "a score reached 100: West has the lowest score, 53"
+    },
+    "keyMoments": 3
+   },
+   {
+    "id": "classic-1002",
+    "players": [
+     "South: Club bot",
+     "West: Beginner bot",
+     "North: Club bot",
+     "East: Beginner bot"
+    ],
+    "moves": 496,
+    "result": {
+     "winner": 2,
+     "ruleId": "end",
+     "reason": "a score reached 100: North has the lowest score, 17"
+    },
+    "keyMoments": 4
+   },
+   {
+    "id": "classic-1003",
+    "players": [
+     "South: Club bot",
+     "West: Club bot",
+     "North: Club bot",
+     "East: Club bot"
+    ],
+    "moves": 716,
+    "result": {
+     "winner": 0,
+     "ruleId": "end",
+     "reason": "a score reached 100: South has the lowest score, 53"
+    },
+    "keyMoments": 16
+   }
+  ]
+ },
+ {
+  "presetId": "jack",
+  "replays": [
+   {
+    "id": "jack-1001",
+    "players": [
+     "South: Expert bot",
+     "West: Club bot",
+     "North: Expert bot",
+     "East: Club bot"
+    ],
+    "moves": 880,
+    "result": {
+     "winner": 2,
+     "ruleId": "end",
+     "reason": "a score reached 100: North has the lowest score, 17"
+    },
+    "keyMoments": 26
+   },
+   {
+    "id": "jack-1002",
+    "players": [
+     "South: Club bot",
+     "West: Beginner bot",
+     "North: Club bot",
+     "East: Beginner bot"
+    ],
+    "moves": 1100,
+    "result": {
+     "winner": 0,
+     "ruleId": "end",
+     "reason": "a score reached 100: South has the lowest score, 53"
+    },
+    "keyMoments": 58
+   },
+   {
+    "id": "jack-1003",
+    "players": [
+     "South: Club bot",
+     "West: Club bot",
+     "North: Club bot",
+     "East: Club bot"
+    ],
+    "moves": 992,
+    "result": {
+     "winner": 3,
+     "ruleId": "end",
+     "reason": "a score reached 100: East has the lowest score, 47"
+    },
+    "keyMoments": 52
+   }
+  ]
+ }
+]

@@ -1,0 +1,269 @@
+[
+ {
+  "presetId": "freestyle",
+  "replays": [
+   {
+    "id": "freestyle-1001",
+    "players": [
+     "Dark: Club bot",
+     "Light: Beginner bot"
+    ],
+    "moves": 19,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Dark made five in a row"
+    },
+    "keyMoments": 2
+   },
+   {
+    "id": "freestyle-1002",
+    "players": [
+     "Dark: Club bot",
+     "Light: Beginner bot"
+    ],
+    "moves": 9,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Dark made five in a row"
+    },
+    "keyMoments": 2
+   },
+   {
+    "id": "freestyle-1003",
+    "players": [
+     "Dark: Club bot",
+     "Light: Club bot"
+    ],
+    "moves": 28,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "Light made five in a row"
+    },
+    "keyMoments": 5
+   },
+   {
+    "id": "freestyle-1004",
+    "players": [
+     "Dark: Club bot",
+     "Light: Club bot"
+    ],
+    "moves": 81,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Dark made five in a row"
+    },
+    "keyMoments": 10
+   },
+   {
+    "id": "freestyle-1005",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Club bot"
+    ],
+    "moves": 31,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Dark made five in a row"
+    },
+    "keyMoments": 1
+   },
+   {
+    "id": "freestyle-1006",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Club bot"
+    ],
+    "moves": 59,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Dark made five in a row"
+    },
+    "keyMoments": 11
+   }
+  ]
+ },
+ {
+  "presetId": "exact",
+  "replays": [
+   {
+    "id": "exact-1001",
+    "players": [
+     "Dark: Club bot",
+     "Light: Beginner bot"
+    ],
+    "moves": 17,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Dark made five in a row"
+    },
+    "keyMoments": 3
+   },
+   {
+    "id": "exact-1002",
+    "players": [
+     "Dark: Club bot",
+     "Light: Beginner bot"
+    ],
+    "moves": 11,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Dark made five in a row"
+    },
+    "keyMoments": 2
+   },
+   {
+    "id": "exact-1003",
+    "players": [
+     "Dark: Club bot",
+     "Light: Club bot"
+    ],
+    "moves": 23,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Dark made five in a row"
+    },
+    "keyMoments": 3
+   },
+   {
+    "id": "exact-1004",
+    "players": [
+     "Dark: Club bot",
+     "Light: Club bot"
+    ],
+    "moves": 13,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Dark made five in a row"
+    },
+    "keyMoments": 4
+   },
+   {
+    "id": "exact-1005",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Club bot"
+    ],
+    "moves": 12,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "Light made five in a row"
+    },
+    "keyMoments": 4
+   },
+   {
+    "id": "exact-1006",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Club bot"
+    ],
+    "moves": 16,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "Light made five in a row"
+    },
+    "keyMoments": 4
+   }
+  ]
+ },
+ {
+  "presetId": "big",
+  "replays": [
+   {
+    "id": "big-1001",
+    "players": [
+     "Dark: Club bot",
+     "Light: Beginner bot"
+    ],
+    "moves": 9,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Dark made five in a row"
+    },
+    "keyMoments": 5
+   },
+   {
+    "id": "big-1002",
+    "players": [
+     "Dark: Club bot",
+     "Light: Beginner bot"
+    ],
+    "moves": 9,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Dark made five in a row"
+    },
+    "keyMoments": 2
+   },
+   {
+    "id": "big-1003",
+    "players": [
+     "Dark: Club bot",
+     "Light: Club bot"
+    ],
+    "moves": 19,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Dark made five in a row"
+    },
+    "keyMoments": 4
+   },
+   {
+    "id": "big-1004",
+    "players": [
+     "Dark: Club bot",
+     "Light: Club bot"
+    ],
+    "moves": 31,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Dark made five in a row"
+    },
+    "keyMoments": 2
+   },
+   {
+    "id": "big-1005",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Club bot"
+    ],
+    "moves": 21,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Dark made five in a row"
+    },
+    "keyMoments": 0
+   },
+   {
+    "id": "big-1006",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Club bot"
+    ],
+    "moves": 21,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Dark made five in a row"
+    },
+    "keyMoments": 5
+   }
+  ]
+ }
+]

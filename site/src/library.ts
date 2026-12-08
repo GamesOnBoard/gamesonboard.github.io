@@ -4,12 +4,25 @@ if (/(^|[#&])preset=/.test(location.hash)) {
   location.replace(`./checkers.html${location.hash}`);
 }
 
-// Line the shelf plank up with the bottom of the boxes.
+// One walnut plank under each row of boxes, lined up with the bottom of that row.
 const shelf = document.querySelector<HTMLElement>(".shelf")!;
-const firstBox = document.querySelector<HTMLElement>(".box")!;
-function placePlank() {
-  const top = firstBox.getBoundingClientRect().bottom - shelf.getBoundingClientRect().top - 4;
-  shelf.style.setProperty("--plank-top", `${top}px`);
+const boxes = [...document.querySelectorAll<HTMLElement>(".box")];
+function placePlanks() {
+  for (const p of shelf.querySelectorAll(".plank")) p.remove();
+  const base = shelf.getBoundingClientRect().top;
+  const rows = new Map<number, number>();
+  for (const b of boxes) {
+    const r = b.getBoundingClientRect();
+    const key = Math.round(r.top - base);
+    rows.set(key, Math.max(rows.get(key) ?? 0, r.bottom - base));
+  }
+  for (const bottom of rows.values()) {
+    const plank = document.createElement("div");
+    plank.className = "plank";
+    plank.setAttribute("aria-hidden", "true");
+    plank.style.top = `${bottom - 4}px`;
+    shelf.appendChild(plank);
+  }
 }
-new ResizeObserver(placePlank).observe(shelf);
-placePlank();
+new ResizeObserver(placePlanks).observe(shelf);
+placePlanks();

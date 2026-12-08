@@ -1,0 +1,269 @@
+[
+ {
+  "presetId": "standard",
+  "replays": [
+   {
+    "id": "standard-1001",
+    "players": [
+     "Dark: Club bot",
+     "Light: Beginner bot"
+    ],
+    "moves": 61,
+    "result": {
+     "winner": 0,
+     "ruleId": "end",
+     "reason": "the board is full: Dark has 43 discs to 21"
+    },
+    "keyMoments": 6
+   },
+   {
+    "id": "standard-1002",
+    "players": [
+     "Dark: Club bot",
+     "Light: Beginner bot"
+    ],
+    "moves": 60,
+    "result": {
+     "winner": 0,
+     "ruleId": "end",
+     "reason": "the board is full: Dark has 42 discs to 22"
+    },
+    "keyMoments": 3
+   },
+   {
+    "id": "standard-1003",
+    "players": [
+     "Dark: Club bot",
+     "Light: Club bot"
+    ],
+    "moves": 61,
+    "result": {
+     "winner": 0,
+     "ruleId": "end",
+     "reason": "the board is full: Dark has 35 discs to 29"
+    },
+    "keyMoments": 6
+   },
+   {
+    "id": "standard-1004",
+    "players": [
+     "Dark: Club bot",
+     "Light: Club bot"
+    ],
+    "moves": 60,
+    "result": {
+     "winner": 0,
+     "ruleId": "end",
+     "reason": "the board is full: Dark has 44 discs to 20"
+    },
+    "keyMoments": 1
+   },
+   {
+    "id": "standard-1005",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Club bot"
+    ],
+    "moves": 60,
+    "result": {
+     "winner": 0,
+     "ruleId": "end",
+     "reason": "the board is full: Dark has 35 discs to 29"
+    },
+    "keyMoments": 4
+   },
+   {
+    "id": "standard-1006",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Club bot"
+    ],
+    "moves": 60,
+    "result": {
+     "winner": 0,
+     "ruleId": "end",
+     "reason": "the board is full: Dark has 44 discs to 20"
+    },
+    "keyMoments": 1
+   }
+  ]
+ },
+ {
+  "presetId": "small",
+  "replays": [
+   {
+    "id": "small-1001",
+    "players": [
+     "Dark: Club bot",
+     "Light: Beginner bot"
+    ],
+    "moves": 33,
+    "result": {
+     "winner": 0,
+     "ruleId": "end",
+     "reason": "the board is full: Dark has 24 discs to 12"
+    },
+    "keyMoments": 5
+   },
+   {
+    "id": "small-1002",
+    "players": [
+     "Dark: Club bot",
+     "Light: Beginner bot"
+    ],
+    "moves": 32,
+    "result": {
+     "winner": 0,
+     "ruleId": "end",
+     "reason": "the board is full: Dark has 22 discs to 14"
+    },
+    "keyMoments": 6
+   },
+   {
+    "id": "small-1003",
+    "players": [
+     "Dark: Club bot",
+     "Light: Club bot"
+    ],
+    "moves": 32,
+    "result": {
+     "winner": 0,
+     "ruleId": "end",
+     "reason": "the board is full: Dark has 25 discs to 11"
+    },
+    "keyMoments": 0
+   },
+   {
+    "id": "small-1004",
+    "players": [
+     "Dark: Club bot",
+     "Light: Club bot"
+    ],
+    "moves": 34,
+    "result": {
+     "winner": 1,
+     "ruleId": "end",
+     "reason": "the board is full: Light has 33 discs to 3"
+    },
+    "keyMoments": 0
+   },
+   {
+    "id": "small-1005",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Club bot"
+    ],
+    "moves": 32,
+    "result": {
+     "winner": 0,
+     "ruleId": "end",
+     "reason": "the board is full: Dark has 19 discs to 17"
+    },
+    "keyMoments": 3
+   },
+   {
+    "id": "small-1006",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Club bot"
+    ],
+    "moves": 33,
+    "result": {
+     "winner": 0,
+     "ruleId": "end",
+     "reason": "the board is full: Dark has 23 discs to 13"
+    },
+    "keyMoments": 4
+   }
+  ]
+ },
+ {
+  "presetId": "original",
+  "replays": [
+   {
+    "id": "original-1001",
+    "players": [
+     "Dark: Club bot",
+     "Light: Beginner bot"
+    ],
+    "moves": 65,
+    "result": {
+     "winner": 0,
+     "ruleId": "end",
+     "reason": "the board is full: Dark has 40 discs to 24"
+    },
+    "keyMoments": 8
+   },
+   {
+    "id": "original-1002",
+    "players": [
+     "Dark: Club bot",
+     "Light: Beginner bot"
+    ],
+    "moves": 63,
+    "result": {
+     "winner": 0,
+     "ruleId": "end",
+     "reason": "neither player can place a disc: Dark has 40 discs to 23"
+    },
+    "keyMoments": 6
+   },
+   {
+    "id": "original-1003",
+    "players": [
+     "Dark: Club bot",
+     "Light: Club bot"
+    ],
+    "moves": 65,
+    "result": {
+     "winner": 1,
+     "ruleId": "end",
+     "reason": "the board is full: Light has 42 discs to 22"
+    },
+    "keyMoments": 2
+   },
+   {
+    "id": "original-1004",
+    "players": [
+     "Dark: Club bot",
+     "Light: Club bot"
+    ],
+    "moves": 64,
+    "result": {
+     "winner": 1,
+     "ruleId": "end",
+     "reason": "the board is full: Light has 34 discs to 30"
+    },
+    "keyMoments": 4
+   },
+   {
+    "id": "original-1005",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Club bot"
+    ],
+    "moves": 64,
+    "result": {
+     "winner": 1,
+     "ruleId": "end",
+     "reason": "the board is full: Light has 36 discs to 28"
+    },
+    "keyMoments": 4
+   },
+   {
+    "id": "original-1006",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Club bot"
+    ],
+    "moves": 64,
+    "result": {
+     "winner": 1,
+     "ruleId": "end",
+     "reason": "the board is full: Light has 36 discs to 28"
+    },
+    "keyMoments": 5
+   }
+  ]
+ }
+]

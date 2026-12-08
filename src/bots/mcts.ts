@@ -57,7 +57,8 @@ export function mctsSearch<S, M>(
   level: BotLevel,
   rng: Rng = mulberry32(1),
 ): SearchResult<M> {
-  const rootMoves = engine.legalMoves(root);
+  const moves = (s: S) => (engine.searchMoves ? engine.searchMoves(s) : engine.legalMoves(s));
+  const rootMoves = moves(root);
   if (rootMoves.length === 0) throw new Error("No legal moves to search");
   const rootPlayer = engine.currentPlayer(root);
   const rootNode: Node<S, M> = {
@@ -84,7 +85,7 @@ export function mctsSearch<S, M>(
     }
 
     // Expansion
-    if (node.untried === null) node.untried = shuffle(engine.legalMoves(state), rng);
+    if (node.untried === null) node.untried = engine.result(state) ? [] : shuffle(moves(state), rng);
     if (node.untried.length > 0) {
       const move = node.untried.pop()!;
       const mover = engine.currentPlayer(state);
@@ -137,6 +138,10 @@ function playout<S, M>(engine: GameEngine<S, M>, start: S, depth: number, rng: R
   for (let d = 0; d < depth; d++) {
     const result = engine.result(state);
     if (result) return result.winner === null ? 0.5 : result.winner === 0 ? 1 : 0;
+    if (engine.playoutMove) {
+      state = engine.apply(state, engine.playoutMove(state, rng));
+      continue;
+    }
     const moves = engine.legalMoves(state);
     state = engine.apply(state, moves[Math.floor(rng() * moves.length)]);
   }
