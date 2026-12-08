@@ -1,6 +1,6 @@
 import { botSvg, type Mood } from "../bots";
 import { mountShell } from "./shell";
-import { parseDeepLink, plural, sideWins } from "./links";
+import { keyButtonLabel, nextKeyStep, parseDeepLink, plural, sideWins } from "./links";
 import type { GameAdapter, ViewerReplay } from "./types";
 import { sectionForTag, SOURCE_USE_LABEL, type GuideSection } from "../../../src/core/guide";
 
@@ -449,6 +449,7 @@ function show(step: number, animate = false) {
   renderBots(null);
   renderBubble(animate);
   renderMeter();
+  renderKeyButton();
   const list = $("movelist");
   const items = list.children;
   for (let i = 0; i < items.length; i++) items[i].classList.toggle("current", i === view.step - 1);
@@ -493,8 +494,16 @@ function nextKeyMoment() {
   stop();
   const r = view.replay;
   if (!r) return;
-  const next = r.keyMoments.find((ply) => ply + 1 > view.step);
-  show(next === undefined ? r.moves.length : next + 1, true);
+  // With no key moment left, stay put (the button says so) rather than jumping to the end.
+  const next = nextKeyStep(r.keyMoments, view.step);
+  if (next !== null) show(next, true);
+}
+
+function renderKeyButton() {
+  const btn = $<HTMLButtonElement>("btn-key");
+  const keys = view.replay ? view.replay.keyMoments : [];
+  btn.textContent = keyButtonLabel(keys, view.step);
+  btn.disabled = nextKeyStep(keys, view.step) === null;
 }
 
 // ---------- rules section ----------

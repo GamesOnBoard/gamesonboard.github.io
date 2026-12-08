@@ -29,6 +29,18 @@ export function parseDeepLink(hash: string, presetIds: string[], fallback: strin
 }
 
 /** "1 key moment", "3 key moments". */
+/** The step to show for the next key moment after `step`, or null when none is left. */
+export function nextKeyStep(keyMoments: number[], step: number): number | null {
+  const ply = keyMoments.find((k) => k + 1 > step);
+  return ply === undefined ? null : ply + 1;
+}
+
+/** Label for the key-moment button: it says so when there is nothing to jump to. */
+export function keyButtonLabel(keyMoments: number[], step: number): string {
+  if (keyMoments.length === 0) return "No key moments";
+  return nextKeyStep(keyMoments, step) === null ? "No more key moments" : "Next key moment";
+}
+
 /** "Dark wins", "Defenders win", "Geese win", "North and South win". */
 export function sideWins(side: string): string {
   const many = /s$/.test(side) || / and /.test(side) || side === "Geese";

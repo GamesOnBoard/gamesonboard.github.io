@@ -143,6 +143,7 @@ h1 { font-size: clamp(30px, 3.4vw, 40px); color: var(--ivory); letter-spacing: -
 button.primary { background: var(--red) !important; border-color: var(--red) !important; color: #fff !important; }
 button.primary:hover { background: var(--red-deep) !important; }
 button.key { border-color: rgba(229, 72, 77, 0.6); }
+button.key:disabled { opacity: 0.5; cursor: default; border-color: var(--felt-line); }
 button:disabled { opacity: 0.6; cursor: wait; }
 #scrub { width: 100%; accent-color: var(--red); height: 26px; }
 
