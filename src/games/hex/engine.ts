@@ -259,11 +259,27 @@ export function heuristic(s: HexState, player: PlayerId): number {
 }
 
 /**
+ * Red's first-move shortlist under the swap rule: cells on or next to the
+ * edge. A central opening is so strong that Blue just takes it (our bots lost
+ * every such game as Red), so Red offers a modest stone instead, as players do.
+ */
+export function fairOpenings(n: number): number[] {
+  const out: number[] = [];
+  for (let cell = 0; cell < n * n; cell++) {
+    const r = Math.floor(cell / n);
+    const c = cell % n;
+    if (Math.min(r, c, n - 1 - r, n - 1 - c) <= 1) out.push(cell);
+  }
+  return out;
+}
+
+/**
  * Shortlist for the search: cells on either side's shortest connection,
  * best first (cells that matter to both sides lead), plus the swap.
  */
 export function searchMoves(s: HexState, limit = 18): HexMove[] {
   const n = s.n;
+  if (s.ply === 0 && s.options.swap) return fairOpenings(n).map((cell) => ({ cell, swap: false }));
   const red = distances(s, 0);
   const blue = distances(s, 1);
   const centre = (n - 1) / 2;

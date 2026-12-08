@@ -14,6 +14,8 @@ export interface TaflState {
   cells: Array<0 | 1 | 2 | 3>;
   toMove: PlayerId;
   ply: number;
+  /** Positions since the last capture, for the repetition draw. */
+  keys: string[];
 }
 
 export interface TaflMove {
@@ -59,6 +61,8 @@ export function isRestricted(o: TaflOptions, n: number, c: number): boolean {
   return c === throne(n) || (!o.edgeEscape && isCorner(n, c));
 }
 
+const positionKey = (cells: number[], toMove: PlayerId) => cells.join("") + toMove;
+
 export function initialState(options: TaflOptions): TaflState {
   const n = sizeOf(options);
   const cells = new Array(n * n).fill(0) as TaflState["cells"];
@@ -92,7 +96,7 @@ export function initialState(options: TaflOptions): TaflState {
     }
   }
   at(m, m, KING);
-  return { options, n, cells, toMove: 0, ply: 0 };
+  return { options, n, cells, toMove: 0, ply: 0, keys: [positionKey(cells, 0)] };
 }
 
 /** Build a position from rows written top-down: "a" attacker, "d" defender, "k" king, "." empty. */
@@ -101,6 +105,7 @@ export function customState(options: TaflOptions, rows: string[], toMove: Player
   s.cells.fill(0);
   rows.forEach((row, r) => [...row].forEach((ch, c) => (s.cells[r * s.n + c] = ch === "a" ? ATT : ch === "d" ? DEF : ch === "k" ? KING : 0)));
   s.toMove = toMove;
+  s.keys = [positionKey(s.cells, toMove)];
   return s;
 }
 
@@ -181,6 +186,10 @@ export function applyMove(s: TaflState, mv: TaflMove): TaflState {
     const adjacent = DIRS.some((d) => step(s.n, mv.to, d) === k);
     if (adjacent && kingCaptured(t)) cells[k] = 0;
   }
+  // A capture can never be undone, so earlier positions cannot come back.
+  const key = positionKey(cells, t.toMove);
+  const took = cells.some((x, i) => x === 0 && s.cells[i] !== 0 && i !== mv.from);
+  t.keys = took ? [key] : [...s.keys, key];
   return t;
 }
 
@@ -206,8 +215,17 @@ export function gameResult(s: TaflState): GameResult | null {
     const w = (1 - s.toMove) as PlayerId;
     return { winner: w, ruleId: "stuck", reason: `the ${PLAYER_NAMES[s.toMove].toLowerCase()} have no legal move` };
   }
+  if (repeated(s)) return { winner: null, ruleId: "limit", reason: "the same position came up three times" };
   if (s.ply >= MAX_PLIES) return { winner: null, ruleId: "limit", reason: "the game hit the length limit" };
   return null;
+}
+
+/** The current position has come up three times (same pieces, same side to move). */
+export function repeated(s: Pick<TaflState, "keys">): boolean {
+  const last = s.keys[s.keys.length - 1];
+  let n = 0;
+  for (const k of s.keys) if (k === last) n++;
+  return n >= 3;
 }
 
 export function moveNotation(s: { n: number }, mv: TaflMove): string {

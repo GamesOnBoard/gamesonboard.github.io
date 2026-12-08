@@ -1,6 +1,6 @@
 import { botSvg, type Mood } from "../bots";
 import { mountShell } from "./shell";
-import { parseDeepLink, plural } from "./links";
+import { parseDeepLink, plural, sideWins } from "./links";
 import type { GameAdapter, ViewerReplay } from "./types";
 import { sectionForTag, SOURCE_USE_LABEL, type GuideSection } from "../../../src/core/guide";
 
@@ -157,8 +157,7 @@ function runCustom() {
 function describeResult(r: Replay): string {
   if (r.result.winner === null) return `Draw: ${r.result.reason}`;
   const side = r.players[r.result.winner].side;
-  // "Defenders win", "Dark wins".
-  return `${side} ${/s$/.test(side) ? "win" : "wins"}: ${r.result.reason}`;
+  return `${sideWins(side)}: ${r.result.reason}`;
 }
 
 /** "Expert bot vs Club bot", or "2 Expert bots, 2 Club bots" for more than two players. */

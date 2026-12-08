@@ -31,6 +31,11 @@ export function foxGeeseRules(o: FoxGeeseOptions): RuleText[] {
       summary: `The geese win by trapping the fox so it cannot move. The fox wins by capturing geese until fewer than ${GEESE_NEEDED} are left, too few to trap it. The fox also wins if the geese have no move, or if it gets behind every goose: geese cannot move backward, so they could never trap it.`,
     },
     {
+      id: "repeat",
+      title: "Repetition (ours)",
+      summary: "If the same position comes up a third time with the same side to move, the game is a draw. Old rule books say nothing about it; without it the two sides could shuffle back and forth forever.",
+    },
+    {
       id: "limit",
       title: "Length limit (ours)",
       summary: `We call a game a draw after ${MAX_PLIES / 2} moves each. The limit is ours.`,
