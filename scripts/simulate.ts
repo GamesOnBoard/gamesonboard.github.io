@@ -22,6 +22,10 @@ import * as gomoku from "./games/gomoku";
 import * as go from "./games/go";
 import * as halma from "./games/halma";
 import * as hearts from "./games/hearts";
+import * as dominoes from "./games/dominoes";
+import * as tafl from "./games/tafl";
+import * as ur from "./games/ur";
+import * as hex from "./games/hex";
 
 export interface GameScript {
   id: string;
@@ -50,6 +54,10 @@ const GAMES: Record<string, GameScript> = {
   go: go.script,
   halma: halma.script,
   hearts: hearts.script,
+  dominoes: dominoes.script,
+  tafl: tafl.script,
+  ur: ur.script,
+  hex: hex.script,
 };
 
 const args = new Map<string, string>();

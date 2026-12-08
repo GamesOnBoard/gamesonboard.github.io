@@ -12,6 +12,10 @@ import { ludo } from "../src/games/ludo";
 import { mancala } from "../src/games/mancala";
 import { morris } from "../src/games/morris";
 import { reversi } from "../src/games/reversi";
+import { dominoes } from "../src/games/dominoes";
+import { ur } from "../src/games/ur";
+import { hex } from "../src/games/hex";
+import { tafl } from "../src/games/tafl";
 import type { RuleText } from "../../src/core/game";
 import type { StrategyGuide } from "../../src/core/guide";
 import { ALL_PAGES, GAMES, SITE_NAME, SITE_URL, VERIFY, imageUrl, pageUrl, type PageSeo } from "./pages";
@@ -25,7 +29,7 @@ interface GameText {
 }
 
 const ADAPTERS: Record<string, GameText> = Object.fromEntries(
-  [checkers, backgammon, morris, ludo, reversi, fourrow, mancala, dots, gomoku, go, halma, hearts].map((a) => [
+  [checkers, backgammon, morris, ludo, reversi, fourrow, mancala, dots, gomoku, go, halma, hearts, dominoes, ur, hex, tafl].map((a) => [
     a.id,
     a as unknown as GameText,
   ]),

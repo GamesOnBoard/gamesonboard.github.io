@@ -1,0 +1,269 @@
+[
+ {
+  "presetId": "brandubh",
+  "replays": [
+   {
+    "id": "brandubh-1001",
+    "players": [
+     "Attackers: Expert bot",
+     "Defenders: Club bot"
+    ],
+    "moves": 33,
+    "result": {
+     "winner": 0,
+     "ruleId": "king",
+     "reason": "the attackers captured the king"
+    },
+    "keyMoments": 0
+   },
+   {
+    "id": "brandubh-1002",
+    "players": [
+     "Attackers: Expert bot",
+     "Defenders: Club bot"
+    ],
+    "moves": 66,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "the king escaped to a7"
+    },
+    "keyMoments": 2
+   },
+   {
+    "id": "brandubh-1003",
+    "players": [
+     "Attackers: Club bot",
+     "Defenders: Beginner bot"
+    ],
+    "moves": 29,
+    "result": {
+     "winner": 0,
+     "ruleId": "king",
+     "reason": "the attackers captured the king"
+    },
+    "keyMoments": 2
+   },
+   {
+    "id": "brandubh-1004",
+    "players": [
+     "Attackers: Club bot",
+     "Defenders: Beginner bot"
+    ],
+    "moves": 8,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "the king escaped to g1"
+    },
+    "keyMoments": 4
+   },
+   {
+    "id": "brandubh-1005",
+    "players": [
+     "Attackers: Club bot",
+     "Defenders: Club bot"
+    ],
+    "moves": 15,
+    "result": {
+     "winner": 0,
+     "ruleId": "king",
+     "reason": "the attackers captured the king"
+    },
+    "keyMoments": 0
+   },
+   {
+    "id": "brandubh-1006",
+    "players": [
+     "Attackers: Club bot",
+     "Defenders: Club bot"
+    ],
+    "moves": 34,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "the king escaped to g1"
+    },
+    "keyMoments": 3
+   }
+  ]
+ },
+ {
+  "presetId": "tablut",
+  "replays": [
+   {
+    "id": "tablut-1001",
+    "players": [
+     "Attackers: Expert bot",
+     "Defenders: Club bot"
+    ],
+    "moves": 43,
+    "result": {
+     "winner": 0,
+     "ruleId": "king",
+     "reason": "the attackers captured the king"
+    },
+    "keyMoments": 0
+   },
+   {
+    "id": "tablut-1002",
+    "players": [
+     "Attackers: Expert bot",
+     "Defenders: Club bot"
+    ],
+    "moves": 29,
+    "result": {
+     "winner": 0,
+     "ruleId": "king",
+     "reason": "the attackers captured the king"
+    },
+    "keyMoments": 0
+   },
+   {
+    "id": "tablut-1003",
+    "players": [
+     "Attackers: Club bot",
+     "Defenders: Beginner bot"
+    ],
+    "moves": 33,
+    "result": {
+     "winner": 0,
+     "ruleId": "king",
+     "reason": "the attackers captured the king"
+    },
+    "keyMoments": 4
+   },
+   {
+    "id": "tablut-1004",
+    "players": [
+     "Attackers: Club bot",
+     "Defenders: Beginner bot"
+    ],
+    "moves": 200,
+    "result": {
+     "winner": null,
+     "ruleId": "limit",
+     "reason": "the game hit the length limit"
+    },
+    "keyMoments": 3
+   },
+   {
+    "id": "tablut-1005",
+    "players": [
+     "Attackers: Club bot",
+     "Defenders: Club bot"
+    ],
+    "moves": 200,
+    "result": {
+     "winner": null,
+     "ruleId": "limit",
+     "reason": "the game hit the length limit"
+    },
+    "keyMoments": 2
+   },
+   {
+    "id": "tablut-1006",
+    "players": [
+     "Attackers: Club bot",
+     "Defenders: Club bot"
+    ],
+    "moves": 200,
+    "result": {
+     "winner": null,
+     "ruleId": "limit",
+     "reason": "the game hit the length limit"
+    },
+    "keyMoments": 0
+   }
+  ]
+ },
+ {
+  "presetId": "strong",
+  "replays": [
+   {
+    "id": "strong-1001",
+    "players": [
+     "Attackers: Expert bot",
+     "Defenders: Club bot"
+    ],
+    "moves": 40,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "the king escaped to a7"
+    },
+    "keyMoments": 2
+   },
+   {
+    "id": "strong-1002",
+    "players": [
+     "Attackers: Expert bot",
+     "Defenders: Club bot"
+    ],
+    "moves": 66,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "the king escaped to a7"
+    },
+    "keyMoments": 2
+   },
+   {
+    "id": "strong-1003",
+    "players": [
+     "Attackers: Club bot",
+     "Defenders: Beginner bot"
+    ],
+    "moves": 39,
+    "result": {
+     "winner": 0,
+     "ruleId": "king",
+     "reason": "the attackers captured the king"
+    },
+    "keyMoments": 2
+   },
+   {
+    "id": "strong-1004",
+    "players": [
+     "Attackers: Club bot",
+     "Defenders: Beginner bot"
+    ],
+    "moves": 8,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "the king escaped to g1"
+    },
+    "keyMoments": 4
+   },
+   {
+    "id": "strong-1005",
+    "players": [
+     "Attackers: Club bot",
+     "Defenders: Club bot"
+    ],
+    "moves": 28,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "the king escaped to g7"
+    },
+    "keyMoments": 5
+   },
+   {
+    "id": "strong-1006",
+    "players": [
+     "Attackers: Club bot",
+     "Defenders: Club bot"
+    ],
+    "moves": 22,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "the king escaped to a1"
+    },
+    "keyMoments": 3
+   }
+  ]
+ }
+]

@@ -13,6 +13,10 @@ import { ludoGuide } from "../src/games/ludo/guide";
 import { mancalaGuide } from "../src/games/mancala/guide";
 import { morrisGuide } from "../src/games/morris/guide";
 import { reversiGuide } from "../src/games/reversi/guide";
+import { dominoGuide } from "../src/games/dominoes/guide";
+import { urGuide } from "../src/games/ur/guide";
+import { hexGuide } from "../src/games/hex/guide";
+import { taflGuide } from "../src/games/tafl/guide";
 
 const GUIDES: Record<string, StrategyGuide> = {
   backgammon: backgammonGuide,
@@ -27,6 +31,10 @@ const GUIDES: Record<string, StrategyGuide> = {
   mancala: mancalaGuide,
   morris: morrisGuide,
   reversi: reversiGuide,
+  dominoes: dominoGuide,
+  ur: urGuide,
+  hex: hexGuide,
+  tafl: taflGuide,
 };
 
 /** Every string label a game's explain.ts can give a move. */

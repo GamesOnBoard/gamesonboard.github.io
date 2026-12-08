@@ -42,7 +42,7 @@ export const LIBRARY: PageSeo = {
   game: "",
   title: "OnBoard: Learn Board Games by Watching Bots Play",
   description:
-    "Learn the rules and strategy of 12 classic board games by watching bots play full games, with every move explained in plain language. Free, no sign-up.",
+    "Learn the rules and strategy of 16 classic board games by watching bots play full games, with every move explained in plain language. Free, no sign-up.",
 };
 
 export const GAMES: PageSeo[] = [
@@ -135,6 +135,38 @@ export const GAMES: PageSeo[] = [
     title: "How to Play Hearts (Card Game): Rules and Strategy | OnBoard",
     description:
       "Learn the card game Hearts by watching four bots play with open hands. Following suit, passing, ducking, the queen of spades and shooting the moon.",
+  },
+  {
+    id: "dominoes",
+    game: "Dominoes",
+    title: "How to Play Dominoes: Rules and Strategy | OnBoard",
+    description:
+      "Learn dominoes by watching two bots play the block and draw games with open hands. Matching ends, doubles, shedding pips, blocked hands and scoring.",
+    alsoKnownAs: ["Block dominoes", "Draw dominoes"],
+  },
+  {
+    id: "ur",
+    game: "Royal Game of Ur",
+    title: "How to Play the Royal Game of Ur: Rules and Strategy | OnBoard",
+    description:
+      "Learn the Royal Game of Ur, one of the oldest board games known, by watching two bots race. Dice odds, rosettes, extra rolls and captures explained.",
+    alsoKnownAs: ["Game of Twenty Squares", "Ur"],
+  },
+  {
+    id: "hex",
+    game: "Hex",
+    title: "How to Play Hex: Rules and Strategy | OnBoard",
+    description:
+      "Learn the connection game Hex by watching two bots play on 11x11 and 9x9 boards. Bridges, blocking at a distance, edge templates and the swap rule.",
+    alsoKnownAs: ["Con-tac-tix", "Polygon"],
+  },
+  {
+    id: "tafl",
+    game: "Tafl",
+    title: "How to Play Tafl (Hnefatafl): Rules and Strategy | OnBoard",
+    description:
+      "Learn the Viking siege game Tafl by watching bots play Brandubh and Tablut. Sandwich captures, guarding corners, escape threats and trapping the king.",
+    alsoKnownAs: ["Hnefatafl", "Brandubh", "Tablut", "Viking chess"],
   },
 ];
 

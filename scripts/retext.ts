@@ -20,10 +20,14 @@ import * as gomoku from "../src/games/gomoku/explain";
 import * as go from "../src/games/go/explain";
 import * as halma from "../src/games/halma/explain";
 import * as hearts from "../src/games/hearts/explain";
+import * as dominoes from "../src/games/dominoes/explain";
+import * as tafl from "../src/games/tafl/explain";
+import * as ur from "../src/games/ur/explain";
+import * as hex from "../src/games/hex/explain";
 
 
 type Explainer = { explainMove(p: never): MoveText; checkTextAgainstPacket(t: string, p: never): string[] };
-const GAMES: Record<string, Explainer> = { checkers, backgammon, morris, ludo, reversi, fourrow, mancala, dots, gomoku, go, halma, hearts } as unknown as Record<string, Explainer>;
+const GAMES: Record<string, Explainer> = { checkers, backgammon, morris, ludo, reversi, fourrow, mancala, dots, gomoku, go, halma, hearts, hex } as unknown as Record<string, Explainer>;
 
 const only = process.argv[2];
 for (const [id, ex] of Object.entries(GAMES)) {
