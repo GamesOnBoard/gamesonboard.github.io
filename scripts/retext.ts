@@ -20,6 +20,7 @@ import * as gomoku from "../src/games/gomoku/explain";
 import * as go from "../src/games/go/explain";
 import * as halma from "../src/games/halma/explain";
 import * as hearts from "../src/games/hearts/explain";
+import * as shogi from "../src/games/shogi/explain";
 import * as chess from "../src/games/chess/explain";
 import * as foxgeese from "../src/games/foxgeese/explain";
 import * as xiangqi from "../src/games/xiangqi/explain";

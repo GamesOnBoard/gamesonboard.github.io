@@ -101,3 +101,45 @@ describe("Chess", () => {
     expect(s.castling).toBe(0);
   });
 });
+
+import * as sg from "../src/games/shogi/engine";
+import { PRESETS as SG_PRESETS } from "../src/games/shogi/options";
+
+describe("Shogi", () => {
+  const o = SG_PRESETS[0].options;
+  const perft = (s: sg.ShogiState, d: number): number => (d === 0 ? 1 : sg.movesOf(s).reduce((n, m) => n + perft(sg.applyMove(s, m), d - 1), 0));
+  it("matches the published move counts from the start", () => {
+    expect(perft(sg.initialState(o), 3)).toBe(25470);
+  });
+  it("names squares file then rank", () => {
+    expect(sg.cellName(sg.kingAt(sg.initialState(o).board, 0))).toBe("5i");
+    expect(sg.parseCell("7g")).toBe(6 * 9 + 2);
+  });
+  it("puts captured pieces in hand and lets them be dropped, with the two-pawn rule", () => {
+    const s = sg.customState(o, ["....k....", ".........", ".........", ".........", "....p....", "....P....", ".........", ".........", "....K...."], 0);
+    const cap = sg.movesOf(s).find((m) => m.from === sg.parseCell("5f") && m.to === sg.parseCell("5e"))!;
+    const t = sg.applyMove(s, cap);
+    expect(t.hands[0][sg.PAWN]).toBe(1);
+    const t2 = sg.applyMove(t, sg.movesOf(t).find((m) => m.from >= 0)!);
+    const drops = sg.movesOf(t2).filter((m) => m.from < 0);
+    expect(drops.length).toBeGreaterThan(0);
+    // Sente has a pawn on file 5 now (the capturer), so no pawn drop on file 5.
+    expect(drops.some((m) => sg.colOf(m.to) === 4)).toBe(false);
+    // Never on the last rank.
+    expect(drops.some((m) => sg.rowOf(m.to) === 0)).toBe(false);
+  });
+  it("forbids a pawn drop that mates at once", () => {
+    // Gote king on 1a boxed in by its own lance on 2a and silver on 2b, Sente gold on 2c guards 1b.
+    const s = sg.customState(o, [".......lk", ".......s.", ".......G.", ".........", ".........", ".........", ".........", ".........", "K........"], 0, [[0, 1, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0]]);
+    expect(sg.movesOf(s).some((m) => m.from < 0 && m.to === sg.parseCell("1b"))).toBe(false);
+  });
+  it("forces promotion when a piece could never move again", () => {
+    const s = sg.customState(o, [".........", "P...k....", ".........", ".........", ".........", ".........", ".........", ".........", "....K...."], 0);
+    const pushes = sg.movesOf(s).filter((m) => m.from === sg.parseCell("9b"));
+    expect(pushes.every((m) => m.promo)).toBe(true);
+  });
+  it("lets Gote move first in handicap games", () => {
+    expect(sg.initialState(SG_PRESETS[1].options).toMove).toBe(1);
+    expect(sg.initialState(SG_PRESETS[2].options).board.filter((v) => v !== 0).length).toBe(38);
+  });
+});

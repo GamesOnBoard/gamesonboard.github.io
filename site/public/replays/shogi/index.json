@@ -1,0 +1,269 @@
+[
+ {
+  "presetId": "standard",
+  "replays": [
+   {
+    "id": "standard-1001",
+    "players": [
+     "Sente: Expert bot",
+     "Gote: Club bot"
+    ],
+    "moves": 41,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Sente checkmated Gote"
+    },
+    "keyMoments": 2
+   },
+   {
+    "id": "standard-1002",
+    "players": [
+     "Sente: Expert bot",
+     "Gote: Club bot"
+    ],
+    "moves": 23,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Sente checkmated Gote"
+    },
+    "keyMoments": 2
+   },
+   {
+    "id": "standard-1003",
+    "players": [
+     "Sente: Club bot",
+     "Gote: Beginner bot"
+    ],
+    "moves": 121,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Sente checkmated Gote"
+    },
+    "keyMoments": 2
+   },
+   {
+    "id": "standard-1004",
+    "players": [
+     "Sente: Club bot",
+     "Gote: Beginner bot"
+    ],
+    "moves": 81,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Sente checkmated Gote"
+    },
+    "keyMoments": 3
+   },
+   {
+    "id": "standard-1005",
+    "players": [
+     "Sente: Club bot",
+     "Gote: Club bot"
+    ],
+    "moves": 300,
+    "result": {
+     "winner": null,
+     "ruleId": "limit",
+     "reason": "the game hit the length limit"
+    },
+    "keyMoments": 9
+   },
+   {
+    "id": "standard-1006",
+    "players": [
+     "Sente: Club bot",
+     "Gote: Club bot"
+    ],
+    "moves": 156,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "Gote checkmated Sente"
+    },
+    "keyMoments": 14
+   }
+  ]
+ },
+ {
+  "presetId": "rook",
+  "replays": [
+   {
+    "id": "rook-1001",
+    "players": [
+     "Sente: Expert bot",
+     "Gote: Club bot"
+    ],
+    "moves": 40,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Sente checkmated Gote"
+    },
+    "keyMoments": 0
+   },
+   {
+    "id": "rook-1002",
+    "players": [
+     "Sente: Expert bot",
+     "Gote: Club bot"
+    ],
+    "moves": 42,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Sente checkmated Gote"
+    },
+    "keyMoments": 0
+   },
+   {
+    "id": "rook-1003",
+    "players": [
+     "Sente: Club bot",
+     "Gote: Beginner bot"
+    ],
+    "moves": 46,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Sente checkmated Gote"
+    },
+    "keyMoments": 0
+   },
+   {
+    "id": "rook-1004",
+    "players": [
+     "Sente: Club bot",
+     "Gote: Beginner bot"
+    ],
+    "moves": 116,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Sente checkmated Gote"
+    },
+    "keyMoments": 2
+   },
+   {
+    "id": "rook-1005",
+    "players": [
+     "Sente: Club bot",
+     "Gote: Club bot"
+    ],
+    "moves": 148,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Sente checkmated Gote"
+    },
+    "keyMoments": 2
+   },
+   {
+    "id": "rook-1006",
+    "players": [
+     "Sente: Club bot",
+     "Gote: Club bot"
+    ],
+    "moves": 122,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Sente checkmated Gote"
+    },
+    "keyMoments": 0
+   }
+  ]
+ },
+ {
+  "presetId": "two",
+  "replays": [
+   {
+    "id": "two-1001",
+    "players": [
+     "Sente: Expert bot",
+     "Gote: Club bot"
+    ],
+    "moves": 48,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Sente checkmated Gote"
+    },
+    "keyMoments": 0
+   },
+   {
+    "id": "two-1002",
+    "players": [
+     "Sente: Expert bot",
+     "Gote: Club bot"
+    ],
+    "moves": 34,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Sente checkmated Gote"
+    },
+    "keyMoments": 0
+   },
+   {
+    "id": "two-1003",
+    "players": [
+     "Sente: Club bot",
+     "Gote: Beginner bot"
+    ],
+    "moves": 300,
+    "result": {
+     "winner": null,
+     "ruleId": "limit",
+     "reason": "the game hit the length limit"
+    },
+    "keyMoments": 1
+   },
+   {
+    "id": "two-1004",
+    "players": [
+     "Sente: Club bot",
+     "Gote: Beginner bot"
+    ],
+    "moves": 168,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Sente checkmated Gote"
+    },
+    "keyMoments": 0
+   },
+   {
+    "id": "two-1005",
+    "players": [
+     "Sente: Club bot",
+     "Gote: Club bot"
+    ],
+    "moves": 300,
+    "result": {
+     "winner": null,
+     "ruleId": "limit",
+     "reason": "the game hit the length limit"
+    },
+    "keyMoments": 2
+   },
+   {
+    "id": "two-1006",
+    "players": [
+     "Sente: Club bot",
+     "Gote: Club bot"
+    ],
+    "moves": 206,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Sente checkmated Gote"
+    },
+    "keyMoments": 0
+   }
+  ]
+ }
+]

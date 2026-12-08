@@ -42,7 +42,7 @@ export const LIBRARY: PageSeo = {
   game: "",
   title: "OnBoard: Learn Board Games by Watching Bots Play",
   description:
-    "Learn the rules and strategy of 22 classic board games by watching bots play full games, with every move explained in plain language. Free, no sign-up.",
+    "Learn the rules and strategy of 23 classic board games by watching bots play full games, with every move explained in plain language. Free, no sign-up.",
 };
 
 export const GAMES: PageSeo[] = [
@@ -215,6 +215,14 @@ export const GAMES: PageSeo[] = [
     description:
       "Learn chess by watching two bots play, with every move explained. How each piece moves, castling, en passant, checkmate, forks and opening principles.",
     alsoKnownAs: ["Western chess", "International chess"],
+  },
+  {
+    id: "shogi",
+    game: "Shogi",
+    title: "How to Play Shogi (Japanese Chess): Rules and Strategy | OnBoard",
+    description:
+      "Learn Shogi, Japanese chess, by watching two bots play. How each piece moves, drops, promotion, castles and checkmate, with every move explained.",
+    alsoKnownAs: ["Japanese chess", "Shōgi"],
   },
 ];
 
