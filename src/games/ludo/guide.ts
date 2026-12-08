@@ -60,6 +60,26 @@ export const ludoGuide: StrategyGuide = {
       ],
     },
     {
+      id: "table",
+      title: "Four players: play the table",
+      lead: "With four players, your real rival is whoever is ahead.",
+      points: [
+        "When you have a choice of captures, take the token of the player closest to winning. Hurting a player who is far behind helps the leader.",
+        "Rivals also threaten each other. A token sitting just ahead of two rivals is more likely to be hit than one ahead of a single rival.",
+        "Stay out of the stretch just after another player's start square: every token they release lands there.",
+      ],
+    },
+    {
+      id: "endgame",
+      title: "The last tokens",
+      lead: "Late in the game, rolls get wasted, and a hunter token can still swing it.",
+      points: [
+        "Tokens in the home column need an exact roll to finish under the usual rules. Keep a token on the main track as long as you can, so that every roll has a use.",
+        "A token kept a little behind the leaders can capture a far-travelled rival late on, the biggest swing there is. Do not rush your last token past everyone.",
+        "When you are far ahead, stop chasing captures and get tokens to safety. Only a capture of your own can lose you the game.",
+      ],
+    },
+    {
       id: "mistakes",
       title: "Common beginner mistakes",
       lead: "",

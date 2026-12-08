@@ -49,6 +49,38 @@ export const liarsGuide: StrategyGuide = {
       ],
       tags: ["Bluff"],
     },
+    {
+      id: "spot-on",
+      title: "Spot-on calls",
+      lead: "With the Spot-on rule, you can claim a bid is exactly right.",
+      points: [
+        "A spot-on call wins only if the count matches the bid exactly, so it is a long shot: even with five hidden dice and the bid right on the expected count, it is exact only about a third of the time with wild ones, and about two times in five without.",
+        "Call spot-on when your own dice make the bid's number very likely to land exactly, for example when the bid equals what you hold plus the expected count from the other cup, and both cups are small.",
+        "The threat of a spot-on call also makes opponents avoid bids that sit exactly on the expected count.",
+      ],
+      tags: ["Spot-on call"],
+    },
+    {
+      id: "few-dice",
+      title: "Few dice left",
+      lead: "Down to one or two dice, the game changes character.",
+      points: [
+        "With few dice in the other cup, the expected count is small and bids run out fast. One die you hold can be the whole difference.",
+        "Open low when you are short of dice. Every bid you make has to be backed mostly by your own cup.",
+        "When the other cup holds a single die, it matches a given number one time in six, or one in three with wild ones. Count your own dice first, then ask whether the bid needs that one die to match.",
+      ],
+    },
+    {
+      id: "mistakes",
+      title: "Common beginner mistakes",
+      lead: "What our bots punish most often.",
+      points: [
+        "Raising a bid you would call a lie if someone else made it.",
+        "Ignoring your own dice when you judge whether a bid is likely.",
+        "Always bidding the number you hold most of, which lets the opponent read your cup.",
+        "Calling too early, when the bid is still below the expected count.",
+      ],
+    },
   ],
   sources: [
     {

@@ -49,6 +49,22 @@
      "reason": "North and South reached 250 first, 312 to 209"
     },
     "keyMoments": 51
+   },
+   {
+    "id": "short-1004",
+    "players": [
+     "North and South: Expert bot",
+     "East and West: Expert bot",
+     "North and South: Expert bot",
+     "East and West: Expert bot"
+    ],
+    "moves": 224,
+    "result": {
+     "winner": 1,
+     "ruleId": "score",
+     "reason": "East and West reached 250 first, 263 to 58"
+    },
+    "keyMoments": 11
    }
   ]
  },
@@ -102,6 +118,22 @@
      "reason": "North and South reached 500 first, 559 to 139"
     },
     "keyMoments": 16
+   },
+   {
+    "id": "standard-1004",
+    "players": [
+     "North and South: Expert bot",
+     "East and West: Expert bot",
+     "North and South: Expert bot",
+     "East and West: Expert bot"
+    ],
+    "moves": 616,
+    "result": {
+     "winner": 1,
+     "ruleId": "score",
+     "reason": "East and West reached 500 first, 541 to 101"
+    },
+    "keyMoments": 2
    }
   ]
  },
@@ -155,6 +187,22 @@
      "reason": "North and South reached 250 first, 289 to 205"
     },
     "keyMoments": 53
+   },
+   {
+    "id": "simple-1004",
+    "players": [
+     "North and South: Expert bot",
+     "East and West: Expert bot",
+     "North and South: Expert bot",
+     "East and West: Expert bot"
+    ],
+    "moves": 336,
+    "result": {
+     "winner": 0,
+     "ruleId": "score",
+     "reason": "North and South reached 250 first, 287 to 210"
+    },
+    "keyMoments": 60
    }
   ]
  }

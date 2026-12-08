@@ -72,6 +72,28 @@ export const backgammonGuide: StrategyGuide = {
       tags: ["Bear off"],
     },
     {
+      id: "anchors",
+      title: "Anchors and holding games",
+      lead: "When you fall behind in the race, a point in your opponent's home board keeps you in the game.",
+      points: [
+        "An anchor is a point you hold with two or more checkers in your opponent's home board. It can never be hit, and it gives hit checkers a place to land.",
+        "The best anchors are on your opponent's 5-point or 4-point (your 20 and 21 points, counted from your side): they are hard to prime and they watch the outfield where the opponent brings checkers home.",
+        "From an anchor you can wait for a shot while the opponent brings checkers home. This is a holding game: play it when you trail in the race but are not far behind.",
+        "Far behind, a back game holds two anchors deep in the opponent's board and waits for a late shot. It is hard to play well and loses gammons when it fails.",
+      ],
+      tags: ["Anchor"],
+    },
+    {
+      id: "slot-split",
+      title: "Slotting and splitting",
+      lead: "Two ways to take a small risk early for a big gain later.",
+      points: [
+        "Slotting puts a single checker on a point you want to make, often your 5-point, hoping to cover it next turn. If it is missed, you own a key point; if it is hit, you lose little early on.",
+        "Splitting moves one back checker up a point or two, so more rolls let you make an advanced anchor or hit an enemy blot.",
+        "Slot and split early, when a hit costs few pips. Stop doing it once the opponent has a strong home board, because then every hit can be fatal.",
+      ],
+    },
+    {
       id: "mistakes",
       title: "Common beginner mistakes",
       lead: "",

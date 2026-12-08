@@ -85,6 +85,34 @@
      "reason": "Dark lost their last die"
     },
     "keyMoments": 9
+   },
+   {
+    "id": "standard-1007",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Expert bot"
+    ],
+    "moves": 48,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "Dark lost their last die"
+    },
+    "keyMoments": 13
+   },
+   {
+    "id": "standard-1008",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Expert bot"
+    ],
+    "moves": 42,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Light lost their last die"
+    },
+    "keyMoments": 10
    }
   ]
  },
@@ -174,6 +202,34 @@
      "reason": "Light lost their last die"
     },
     "keyMoments": 0
+   },
+   {
+    "id": "plain-1007",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Expert bot"
+    ],
+    "moves": 47,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "Dark lost their last die"
+    },
+    "keyMoments": 10
+   },
+   {
+    "id": "plain-1008",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Expert bot"
+    ],
+    "moves": 42,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Light lost their last die"
+    },
+    "keyMoments": 12
    }
   ]
  },
@@ -263,6 +319,34 @@
      "reason": "Dark lost their last die"
     },
     "keyMoments": 3
+   },
+   {
+    "id": "spot-1007",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Expert bot"
+    ],
+    "moves": 18,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "Dark lost their last die"
+    },
+    "keyMoments": 1
+   },
+   {
+    "id": "spot-1008",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Expert bot"
+    ],
+    "moves": 10,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "Dark lost their last die"
+    },
+    "keyMoments": 1
    }
   ]
  }

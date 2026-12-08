@@ -85,6 +85,34 @@
      "reason": "South reached 50 first, 85 to 29"
     },
     "keyMoments": 8
+   },
+   {
+    "id": "short-1007",
+    "players": [
+     "South: Expert bot",
+     "North: Expert bot"
+    ],
+    "moves": 134,
+    "result": {
+     "winner": 1,
+     "ruleId": "score",
+     "reason": "North reached 50 first, 88 to 31"
+    },
+    "keyMoments": 10
+   },
+   {
+    "id": "short-1008",
+    "players": [
+     "South: Expert bot",
+     "North: Expert bot"
+    ],
+    "moves": 150,
+    "result": {
+     "winner": 0,
+     "ruleId": "score",
+     "reason": "South reached 50 first, 90 to 36"
+    },
+    "keyMoments": 9
    }
   ]
  },
@@ -174,6 +202,34 @@
      "reason": "South reached 100 first, 106 to 29"
     },
     "keyMoments": 3
+   },
+   {
+    "id": "standard-1007",
+    "players": [
+     "South: Expert bot",
+     "North: Expert bot"
+    ],
+    "moves": 216,
+    "result": {
+     "winner": 1,
+     "ruleId": "score",
+     "reason": "North reached 100 first, 100 to 56"
+    },
+    "keyMoments": 7
+   },
+   {
+    "id": "standard-1008",
+    "players": [
+     "South: Expert bot",
+     "North: Expert bot"
+    ],
+    "moves": 254,
+    "result": {
+     "winner": 0,
+     "ruleId": "score",
+     "reason": "South reached 100 first, 130 to 92"
+    },
+    "keyMoments": 7
    }
   ]
  },
@@ -263,6 +319,34 @@
      "reason": "South reached 50 first, 60 to 26"
     },
     "keyMoments": 6
+   },
+   {
+    "id": "ginonly-1007",
+    "players": [
+     "South: Expert bot",
+     "North: Expert bot"
+    ],
+    "moves": 204,
+    "result": {
+     "winner": 1,
+     "ruleId": "score",
+     "reason": "North reached 50 first, 68 to 0"
+    },
+    "keyMoments": 8
+   },
+   {
+    "id": "ginonly-1008",
+    "players": [
+     "South: Expert bot",
+     "North: Expert bot"
+    ],
+    "moves": 70,
+    "result": {
+     "winner": 1,
+     "ruleId": "score",
+     "reason": "North reached 50 first, 71 to 0"
+    },
+    "keyMoments": 2
    }
   ]
  }

@@ -97,6 +97,38 @@
      "reason": "Green brought all four tokens home first"
     },
     "keyMoments": 1
+   },
+   {
+    "id": "classic-1007",
+    "players": [
+     "Red: Expert bot",
+     "Green: Expert bot",
+     "Yellow: Expert bot",
+     "Blue: Expert bot"
+    ],
+    "moves": 338,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Red brought all four tokens home first"
+    },
+    "keyMoments": 0
+   },
+   {
+    "id": "classic-1008",
+    "players": [
+     "Red: Expert bot",
+     "Green: Expert bot",
+     "Yellow: Expert bot",
+     "Blue: Expert bot"
+    ],
+    "moves": 360,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Red brought all four tokens home first"
+    },
+    "keyMoments": 2
    }
   ]
  },
@@ -198,6 +230,38 @@
      "reason": "Red brought all four tokens home first"
     },
     "keyMoments": 6
+   },
+   {
+    "id": "duel-1007",
+    "players": [
+     "Red: Expert bot",
+     "Green: Not playing",
+     "Yellow: Expert bot",
+     "Blue: Not playing"
+    ],
+    "moves": 131,
+    "result": {
+     "winner": 2,
+     "ruleId": "win",
+     "reason": "Yellow brought all four tokens home first"
+    },
+    "keyMoments": 2
+   },
+   {
+    "id": "duel-1008",
+    "players": [
+     "Red: Expert bot",
+     "Green: Not playing",
+     "Yellow: Expert bot",
+     "Blue: Not playing"
+    ],
+    "moves": 190,
+    "result": {
+     "winner": 2,
+     "ruleId": "win",
+     "reason": "Yellow brought all four tokens home first"
+    },
+    "keyMoments": 5
    }
   ]
  },
@@ -299,6 +363,38 @@
      "reason": "Yellow brought all four tokens home first"
     },
     "keyMoments": 2
+   },
+   {
+    "id": "blocks-1007",
+    "players": [
+     "Red: Expert bot",
+     "Green: Expert bot",
+     "Yellow: Expert bot",
+     "Blue: Expert bot"
+    ],
+    "moves": 496,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Red brought all four tokens home first"
+    },
+    "keyMoments": 1
+   },
+   {
+    "id": "blocks-1008",
+    "players": [
+     "Red: Expert bot",
+     "Green: Expert bot",
+     "Yellow: Expert bot",
+     "Blue: Expert bot"
+    ],
+    "moves": 514,
+    "result": {
+     "winner": 3,
+     "ruleId": "win",
+     "reason": "Blue brought all four tokens home first"
+    },
+    "keyMoments": 5
    }
   ]
  }

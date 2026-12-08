@@ -85,6 +85,34 @@
      "reason": "Dark scored 165 to 155"
     },
     "keyMoments": 4
+   },
+   {
+    "id": "classic-1007",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Expert bot"
+    ],
+    "moves": 92,
+    "result": {
+     "winner": 0,
+     "ruleId": "end",
+     "reason": "Dark scored 156 to 142"
+    },
+    "keyMoments": 4
+   },
+   {
+    "id": "classic-1008",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Expert bot"
+    ],
+    "moves": 93,
+    "result": {
+     "winner": 0,
+     "ruleId": "end",
+     "reason": "Dark scored 190 to 189"
+    },
+    "keyMoments": 5
    }
   ]
  },
@@ -174,6 +202,34 @@
      "reason": "Dark scored 291 to 108"
     },
     "keyMoments": 1
+   },
+   {
+    "id": "bonus-1007",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Expert bot"
+    ],
+    "moves": 93,
+    "result": {
+     "winner": 1,
+     "ruleId": "end",
+     "reason": "Light scored 202 to 172"
+    },
+    "keyMoments": 4
+   },
+   {
+    "id": "bonus-1008",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Expert bot"
+    ],
+    "moves": 93,
+    "result": {
+     "winner": 1,
+     "ruleId": "end",
+     "reason": "Light scored 213 to 183"
+    },
+    "keyMoments": 4
    }
   ]
  },
@@ -263,6 +319,34 @@
      "reason": "Dark scored 258 to 218"
     },
     "keyMoments": 4
+   },
+   {
+    "id": "extended-1007",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Expert bot"
+    ],
+    "moves": 111,
+    "result": {
+     "winner": 1,
+     "ruleId": "end",
+     "reason": "Light scored 243 to 111"
+    },
+    "keyMoments": 1
+   },
+   {
+    "id": "extended-1008",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Expert bot"
+    ],
+    "moves": 105,
+    "result": {
+     "winner": 1,
+     "ruleId": "end",
+     "reason": "Light scored 247 to 223"
+    },
+    "keyMoments": 5
    }
   ]
  }

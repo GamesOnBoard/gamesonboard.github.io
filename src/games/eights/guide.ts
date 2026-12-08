@@ -47,6 +47,26 @@ export const eightsGuide: StrategyGuide = {
       ],
       tags: ["Out", "Blocked"],
     },
+    {
+      id: "draw-one",
+      title: "With the Draw one card rule",
+      lead: "If drawing is capped at one card, being blocked costs less.",
+      points: [
+        "A failed draw only adds one card, so saving an eight for an emergency is worth a little less. Use it sooner to steer to your long suit.",
+        "Shutting the opponent out is weaker too: they draw one and pass, rather than filling their hand. Prefer plays that shed your heavy cards.",
+        "Passes become common. Count them: a player who passes twice on the same suit holds none of it.",
+      ],
+    },
+    {
+      id: "last-cards",
+      title: "The last few cards",
+      lead: "The end of a hand is where the points are decided.",
+      points: [
+        "When you are down to two cards, keep one that fits many situations, such as an eight or a card of the most common suit left.",
+        "When your opponent is down to one card, do not leave the suit they are most likely to hold. If they drew on hearts earlier, steer toward hearts.",
+        "If you cannot win the hand, play your highest cards first, so whatever is caught in your hand costs less.",
+      ],
+    },
   ],
   sources: [
     {

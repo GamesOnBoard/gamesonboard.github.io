@@ -4,8 +4,10 @@
   "replays": [
    {
     "id": "standard-1001",
-    "dark": "Club bot",
-    "light": "Beginner bot",
+    "players": [
+     "Dark: Club bot",
+     "Light: Beginner bot"
+    ],
     "moves": 58,
     "result": {
      "winner": 0,
@@ -16,8 +18,10 @@
    },
    {
     "id": "standard-1002",
-    "dark": "Club bot",
-    "light": "Beginner bot",
+    "players": [
+     "Dark: Club bot",
+     "Light: Beginner bot"
+    ],
     "moves": 48,
     "result": {
      "winner": 0,
@@ -28,8 +32,10 @@
    },
    {
     "id": "standard-1003",
-    "dark": "Club bot",
-    "light": "Club bot",
+    "players": [
+     "Dark: Club bot",
+     "Light: Club bot"
+    ],
     "moves": 44,
     "result": {
      "winner": 1,
@@ -40,8 +46,10 @@
    },
    {
     "id": "standard-1004",
-    "dark": "Club bot",
-    "light": "Club bot",
+    "players": [
+     "Dark: Club bot",
+     "Light: Club bot"
+    ],
     "moves": 48,
     "result": {
      "winner": 0,
@@ -52,8 +60,10 @@
    },
    {
     "id": "standard-1005",
-    "dark": "Expert bot",
-    "light": "Club bot",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Club bot"
+    ],
     "moves": 50,
     "result": {
      "winner": 0,
@@ -64,8 +74,10 @@
    },
    {
     "id": "standard-1006",
-    "dark": "Expert bot",
-    "light": "Club bot",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Club bot"
+    ],
     "moves": 57,
     "result": {
      "winner": 0,
@@ -73,6 +85,34 @@
      "reason": "Dark bore off all 15 checkers first"
     },
     "keyMoments": 11
+   },
+   {
+    "id": "standard-1007",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Expert bot"
+    ],
+    "moves": 47,
+    "result": {
+     "winner": 0,
+     "ruleId": "goal",
+     "reason": "Dark bore off all 15 checkers first"
+    },
+    "keyMoments": 4
+   },
+   {
+    "id": "standard-1008",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Expert bot"
+    ],
+    "moves": 61,
+    "result": {
+     "winner": 1,
+     "ruleId": "goal",
+     "reason": "Light bore off all 15 checkers first"
+    },
+    "keyMoments": 6
    }
   ]
  },
@@ -81,8 +121,10 @@
   "replays": [
    {
     "id": "short-1001",
-    "dark": "Club bot",
-    "light": "Beginner bot",
+    "players": [
+     "Dark: Club bot",
+     "Light: Beginner bot"
+    ],
     "moves": 15,
     "result": {
      "winner": 1,
@@ -93,8 +135,10 @@
    },
    {
     "id": "short-1002",
-    "dark": "Club bot",
-    "light": "Beginner bot",
+    "players": [
+     "Dark: Club bot",
+     "Light: Beginner bot"
+    ],
     "moves": 23,
     "result": {
      "winner": 1,
@@ -105,8 +149,10 @@
    },
    {
     "id": "short-1003",
-    "dark": "Club bot",
-    "light": "Club bot",
+    "players": [
+     "Dark: Club bot",
+     "Light: Club bot"
+    ],
     "moves": 20,
     "result": {
      "winner": 1,
@@ -117,8 +163,10 @@
    },
    {
     "id": "short-1004",
-    "dark": "Club bot",
-    "light": "Club bot",
+    "players": [
+     "Dark: Club bot",
+     "Light: Club bot"
+    ],
     "moves": 20,
     "result": {
      "winner": 0,
@@ -129,8 +177,10 @@
    },
    {
     "id": "short-1005",
-    "dark": "Expert bot",
-    "light": "Club bot",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Club bot"
+    ],
     "moves": 23,
     "result": {
      "winner": 1,
@@ -141,8 +191,10 @@
    },
    {
     "id": "short-1006",
-    "dark": "Expert bot",
-    "light": "Club bot",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Club bot"
+    ],
     "moves": 23,
     "result": {
      "winner": 0,
@@ -150,6 +202,34 @@
      "reason": "Dark bore off all 3 checkers first"
     },
     "keyMoments": 0
+   },
+   {
+    "id": "short-1007",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Expert bot"
+    ],
+    "moves": 23,
+    "result": {
+     "winner": 0,
+     "ruleId": "win.gammon",
+     "reason": "Dark bore off every checker before Light bore off any: a gammon, worth 2 points"
+    },
+    "keyMoments": 3
+   },
+   {
+    "id": "short-1008",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Expert bot"
+    ],
+    "moves": 17,
+    "result": {
+     "winner": 1,
+     "ruleId": "win.gammon",
+     "reason": "Light bore off every checker before Dark bore off any: a gammon, worth 2 points"
+    },
+    "keyMoments": 3
    }
   ]
  },
@@ -158,8 +238,10 @@
   "replays": [
    {
     "id": "casual-1001",
-    "dark": "Club bot",
-    "light": "Beginner bot",
+    "players": [
+     "Dark: Club bot",
+     "Light: Beginner bot"
+    ],
     "moves": 55,
     "result": {
      "winner": 1,
@@ -170,8 +252,10 @@
    },
    {
     "id": "casual-1002",
-    "dark": "Club bot",
-    "light": "Beginner bot",
+    "players": [
+     "Dark: Club bot",
+     "Light: Beginner bot"
+    ],
     "moves": 56,
     "result": {
      "winner": 0,
@@ -182,8 +266,10 @@
    },
    {
     "id": "casual-1003",
-    "dark": "Club bot",
-    "light": "Club bot",
+    "players": [
+     "Dark: Club bot",
+     "Light: Club bot"
+    ],
     "moves": 62,
     "result": {
      "winner": 1,
@@ -194,8 +280,10 @@
    },
    {
     "id": "casual-1004",
-    "dark": "Club bot",
-    "light": "Club bot",
+    "players": [
+     "Dark: Club bot",
+     "Light: Club bot"
+    ],
     "moves": 54,
     "result": {
      "winner": 0,
@@ -206,8 +294,10 @@
    },
    {
     "id": "casual-1005",
-    "dark": "Expert bot",
-    "light": "Club bot",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Club bot"
+    ],
     "moves": 66,
     "result": {
      "winner": 0,
@@ -218,8 +308,10 @@
    },
    {
     "id": "casual-1006",
-    "dark": "Expert bot",
-    "light": "Club bot",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Club bot"
+    ],
     "moves": 58,
     "result": {
      "winner": 1,
@@ -227,6 +319,34 @@
      "reason": "Light bore off all 15 checkers first"
     },
     "keyMoments": 5
+   },
+   {
+    "id": "casual-1007",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Expert bot"
+    ],
+    "moves": 57,
+    "result": {
+     "winner": 0,
+     "ruleId": "goal",
+     "reason": "Dark bore off all 15 checkers first"
+    },
+    "keyMoments": 4
+   },
+   {
+    "id": "casual-1008",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Expert bot"
+    ],
+    "moves": 63,
+    "result": {
+     "winner": 1,
+     "ruleId": "goal",
+     "reason": "Light bore off all 15 checkers first"
+    },
+    "keyMoments": 3
    }
   ]
  }

@@ -59,6 +59,26 @@ export const yachtGuide: StrategyGuide = {
       ],
       tags: ["Yacht"],
     },
+    {
+      id: "sheet",
+      title: "Plan the whole sheet",
+      lead: "One box per turn, and every box is filled exactly once, so each choice uses up something.",
+      points: [
+        "Know which boxes are your dumps before you need them. Ones and Choice are the usual places for a bad roll; once both are used, a bad roll late costs much more.",
+        "Hard boxes, such as the straights and the Yacht, get harder to fill as the game goes on, because you have fewer turns left to chase them. Take a good chance at one early rather than late.",
+        "In the last few turns, list the open boxes and count what each needs. Chase the box with the best odds given your rolls left, not the one with the biggest score.",
+      ],
+    },
+    {
+      id: "extra",
+      title: "With the extra boxes",
+      lead: "Three of a Kind and Small Straight change what is worth keeping.",
+      points: [
+        "Three of a Kind scores the total of all five dice, so a high triple with high side dice is worth keeping even if it will not become four of a kind.",
+        "Small Straight needs only four in a row. A run of four is a sure score here, and still a draw toward a full straight.",
+        "With more boxes, the sheet runs longer and there are more safe places for an average roll, so you can afford to chase the Yacht a little more often.",
+      ],
+    },
   ],
   sources: [
     {
