@@ -1,3 +1,4 @@
+import { privacyNote } from "./analytics";
 // Old links to the Checkers viewer pointed at the home page (#preset=...&game=...).
 // Send them on to the Checkers page so they keep working.
 if (/(^|[#&])preset=/.test(location.hash)) {
@@ -26,3 +27,7 @@ function placePlanks() {
 }
 new ResizeObserver(placePlanks).observe(shelf);
 placePlanks();
+
+// Footer privacy line when visits are counted.
+const foot = document.querySelector<HTMLElement>(".lib-foot.copyright");
+if (foot && privacyNote()) foot.textContent += ` ${privacyNote()}`;

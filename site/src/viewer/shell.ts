@@ -1,4 +1,5 @@
 import { COPYRIGHT } from "../copyright";
+import { privacyNote } from "../analytics";
 /** The viewer's page markup, shared by every game page. */
 export function mountShell(title: string): void {
   document.body.innerHTML = `
@@ -96,7 +97,7 @@ export function mountShell(title: string): void {
           <p class="drawer-note">Everything above is written in our own words. Ideas and facts come from these sources.</p>
           <ul id="guide-sources" class="source-list"></ul>
         </section>
-        <p class="drawer-note copyright">${COPYRIGHT}</p>
+        <p class="drawer-note copyright">${COPYRIGHT} ${privacyNote()}</p>
       </div>
       <div class="drawer-body" id="pane-rules" role="tabpanel" aria-labelledby="tab-rules">
         <h2 id="rules-title" class="pane-title">The rules</h2>
@@ -112,7 +113,7 @@ export function mountShell(title: string): void {
           </div>
         </section>
         <p class="drawer-note foot-note">Rules are summarized in our own words. Win chances are the bots' own estimates and can be wrong. Every sentence is built from the game engine's facts.</p>
-        <p class="drawer-note copyright">${COPYRIGHT}</p>
+        <p class="drawer-note copyright">${COPYRIGHT} ${privacyNote()}</p>
       </div>
     </aside>`;
   document.getElementById("title")!.textContent = title;
