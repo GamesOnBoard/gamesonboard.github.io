@@ -1,0 +1,185 @@
+/**
+ * Search and social metadata for every page, in one place.
+ *
+ * The build (site/seo/plugin.ts) turns this into <title>, meta description,
+ * canonical link, Open Graph and Twitter tags, JSON-LD, sitemap.xml and
+ * robots.txt. Titles stay under about 60 characters and descriptions under
+ * about 155, so search results show them whole.
+ */
+
+/**
+ * Public address of the site, with a trailing slash. Absolute URLs are needed
+ * for canonical links, social previews and the sitemap. Set SITE_URL at build
+ * time to move to another host or a custom domain.
+ */
+export const SITE_URL = withSlash(process.env.SITE_URL || "https://bharat-goel.github.io/OnBoard/");
+
+/**
+ * Search engine ownership tokens. Paste the content value of the meta tag that
+ * Google Search Console or Bing Webmaster Tools gives you (or set the env
+ * variables at build time). Empty means no tag is written.
+ */
+export const VERIFY = {
+  google: process.env.GOOGLE_SITE_VERIFICATION || "",
+  bing: process.env.BING_SITE_VERIFICATION || "",
+};
+
+export const SITE_NAME = "OnBoard";
+
+export interface PageSeo {
+  /** File name without .html; "index" is the library. */
+  id: string;
+  /** Game name as players know it. Empty for the library. */
+  game: string;
+  title: string;
+  description: string;
+  /** Other names people search for. */
+  alsoKnownAs?: string[];
+}
+
+export const LIBRARY: PageSeo = {
+  id: "index",
+  game: "",
+  title: "OnBoard: Learn Board Games by Watching Bots Play",
+  description:
+    "Learn the rules and strategy of 16 classic board games by watching bots play full games, with every move explained in plain language. Free, no sign-up.",
+};
+
+export const GAMES: PageSeo[] = [
+  {
+    id: "checkers",
+    game: "Checkers",
+    title: "How to Play Checkers: Rules and Strategy | OnBoard",
+    description:
+      "Learn checkers by watching two bots play, with every jump, king and forced capture explained. English and international draughts rules, plus strategy tips.",
+    alsoKnownAs: ["Draughts", "International draughts"],
+  },
+  {
+    id: "backgammon",
+    game: "Backgammon",
+    title: "How to Play Backgammon: Rules and Strategy | OnBoard",
+    description:
+      "Learn backgammon by watching bots play. Every roll and move explained: hitting, the bar, making points, primes, bearing off and the odds of being hit.",
+  },
+  {
+    id: "morris",
+    game: "Nine Men's Morris",
+    title: "How to Play Nine Men's Morris: Rules and Strategy | OnBoard",
+    description:
+      "Learn Nine Men's Morris by watching bots play a full game. Placing, sliding, flying and mills explained move by move, plus Twelve Men's Morris rules.",
+    alsoKnownAs: ["Mill", "Merels", "Mills"],
+  },
+  {
+    id: "ludo",
+    game: "Ludo",
+    title: "How to Play Ludo: Rules and Strategy | OnBoard",
+    description:
+      "Learn Ludo by watching four bots play. Rolling a six to get out, captures, safe squares, blocks and the race home, all explained in plain language.",
+  },
+  {
+    id: "reversi",
+    game: "Reversi",
+    title: "How to Play Reversi: Rules and Strategy | OnBoard",
+    description:
+      "Learn Reversi by watching bots play, with every flip explained. Why corners and edges matter, mobility, quiet moves, and 8x8 and 6x6 boards.",
+  },
+  {
+    id: "fourrow",
+    game: "Four in a Row",
+    title: "How to Play Four in a Row: Rules and Strategy | OnBoard",
+    description:
+      "Learn Four in a Row by watching bots drop discs and set traps. Threats, blocks, stacked threats and why the centre column matters, move by move.",
+  },
+  {
+    id: "mancala",
+    game: "Mancala",
+    title: "How to Play Mancala (Kalah and Oware) | OnBoard",
+    description:
+      "Learn Mancala by watching bots play Kalah and Oware. Sowing, extra turns, captures and feeding rules explained for every move, plus strategy tips.",
+    alsoKnownAs: ["Kalah", "Oware", "Awari"],
+  },
+  {
+    id: "dots",
+    game: "Dots and Boxes",
+    title: "How to Play Dots and Boxes: Rules and Strategy | OnBoard",
+    description:
+      "Learn Dots and Boxes by watching bots play. Safe lines, claiming boxes, chains and the double-cross trick that wins the endgame, explained move by move.",
+  },
+  {
+    id: "gomoku",
+    game: "Gomoku",
+    title: "How to Play Gomoku: Rules and Strategy | OnBoard",
+    description:
+      "Learn Gomoku (five in a row) by watching bots play. Open threes, fours, blocks and double threats explained move by move on 15x15 and 19x19 boards.",
+    alsoKnownAs: ["Five in a Row"],
+  },
+  {
+    id: "go",
+    game: "Go",
+    title: "How to Play Go (9x9): Rules and Strategy | OnBoard",
+    description:
+      "Learn Go on a 9x9 board by watching bots play. Liberties, capture, atari, ko and counting the score, all explained in plain language for beginners.",
+    alsoKnownAs: ["Baduk", "Weiqi"],
+  },
+  {
+    id: "halma",
+    game: "Chinese Checkers",
+    title: "How to Play Chinese Checkers: Rules and Strategy | OnBoard",
+    description:
+      "Learn Chinese Checkers by watching two bots race across the star. Steps, hop chains, ladders and stragglers explained move by move.",
+    alsoKnownAs: ["Sternhalma"],
+  },
+  {
+    id: "hearts",
+    game: "Hearts",
+    title: "How to Play Hearts (Card Game): Rules and Strategy | OnBoard",
+    description:
+      "Learn the card game Hearts by watching four bots play with open hands. Following suit, passing, ducking, the queen of spades and shooting the moon.",
+  },
+  {
+    id: "dominoes",
+    game: "Dominoes",
+    title: "How to Play Dominoes: Rules and Strategy | OnBoard",
+    description:
+      "Learn dominoes by watching two bots play the block and draw games with open hands. Matching ends, doubles, shedding pips, blocked hands and scoring.",
+    alsoKnownAs: ["Block dominoes", "Draw dominoes"],
+  },
+  {
+    id: "ur",
+    game: "Royal Game of Ur",
+    title: "How to Play the Royal Game of Ur: Rules and Strategy | OnBoard",
+    description:
+      "Learn the Royal Game of Ur, one of the oldest board games known, by watching two bots race. Dice odds, rosettes, extra rolls and captures explained.",
+    alsoKnownAs: ["Game of Twenty Squares", "Ur"],
+  },
+  {
+    id: "hex",
+    game: "Hex",
+    title: "How to Play Hex: Rules and Strategy | OnBoard",
+    description:
+      "Learn the connection game Hex by watching two bots play on 11x11 and 9x9 boards. Bridges, blocking at a distance, edge templates and the swap rule.",
+    alsoKnownAs: ["Con-tac-tix", "Polygon"],
+  },
+  {
+    id: "tafl",
+    game: "Tafl",
+    title: "How to Play Tafl (Hnefatafl): Rules and Strategy | OnBoard",
+    description:
+      "Learn the Viking siege game Tafl by watching bots play Brandubh and Tablut. Sandwich captures, guarding corners, escape threats and trapping the king.",
+    alsoKnownAs: ["Hnefatafl", "Brandubh", "Tablut", "Viking chess"],
+  },
+];
+
+export const ALL_PAGES: PageSeo[] = [LIBRARY, ...GAMES];
+
+export function pageUrl(id: string): string {
+  return id === "index" ? SITE_URL : `${SITE_URL}${id}.html`;
+}
+
+export function imageUrl(id: string): string {
+  return `${SITE_URL}og/${id}.jpg`;
+}
+
+function withSlash(u: string): string {
+  return u.endsWith("/") ? u : `${u}/`;
+}

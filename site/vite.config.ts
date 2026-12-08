@@ -1,10 +1,12 @@
 import { resolve } from "node:path";
 import { defineConfig } from "vite";
+import { seo } from "./seo/plugin";
 
 // Relative base so the built site works on GitHub Pages or Cloudflare Pages
 // under any path. One HTML page per game, plus the library at index.html.
 export default defineConfig({
   base: "./",
+  plugins: [seo()],
   build: {
     outDir: "../dist",
     emptyOutDir: true,

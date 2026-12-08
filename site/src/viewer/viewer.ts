@@ -67,7 +67,7 @@ function renderPresets() {
   for (const p of PRESETS) {
     const b = document.createElement("button");
     b.type = "button";
-    b.role = "tab";
+    b.setAttribute("role", "tab");
     b.textContent = game.presetLabels[p.id] ?? p.name;
     b.title = p.name;
     b.className = p.id === view.presetId ? "active" : "";
@@ -673,7 +673,20 @@ function currentHash(): string {
   return `#preset=${view.presetId}&game=${game}&move=${view.step}`;
 }
 
+// Safari (and Firefox) stop honouring history.replaceState after about 100
+// calls in a few seconds, so dragging the slider or holding an arrow key left a
+// stale move in the address bar. Write the link once the moves settle.
+let hashTimer: number | null = null;
 function updateHash() {
+  if (hashTimer !== null) window.clearTimeout(hashTimer);
+  hashTimer = window.setTimeout(writeHash, 250);
+}
+window.addEventListener("pagehide", () => {
+  if (hashTimer !== null) writeHash();
+});
+
+function writeHash() {
+  hashTimer = null;
   try {
     const hash = currentHash();
     // A custom game cannot be linked: drop the old link so it is not copied by mistake.

@@ -433,6 +433,13 @@ a.box:hover .box-cta, a.box:focus-visible .box-cta { opacity: 1; transform: none
   .opt { grid-template-columns: 6.5em minmax(0, 1fr) 3em; }
   .controls button { padding: 8px 10px; }
 }
+/* Phones held sideways: keep the header out of the way and fit the whole board on screen. */
+@media (max-width: 960px) and (max-height: 500px) and (orientation: landscape) {
+  .top { position: static; }
+  .table { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .board-frame { width: min(100%, calc((100svh - 16px) * var(--aspect, 1))); }
+  .seat-row, #scrub { width: var(--bw, 100%); max-width: 100%; }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
@@ -620,3 +627,9 @@ body[data-game="mancala"] .board { background: #3b2412; border-radius: 40px; }
 .dm-stock.dm-right { text-anchor: end; }
 .dm-banner { fill: rgba(0, 0, 0, 0.55); stroke: rgba(246, 241, 231, 0.25); }
 .dm-act { fill: #e5484d; font: 700 15px var(--body); text-anchor: middle; letter-spacing: 0.04em; }
+
+/* Plain-text rules and strategy for readers without JavaScript (the viewer replaces it). */
+.prerender { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; line-height: 1.6; }
+.prerender a { color: var(--ivory); }
+.prerender h1 { font-family: "Inter Tight", Inter, sans-serif; font-size: 34px; }
+.prerender h2 { margin-top: 40px; }

@@ -11,7 +11,8 @@
     "retext": "tsx scripts/retext.ts",
     "dev": "vite site",
     "build": "vite build site",
-    "preview": "vite preview site"
+    "preview": "vite preview site",
+    "og-images": "tsx scripts/og-images.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
