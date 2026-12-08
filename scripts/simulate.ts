@@ -22,6 +22,8 @@ import * as gomoku from "./games/gomoku";
 import * as go from "./games/go";
 import * as halma from "./games/halma";
 import * as hearts from "./games/hearts";
+import * as gin from "./games/gin";
+import * as spades from "./games/spades";
 import * as shogi from "./games/shogi";
 import * as chess from "./games/chess";
 import * as foxgeese from "./games/foxgeese";
@@ -61,6 +63,8 @@ const GAMES: Record<string, GameScript> = {
   go: go.script,
   halma: halma.script,
   hearts: hearts.script,
+  gin: gin.script,
+  spades: spades.script,
   shogi: shogi.script,
   chess: chess.script,
   foxgeese: foxgeese.script,

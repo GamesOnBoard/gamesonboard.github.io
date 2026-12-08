@@ -722,3 +722,8 @@ body[data-game="mancala"] .board { background: #3b2412; border-radius: 40px; }
 .sg-handlabel { fill: rgba(233, 228, 216, 0.55); font: 600 13px var(--body); text-anchor: end; }
 .sg-coord { fill: rgba(233, 228, 216, 0.6); font: 600 14px var(--body); text-anchor: middle; }
 .box-shogi { --c1: #6b5a2e; --c2: #47391b; }
+.box-spades { --c1: #2c3e5c; --c2: #1b273b; }
+.box-gin { --c1: #7a2f3a; --c2: #521f27; }
+.gn-loose rect { opacity: 0.72; }
+.gn-loose text { opacity: 0.75; }
+.box-spades { --c1: #23324a; --c2: #151f30; }

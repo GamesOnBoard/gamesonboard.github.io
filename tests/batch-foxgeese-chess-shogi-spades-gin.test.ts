@@ -143,3 +143,106 @@ describe("Shogi", () => {
     expect(sg.initialState(SG_PRESETS[2].options).board.filter((v) => v !== 0).length).toBe(38);
   });
 });
+
+import * as sp from "../src/games/spades/engine";
+import { PRESETS as SP_PRESETS } from "../src/games/spades/options";
+import { simulateGame as simSp } from "../src/games/spades/simulate";
+import { SPADES_LEVELS } from "../src/games/spades/bot";
+
+describe("Spades", () => {
+  const o = SP_PRESETS[0].options;
+  it("scores contracts, nil bids and bags", () => {
+    // North and South bid 4+3 and take 8: made, one bag. East and West bid 5+0, West nil fails with 1 trick.
+    const { score, bags } = sp.scoreHand({ ...o, nil: true, bags: true }, [4, 0, 3, 5], [5, 1, 3, 4], [9, 0]);
+    expect(score.made[0]).toBe(true);
+    expect(score.points[0]).toBe(70 + 1 - 100);
+    expect(score.bagPenalty[0]).toBe(true);
+    expect(bags[0]).toBe(0);
+    expect(score.nils[1]).toBe(false);
+    expect(score.made[1]).toBe(false);
+    // The failed nil's trick counts as a bag (+1).
+    expect(score.points[1]).toBe(-100 - 50 + 1);
+  });
+  it("lets the highest spade win, else the highest card of the suit led", () => {
+    const c = (r: number, s: number) => s * 13 + r;
+    expect(sp.trickWinner([{ seat: 0, card: c(12, 0) }, { seat: 1, card: c(0, 3) }, { seat: 2, card: c(11, 0) }, { seat: 3, card: c(5, 1) }])).toBe(1);
+    expect(sp.trickWinner([{ seat: 0, card: c(3, 0) }, { seat: 1, card: c(9, 0) }, { seat: 2, card: c(12, 1) }, { seat: 3, card: c(5, 0) }])).toBe(1);
+  });
+  it("plays random games to the end under every preset, never leading spades too early", () => {
+    for (const p of SP_PRESETS) {
+      const rng = mulberry32(4);
+      let s = sp.initialState(p.options, 2);
+      while (!sp.gameResult(s)) {
+        if (s.phase === "play" && s.trick.length === 0 && !s.spadesBroken && s.hands[s.toMove].some((c) => sp.suitOf(c) !== sp.SPADE)) {
+          expect(sp.legalCards(s).some((c) => sp.suitOf(c) === sp.SPADE)).toBe(false);
+        }
+        const ms = sp.legalMoves(s);
+        s = sp.applyMove(s, ms[Math.floor(rng() * ms.length)]);
+      }
+    }
+  });
+  it("bots finish a match with checked explanations", () => {
+    const b = [SPADES_LEVELS.club, SPADES_LEVELS.beginner, SPADES_LEVELS.club, SPADES_LEVELS.beginner];
+    const r = simSp({ presetId: "short", options: o, bots: b, seed: 3 });
+    expect(r.result).toBeTruthy();
+  }, 60_000);
+});
+
+import * as gn from "../src/games/gin/engine";
+import { PRESETS as GN_PRESETS } from "../src/games/gin/options";
+import { simulateGame as simGn, GIN_LEVELS } from "../src/games/gin/simulate";
+
+describe("Gin Rummy", () => {
+  const o = GN_PRESETS[0].options;
+  const c = (name: string) => [...Array(52).keys()].find((x) => gn.cardName(x) === name)!;
+  it("finds the melds that leave the least deadwood", () => {
+    // The 6♥ fits the 4-5-6♥ run or the set of sixes, never both: use it in the run and keep 6♣6♦6♠ as a set.
+    const hand = ["4♥", "5♥", "6♥", "6♣", "6♦", "6♠", "K♣", "K♦", "A♠", "2♠"].map(c);
+    const b = gn.bestMelds(hand);
+    expect(b.melds.length).toBe(2);
+    expect(b.deadwood).toBe(10 + 10 + 1 + 2);
+  });
+  it("counts aces low and face cards as 10", () => {
+    expect(gn.cardValue(c("A♠"))).toBe(1);
+    expect(gn.cardValue(c("K♦"))).toBe(10);
+    expect(gn.bestMelds(["Q♠", "K♠", "A♠"].map(c)).deadwood).toBe(21);
+    expect(gn.bestMelds(["A♠", "2♠", "3♠"].map(c)).deadwood).toBe(0);
+  });
+  it("scores knocks, undercuts and gin", () => {
+    const knocker = ["2♣", "3♣", "4♣", "7♦", "7♥", "7♠", "J♥", "Q♥", "K♥", "3♦"].map(c);
+    const def = ["5♣", "9♠", "9♦", "9♣", "K♠", "Q♦", "8♥", "4♠", "A♦", "2♦"].map(c);
+    const e = gn.scoreKnock(o, 0, [knocker, def], 0);
+    // Defender lays off 5♣ on 2-3-4♣; deadwood K♠ Q♦ 8♥ 4♠ A♦ 2♦ = 35 versus 3.
+    expect(e.layoffs).toContain(c("5♣"));
+    expect(e.winner).toBe(0);
+    expect(e.points).toBe(35 - 3);
+    const low = ["A♣", "A♦", "A♥", "5♠", "6♠", "7♠", "8♠", "9♦", "10♦", "J♦"].map(c);
+    const under = gn.scoreKnock(o, 0, [knocker, low], 0);
+    expect(under.undercut).toBe(true);
+    expect(under.winner).toBe(1);
+    expect(under.points).toBe(3 + 25);
+    const ginHand = ["2♣", "3♣", "4♣", "7♦", "7♥", "7♠", "J♥", "Q♥", "K♥", "10♥"].map(c);
+    const g = gn.scoreKnock(o, 0, [ginHand, def], 0);
+    expect(g.gin).toBe(true);
+    expect(g.layoffs.length).toBe(0);
+    expect(g.points).toBe(gn.deadwoodOf(def) + 25);
+  });
+  it("plays random games to the end under every preset with the deck intact", () => {
+    for (const p of GN_PRESETS) {
+      const rng = mulberry32(5);
+      let s = gn.initialState(p.options, 4);
+      while (!gn.gameResult(s)) {
+        expect(s.hands[0].length + s.hands[1].length + s.stock.length + s.discard.length).toBe(52);
+        const ms = gn.legalMoves(s);
+        if (s.phase === "discard" && s.took >= 0) expect(ms.some((m) => m.kind === "discard" && m.card === s.took)).toBe(false);
+        s = gn.applyMove(s, ms[Math.floor(rng() * ms.length)]);
+      }
+    }
+  });
+  it("bots finish a match with checked explanations", () => {
+    for (const p of GN_PRESETS) {
+      const r = simGn({ presetId: p.id, options: p.options, dark: GIN_LEVELS.expert, light: GIN_LEVELS.beginner, seed: 6 });
+      expect(r.result).toBeTruthy();
+    }
+  }, 120_000);
+});

@@ -25,6 +25,8 @@ export default defineConfig({
         go: resolve(__dirname, "go.html"),
         halma: resolve(__dirname, "halma.html"),
         hearts: resolve(__dirname, "hearts.html"),
+        gin: resolve(__dirname, "gin.html"),
+        spades: resolve(__dirname, "spades.html"),
         shogi: resolve(__dirname, "shogi.html"),
         chess: resolve(__dirname, "chess.html"),
         foxgeese: resolve(__dirname, "foxgeese.html"),

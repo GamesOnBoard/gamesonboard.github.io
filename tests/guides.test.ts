@@ -20,6 +20,8 @@ import { taflGuide } from "../src/games/tafl/guide";
 import { foxGeeseGuide } from "../src/games/foxgeese/guide";
 import { chessGuide } from "../src/games/chess/guide";
 import { shogiGuide } from "../src/games/shogi/guide";
+import { spadesGuide } from "../src/games/spades/guide";
+import { ginGuide } from "../src/games/gin/guide";
 import { yachtGuide } from "../src/games/yacht/guide";
 import { liarsGuide } from "../src/games/liars/guide";
 import { eightsGuide } from "../src/games/eights/guide";
@@ -45,6 +47,8 @@ const GUIDES: Record<string, StrategyGuide> = {
   foxgeese: foxGeeseGuide,
   chess: chessGuide,
   shogi: shogiGuide,
+  spades: spadesGuide,
+  gin: ginGuide,
   yacht: yachtGuide,
   liars: liarsGuide,
   eights: eightsGuide,

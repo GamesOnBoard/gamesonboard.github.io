@@ -42,7 +42,7 @@ export const LIBRARY: PageSeo = {
   game: "",
   title: "OnBoard: Learn Board Games by Watching Bots Play",
   description:
-    "Learn the rules and strategy of 23 classic board games by watching bots play full games, with every move explained in plain language. Free, no sign-up.",
+    "Learn the rules and strategy of 25 classic board games by watching bots play full games, with every move explained in plain language. Free, no sign-up.",
 };
 
 export const GAMES: PageSeo[] = [
@@ -223,6 +223,22 @@ export const GAMES: PageSeo[] = [
     description:
       "Learn Shogi, Japanese chess, by watching two bots play. How each piece moves, drops, promotion, castles and checkmate, with every move explained.",
     alsoKnownAs: ["Japanese chess", "Shōgi"],
+  },
+  {
+    id: "spades",
+    game: "Spades",
+    title: "How to Play Spades: Rules, Bidding and Strategy | OnBoard",
+    description:
+      "Learn Spades by watching four bots play in partnerships. How bidding works, why spades are trump, nil bids, bags and scoring, with every move explained.",
+    alsoKnownAs: ["Partnership Spades", "Spades card game"],
+  },
+  {
+    id: "gin",
+    game: "Gin Rummy",
+    title: "How to Play Gin Rummy: Rules and Strategy | OnBoard",
+    description:
+      "Learn Gin Rummy by watching two bots play. Sets and runs, deadwood, when to knock, going gin and undercuts, with every draw and discard explained.",
+    alsoKnownAs: ["Gin", "Knock rummy"],
   },
 ];
 
