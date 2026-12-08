@@ -1,5 +1,5 @@
 import type { RuleText } from "../../core/game";
-import { komi, sizeOf } from "./engine";
+import { komi, maxPlies, sizeOf } from "./engine";
 import type { GoOptions } from "./options";
 
 /** Go rules in our own words, keyed by rule id. */
@@ -17,6 +17,11 @@ export function goRules(o: GoOptions): RuleText[] {
       summary: o.territory
         ? `Each player counts the empty points surrounded only by their stones, plus the stones they captured. Light adds ${komi(o)}. Higher total wins. Our bots play until the dead stones are actually captured, so every stone left on the board counts as alive.`
         : `Each player counts their stones on the board plus the empty points surrounded only by their stones. Light adds ${komi(o)}. Higher total wins; equal totals are a draw. Our bots play until the dead stones are actually captured, so every stone left on the board counts as alive.`,
+    },
+    {
+      id: "limit",
+      title: "Length limit (ours)",
+      summary: `A game that reaches ${maxPlies(n)} moves in all without both players passing is stopped and scored as it stands. Real games end long before that; the limit is ours, so a simulation always ends.`,
     },
   ];
 }
