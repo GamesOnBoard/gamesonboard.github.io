@@ -53,6 +53,14 @@ Long simulation batches are meant to run on your own computer, ideally overnight
 
 `dist/` is a plain static site. The included GitHub Actions workflow deploys it to GitHub Pages on every push to `main` once Pages is set to "GitHub Actions" in the repository settings. Cloudflare Pages works too: build command `npm run build`, output folder `dist`.
 
+## Search and sharing
+
+`site/seo/pages.ts` holds each page's title, description and other names, and `site/seo/plugin.ts` turns it into tags at build time: canonical link, Open Graph and Twitter preview tags, JSON-LD structured data (WebSite, game list, LearningResource and breadcrumbs), `sitemap.xml` and `robots.txt`. Each game page also carries a plain-HTML copy of its rules and strategy guide for readers and crawlers without JavaScript; the viewer replaces it when it starts.
+
+- Preview images live in `site/public/og/`. After a board's look or a sample replay changes: `npm run build && npm run og-images` (needs Playwright installed globally).
+- Search engine ownership: set `GOOGLE_SITE_VERIFICATION` or `BING_SITE_VERIFICATION` (the meta tag's content value) in `site/seo/pages.ts` or as build env variables.
+- `robots.txt` only counts at a domain's root, so under `github.io/OnBoard/` submit the sitemap in Search Console instead. Set `SITE_URL` when moving to a custom domain.
+
 ## Guesses to tune
 
 Bot budgets, the weights in each game's position estimate, the 15-point key-moment threshold, the draw rules for quiet moves (Checkers, Morris) the twelve men's morris "full board is a draw" rule, the length limits for Oware and pull-from-the-bottom Four in a Row, the position estimates for the newer games, and Hearts win chances (a rough projection from scores and expected points) are first guesses. Go games are played out until dead stones are captured, so every stone left at the end counts as alive. Backgammon win chances are rough estimates from a hand-written evaluation, not a trained network.
