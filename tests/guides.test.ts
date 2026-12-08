@@ -17,6 +17,10 @@ import { dominoGuide } from "../src/games/dominoes/guide";
 import { urGuide } from "../src/games/ur/guide";
 import { hexGuide } from "../src/games/hex/guide";
 import { taflGuide } from "../src/games/tafl/guide";
+import { yachtGuide } from "../src/games/yacht/guide";
+import { liarsGuide } from "../src/games/liars/guide";
+import { eightsGuide } from "../src/games/eights/guide";
+import { xiangqiGuide } from "../src/games/xiangqi/guide";
 
 const GUIDES: Record<string, StrategyGuide> = {
   backgammon: backgammonGuide,
@@ -35,6 +39,10 @@ const GUIDES: Record<string, StrategyGuide> = {
   ur: urGuide,
   hex: hexGuide,
   tafl: taflGuide,
+  yacht: yachtGuide,
+  liars: liarsGuide,
+  eights: eightsGuide,
+  xiangqi: xiangqiGuide,
 };
 
 /** Every string label a game's explain.ts can give a move. */
@@ -47,7 +55,7 @@ function tagLabels(game: string): Set<string> {
 
 // Brand names we must not use for our games (see the legal notes). Citations of
 // published papers may name them in a source title, never in our own text.
-const BRANDS = /parcheesi|othello|connect four|connect-four|sorry!|yahtzee|battleship|mastermind/i;
+const BRANDS = /parcheesi|othello|connect four|connect-four|sorry!|yahtzee|battleship|mastermind|\buno\b/i;
 
 describe("strategy guides", () => {
   for (const [game, guide] of Object.entries(GUIDES)) {

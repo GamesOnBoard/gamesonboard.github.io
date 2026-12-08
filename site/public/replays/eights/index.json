@@ -1,0 +1,269 @@
+[
+ {
+  "presetId": "standard",
+  "replays": [
+   {
+    "id": "standard-1001",
+    "players": [
+     "South: Expert bot",
+     "North: Club bot"
+    ],
+    "moves": 246,
+    "result": {
+     "winner": 0,
+     "ruleId": "match",
+     "reason": "South reached 100 points first, 105 to 34"
+    },
+    "keyMoments": 0
+   },
+   {
+    "id": "standard-1002",
+    "players": [
+     "South: Expert bot",
+     "North: Club bot"
+    ],
+    "moves": 228,
+    "result": {
+     "winner": 1,
+     "ruleId": "match",
+     "reason": "North reached 100 points first, 101 to 64"
+    },
+    "keyMoments": 5
+   },
+   {
+    "id": "standard-1003",
+    "players": [
+     "South: Club bot",
+     "North: Beginner bot"
+    ],
+    "moves": 125,
+    "result": {
+     "winner": 0,
+     "ruleId": "match",
+     "reason": "South reached 100 points first, 137 to 0"
+    },
+    "keyMoments": 1
+   },
+   {
+    "id": "standard-1004",
+    "players": [
+     "South: Club bot",
+     "North: Beginner bot"
+    ],
+    "moves": 635,
+    "result": {
+     "winner": 1,
+     "ruleId": "match",
+     "reason": "North reached 100 points first, 153 to 45"
+    },
+    "keyMoments": 14
+   },
+   {
+    "id": "standard-1005",
+    "players": [
+     "South: Club bot",
+     "North: Club bot"
+    ],
+    "moves": 214,
+    "result": {
+     "winner": 1,
+     "ruleId": "match",
+     "reason": "North reached 100 points first, 145 to 61"
+    },
+    "keyMoments": 8
+   },
+   {
+    "id": "standard-1006",
+    "players": [
+     "South: Club bot",
+     "North: Club bot"
+    ],
+    "moves": 141,
+    "result": {
+     "winner": 0,
+     "ruleId": "match",
+     "reason": "South reached 100 points first, 141 to 30"
+    },
+    "keyMoments": 1
+   }
+  ]
+ },
+ {
+  "presetId": "drawone",
+  "replays": [
+   {
+    "id": "drawone-1001",
+    "players": [
+     "South: Expert bot",
+     "North: Club bot"
+    ],
+    "moves": 163,
+    "result": {
+     "winner": 0,
+     "ruleId": "match",
+     "reason": "South reached 100 points first, 106 to 42"
+    },
+    "keyMoments": 0
+   },
+   {
+    "id": "drawone-1002",
+    "players": [
+     "South: Expert bot",
+     "North: Club bot"
+    ],
+    "moves": 570,
+    "result": {
+     "winner": 1,
+     "ruleId": "match",
+     "reason": "North reached 100 points first, 104 to 91"
+    },
+    "keyMoments": 13
+   },
+   {
+    "id": "drawone-1003",
+    "players": [
+     "South: Club bot",
+     "North: Beginner bot"
+    ],
+    "moves": 514,
+    "result": {
+     "winner": 0,
+     "ruleId": "match",
+     "reason": "South reached 100 points first, 114 to 88"
+    },
+    "keyMoments": 23
+   },
+   {
+    "id": "drawone-1004",
+    "players": [
+     "South: Club bot",
+     "North: Beginner bot"
+    ],
+    "moves": 231,
+    "result": {
+     "winner": 0,
+     "ruleId": "match",
+     "reason": "South reached 100 points first, 110 to 9"
+    },
+    "keyMoments": 2
+   },
+   {
+    "id": "drawone-1005",
+    "players": [
+     "South: Club bot",
+     "North: Club bot"
+    ],
+    "moves": 628,
+    "result": {
+     "winner": 1,
+     "ruleId": "match",
+     "reason": "North reached 100 points first, 119 to 74"
+    },
+    "keyMoments": 6
+   },
+   {
+    "id": "drawone-1006",
+    "players": [
+     "South: Club bot",
+     "North: Club bot"
+    ],
+    "moves": 504,
+    "result": {
+     "winner": 1,
+     "ruleId": "match",
+     "reason": "North reached 100 points first, 105 to 79"
+    },
+    "keyMoments": 8
+   }
+  ]
+ },
+ {
+  "presetId": "short",
+  "replays": [
+   {
+    "id": "short-1001",
+    "players": [
+     "South: Expert bot",
+     "North: Club bot"
+    ],
+    "moves": 87,
+    "result": {
+     "winner": 1,
+     "ruleId": "match",
+     "reason": "North reached 50 points first, 132 to 16"
+    },
+    "keyMoments": 2
+   },
+   {
+    "id": "short-1002",
+    "players": [
+     "South: Expert bot",
+     "North: Club bot"
+    ],
+    "moves": 57,
+    "result": {
+     "winner": 1,
+     "ruleId": "match",
+     "reason": "North reached 50 points first, 73 to 0"
+    },
+    "keyMoments": 0
+   },
+   {
+    "id": "short-1003",
+    "players": [
+     "South: Club bot",
+     "North: Beginner bot"
+    ],
+    "moves": 32,
+    "result": {
+     "winner": 0,
+     "ruleId": "match",
+     "reason": "South reached 50 points first, 62 to 0"
+    },
+    "keyMoments": 0
+   },
+   {
+    "id": "short-1004",
+    "players": [
+     "South: Club bot",
+     "North: Beginner bot"
+    ],
+    "moves": 120,
+    "result": {
+     "winner": 0,
+     "ruleId": "match",
+     "reason": "South reached 50 points first, 61 to 0"
+    },
+    "keyMoments": 10
+   },
+   {
+    "id": "short-1005",
+    "players": [
+     "South: Club bot",
+     "North: Club bot"
+    ],
+    "moves": 116,
+    "result": {
+     "winner": 1,
+     "ruleId": "match",
+     "reason": "North reached 50 points first, 72 to 27"
+    },
+    "keyMoments": 11
+   },
+   {
+    "id": "short-1006",
+    "players": [
+     "South: Club bot",
+     "North: Club bot"
+    ],
+    "moves": 242,
+    "result": {
+     "winner": 0,
+     "ruleId": "match",
+     "reason": "South reached 50 points first, 102 to 38"
+    },
+    "keyMoments": 9
+   }
+  ]
+ }
+]

@@ -42,7 +42,7 @@ export const LIBRARY: PageSeo = {
   game: "",
   title: "OnBoard: Learn Board Games by Watching Bots Play",
   description:
-    "Learn the rules and strategy of 16 classic board games by watching bots play full games, with every move explained in plain language. Free, no sign-up.",
+    "Learn the rules and strategy of 20 classic board games by watching bots play full games, with every move explained in plain language. Free, no sign-up.",
 };
 
 export const GAMES: PageSeo[] = [
@@ -167,6 +167,38 @@ export const GAMES: PageSeo[] = [
     description:
       "Learn the Viking siege game Tafl by watching bots play Brandubh and Tablut. Sandwich captures, guarding corners, escape threats and trapping the king.",
     alsoKnownAs: ["Hnefatafl", "Brandubh", "Tablut", "Viking chess"],
+  },
+  {
+    id: "yacht",
+    game: "Yacht",
+    title: "How to Play Yacht (Dice Game): Rules and Strategy | OnBoard",
+    description:
+      "Learn the dice game Yacht by watching two bots play, with the odds behind every keep and every box choice explained. Classic and extended score sheets.",
+    alsoKnownAs: ["Yacht dice", "Generala", "Poker dice"],
+  },
+  {
+    id: "liars",
+    game: "Liar's Dice",
+    title: "How to Play Liar's Dice: Rules and Strategy | OnBoard",
+    description:
+      "Learn Liar's Dice by watching two bots bid and bluff, with the odds of every bid shown. Wild ones, calling liar, spot on and when to raise or call.",
+    alsoKnownAs: ["Perudo", "Dudo", "Bluff dice"],
+  },
+  {
+    id: "eights",
+    game: "Crazy Eights",
+    title: "How to Play Crazy Eights: Rules and Strategy | OnBoard",
+    description:
+      "Learn the card game Crazy Eights by watching two bots play with open hands. Matching suit or rank, saving eights, choosing a suit and shedding cards.",
+    alsoKnownAs: ["Eights", "Switch", "Swedish rummy"],
+  },
+  {
+    id: "xiangqi",
+    game: "Xiangqi",
+    title: "How to Play Xiangqi (Chinese Chess): Rules and Strategy | OnBoard",
+    description:
+      "Learn Xiangqi, Chinese chess, by watching two bots play. How every piece moves, the river and palace, cannon screens, checks, forks and checkmate.",
+    alsoKnownAs: ["Chinese chess", "Elephant chess"],
   },
 ];
 
