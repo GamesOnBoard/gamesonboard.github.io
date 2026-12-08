@@ -1,0 +1,269 @@
+[
+ {
+  "presetId": "standard",
+  "replays": [
+   {
+    "id": "standard-1001",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Club bot"
+    ],
+    "moves": 127,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Dark bore off every piece"
+    },
+    "keyMoments": 8
+   },
+   {
+    "id": "standard-1002",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Club bot"
+    ],
+    "moves": 185,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Dark bore off every piece"
+    },
+    "keyMoments": 10
+   },
+   {
+    "id": "standard-1003",
+    "players": [
+     "Dark: Club bot",
+     "Light: Beginner bot"
+    ],
+    "moves": 145,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Dark bore off every piece"
+    },
+    "keyMoments": 0
+   },
+   {
+    "id": "standard-1004",
+    "players": [
+     "Dark: Club bot",
+     "Light: Beginner bot"
+    ],
+    "moves": 136,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Dark bore off every piece"
+    },
+    "keyMoments": 0
+   },
+   {
+    "id": "standard-1005",
+    "players": [
+     "Dark: Club bot",
+     "Light: Club bot"
+    ],
+    "moves": 211,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Dark bore off every piece"
+    },
+    "keyMoments": 3
+   },
+   {
+    "id": "standard-1006",
+    "players": [
+     "Dark: Club bot",
+     "Light: Club bot"
+    ],
+    "moves": 187,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Dark bore off every piece"
+    },
+    "keyMoments": 9
+   }
+  ]
+ },
+ {
+  "presetId": "quick",
+  "replays": [
+   {
+    "id": "quick-1001",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Club bot"
+    ],
+    "moves": 113,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Dark bore off every piece"
+    },
+    "keyMoments": 9
+   },
+   {
+    "id": "quick-1002",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Club bot"
+    ],
+    "moves": 118,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "Light bore off every piece"
+    },
+    "keyMoments": 6
+   },
+   {
+    "id": "quick-1003",
+    "players": [
+     "Dark: Club bot",
+     "Light: Beginner bot"
+    ],
+    "moves": 113,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Dark bore off every piece"
+    },
+    "keyMoments": 10
+   },
+   {
+    "id": "quick-1004",
+    "players": [
+     "Dark: Club bot",
+     "Light: Beginner bot"
+    ],
+    "moves": 87,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Dark bore off every piece"
+    },
+    "keyMoments": 0
+   },
+   {
+    "id": "quick-1005",
+    "players": [
+     "Dark: Club bot",
+     "Light: Club bot"
+    ],
+    "moves": 150,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "Light bore off every piece"
+    },
+    "keyMoments": 6
+   },
+   {
+    "id": "quick-1006",
+    "players": [
+     "Dark: Club bot",
+     "Light: Club bot"
+    ],
+    "moves": 121,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "Light bore off every piece"
+    },
+    "keyMoments": 1
+   }
+  ]
+ },
+ {
+  "presetId": "open",
+  "replays": [
+   {
+    "id": "open-1001",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Club bot"
+    ],
+    "moves": 253,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "Light bore off every piece"
+    },
+    "keyMoments": 19
+   },
+   {
+    "id": "open-1002",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Club bot"
+    ],
+    "moves": 150,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Dark bore off every piece"
+    },
+    "keyMoments": 9
+   },
+   {
+    "id": "open-1003",
+    "players": [
+     "Dark: Club bot",
+     "Light: Beginner bot"
+    ],
+    "moves": 164,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Dark bore off every piece"
+    },
+    "keyMoments": 6
+   },
+   {
+    "id": "open-1004",
+    "players": [
+     "Dark: Club bot",
+     "Light: Beginner bot"
+    ],
+    "moves": 137,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Dark bore off every piece"
+    },
+    "keyMoments": 5
+   },
+   {
+    "id": "open-1005",
+    "players": [
+     "Dark: Club bot",
+     "Light: Club bot"
+    ],
+    "moves": 216,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "Light bore off every piece"
+    },
+    "keyMoments": 10
+   },
+   {
+    "id": "open-1006",
+    "players": [
+     "Dark: Club bot",
+     "Light: Club bot"
+    ],
+    "moves": 169,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "Light bore off every piece"
+    },
+    "keyMoments": 7
+   }
+  ]
+ }
+]

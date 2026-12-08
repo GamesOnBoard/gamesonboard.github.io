@@ -363,6 +363,10 @@ a.box:hover, a.box:focus-visible { transform: translateY(-8px); box-shadow: inse
 .box-go { --c1: #2b2b2b; --c2: #161616; }
 .box-halma { --c1: #6a3253; --c2: #4a2139; }
 .box-hearts { --c1: #3a3f5c; --c2: #262a40; }
+.box-dominoes { --c1: #1c1c1c; --c2: #0d0d0d; }
+.box-ur { --c1: #2c4f6b; --c2: #1b3348; }
+.box-hex { --c1: #7a2f2c; --c2: #55201e; }
+.box-tafl { --c1: #4b5a3a; --c2: #313c25; }
 .box-top { display: grid; gap: 2px; }
 .box-kicker { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(246, 241, 231, 0.7); }
 .box-title { font: 700 clamp(20px, 1.9vw, 27px)/1.05 var(--display); letter-spacing: -0.01em; }
@@ -568,3 +572,51 @@ body[data-game="mancala"] .board { background: #3b2412; border-radius: 40px; }
 .guide-link:hover { background: rgba(229, 72, 77, 0.08); }
 .guide-link::after { content: " ›"; }
 .guide-sources { border-top: 0; margin-top: 18px; padding-top: 0; }
+
+/* ---------- hex ---------- */
+.hx-cell { fill: #e8d8b9; stroke: #5a3a1f; stroke-width: 1.6; }
+.hx-cell.hx-threat { fill: #f3c9b9; }
+.hx-stone { stroke: rgba(0, 0, 0, 0.35); stroke-width: 2; }
+.hx-stone.hx-chain { stroke: #d9a531; stroke-width: 4; }
+.hx-stone.hx-last { stroke: var(--ivory); stroke-width: 4; }
+.hx-ghost { fill: none; stroke: #b8423f; stroke-width: 3; stroke-dasharray: 5 4; }
+.hx-coord { fill: rgba(233, 228, 216, 0.65); font: 600 14px var(--body); text-anchor: middle; }
+
+/* ---------- royal game of ur ---------- */
+.ur-frame { fill: #3b2412; }
+.ur-sq { fill: #e8d8b9; stroke: #5a3a1f; stroke-width: 2; }
+.ur-petal { fill: #2f6f8f; }
+.ur-eye { fill: #b8423f; stroke: #e8d8b9; stroke-width: 2; }
+.ur-num { fill: rgba(60, 40, 20, 0.55); font: 600 13px var(--body); }
+.ur-from { fill: none; stroke: var(--red); stroke-width: 3; stroke-dasharray: 6 5; }
+.ur-pip { fill: none; stroke: #d9a531; stroke-width: 3; }
+.ur-small { stroke-width: 1.5; }
+.ur-label { fill: rgba(233, 228, 216, 0.6); font: 600 13px var(--body); text-anchor: middle; letter-spacing: 0.06em; text-transform: uppercase; }
+.ur-die { fill: #d9c79f; stroke: #3b2412; stroke-width: 2; stroke-linejoin: round; }
+.ur-die-edge { stroke: rgba(59, 36, 18, 0.45); stroke-width: 1.5; }
+.ur-tip { fill: #f6f1e7; stroke: #3b2412; stroke-width: 1.5; }
+.ur-roll { fill: var(--ivory); font: 700 28px var(--body); text-anchor: middle; }
+
+/* ---------- tafl ---------- */
+.tf-frame { fill: #3b2412; }
+.tf-sq { fill: #d9c49b; stroke: #8a6a42; stroke-width: 1.2; }
+.tf-sq.tf-special { fill: #b89c74; }
+.tf-sq.tf-edge { fill: #cdb68a; }
+.tf-sq.tf-route { fill: #f3c9b9; }
+.tf-mark { stroke: rgba(59, 36, 18, 0.45); stroke-width: 3; stroke-linecap: round; }
+.tf-trail { stroke: var(--red); stroke-width: 4; stroke-dasharray: 7 6; opacity: 0.8; }
+.tf-from { fill: none; stroke: var(--red); stroke-width: 3; }
+.tf-x { fill: var(--red); font: 800 26px var(--body); text-anchor: middle; }
+.tf-crown { fill: #d9a531; stroke: #7a5a16; stroke-width: 1.5; stroke-linejoin: round; }
+.tf-coord { fill: rgba(233, 228, 216, 0.6); font: 600 15px var(--body); text-anchor: middle; }
+
+/* ---------- dominoes ---------- */
+.dm-tile rect { fill: #fbf8f1; stroke: #8f846f; stroke-width: 1.4; }
+.dm-tile.dm-last rect { stroke: var(--red); stroke-width: 3.5; }
+.dm-tile.dm-hand rect { fill: #f3ecdd; }
+.dm-bar { stroke: #8f846f; stroke-width: 1.4; }
+.dm-pip { fill: #22262b; }
+.dm-stock { fill: rgba(233, 228, 216, 0.7); font: 600 14px var(--body); }
+.dm-stock.dm-right { text-anchor: end; }
+.dm-banner { fill: rgba(0, 0, 0, 0.55); stroke: rgba(246, 241, 231, 0.25); }
+.dm-act { fill: #e5484d; font: 700 15px var(--body); text-anchor: middle; letter-spacing: 0.04em; }
