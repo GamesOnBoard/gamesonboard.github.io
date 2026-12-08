@@ -270,6 +270,7 @@ button:disabled { opacity: 0.6; cursor: wait; }
 .house h3 { font-size: 1.1rem; color: var(--ivory); margin-bottom: 4px; }
 .drawer-note { color: var(--on-felt-muted); font-size: 0.88rem; margin: 0 0 12px; }
 .foot-note { margin-top: 26px; }
+.copyright { margin-top: 18px; font-size: 0.8rem; }
 
 /* ---------- one-screen layout on desktop ---------- */
 @media (min-width: 961px) and (min-height: 640px) {

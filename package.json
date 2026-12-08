@@ -2,6 +2,7 @@
   "name": "onboard",
   "version": "0.1.0",
   "private": true,
+  "license": "UNLICENSED",
   "description": "OnBoard: learn board game rules and strategy by watching bots play, with plain-language explanations of every move.",
   "type": "module",
   "scripts": {

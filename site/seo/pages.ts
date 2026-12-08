@@ -12,7 +12,7 @@
  * for canonical links, social previews and the sitemap. Set SITE_URL at build
  * time to move to another host or a custom domain.
  */
-export const SITE_URL = withSlash(process.env.SITE_URL || "https://bharat-goel.github.io/OnBoard/");
+export const SITE_URL = withSlash(process.env.SITE_URL || "https://gamesonboard.github.io/");
 
 /**
  * Search engine ownership tokens. Paste the content value of the meta tag that
