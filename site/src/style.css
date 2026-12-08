@@ -633,3 +633,51 @@ body[data-game="mancala"] .board { background: #3b2412; border-radius: 40px; }
 .prerender a { color: var(--ivory); }
 .prerender h1 { font-family: "Inter Tight", Inter, sans-serif; font-size: 34px; }
 .prerender h2 { margin-top: 40px; }
+/* ---------- yacht ---------- */
+.yc-tray { fill: rgba(0, 0, 0, 0.22); stroke: rgba(246, 241, 231, 0.12); }
+.yc-die rect { fill: #fbf8f1; stroke: #8f846f; stroke-width: 1.5; }
+.yc-die circle { fill: #22262b; }
+.yc-die.yc-kept rect { stroke: #d9a531; stroke-width: 4; }
+.yc-die.yc-scored rect { stroke: var(--red); stroke-width: 3; }
+.yc-note { fill: var(--ivory); font: 600 16px var(--body); text-anchor: middle; }
+.yc-sub { fill: rgba(233, 228, 216, 0.6); font: 500 12px var(--body); text-anchor: middle; }
+.yc-sheet { fill: #f3ecdd; }
+.yc-head { fill: #22262b; font: 700 15px var(--body); text-anchor: middle; }
+.yc-row { fill: #3b3f44; font: 500 14px var(--body); }
+.yc-val { fill: #22262b; font: 600 15px var(--body); text-anchor: middle; }
+.yc-val.yc-hot { fill: var(--red); font-weight: 800; }
+.yc-total { font-weight: 800; }
+.yc-line { stroke: rgba(34, 38, 43, 0.25); stroke-width: 1.5; }
+
+/* ---------- liar's dice ---------- */
+.lq-cup { fill: rgba(0, 0, 0, 0.25); stroke: rgba(246, 241, 231, 0.14); }
+.lq-name { fill: rgba(233, 228, 216, 0.7); font: 600 13px var(--body); letter-spacing: 0.04em; }
+.yc-die.lq-dim { opacity: 0.45; }
+.lq-head { fill: rgba(233, 228, 216, 0.6); font: 600 13px var(--body); text-anchor: middle; letter-spacing: 0.08em; text-transform: uppercase; }
+.lq-bid { fill: rgba(246, 241, 231, 0.7); font: 600 18px var(--body); text-anchor: middle; }
+.lq-bid.lq-last { fill: var(--ivory); font-size: 22px; font-weight: 800; }
+
+/* ---------- crazy eights ---------- */
+.ce-back { fill: #6a3253; stroke: #f6f1e7; stroke-width: 3; }
+.ce-suit { fill: var(--ivory); font: 700 34px var(--body); text-anchor: middle; }
+.ce-suit.ce-red { fill: #e5484d; }
+
+/* Xiangqi */
+.xq-frame { fill: #e2c48e; stroke: #6b4a22; stroke-width: 3; }
+.xq-line { stroke: #6b4a22; stroke-width: 1.6; }
+.xq-river { fill: rgba(107, 74, 34, 0.55); font: 600 20px var(--body); text-anchor: middle; letter-spacing: 0.3em; }
+.xq-coord { fill: rgba(107, 74, 34, 0.8); font: 600 13px var(--body); text-anchor: middle; }
+.xq-disc { fill: #f4e6c8; stroke: #8a6a42; stroke-width: 2; }
+.xq-disc.xq-last { stroke: var(--red); stroke-width: 4; }
+.xq-disc.xq-check { fill: #f3c9b9; }
+.xq-ring { fill: none; stroke-width: 1.5; }
+.xq-ring.xq-red { stroke: #b3261e; }
+.xq-ring.xq-black { stroke: #1d1d1d; }
+.xq-glyph { font: 700 26px "Noto Serif CJK SC", "Songti SC", "SimSun", serif; text-anchor: middle; stroke: none; }
+.xq-glyph.xq-red { fill: #b3261e; stroke: none; }
+.xq-glyph.xq-black { fill: #1d1d1d; }
+.xq-from { fill: none; stroke: var(--red); stroke-width: 3; stroke-dasharray: 4 4; }
+.box-yacht { --c1: #7d6224; --c2: #553f14; }
+.box-liars { --c1: #3d3a5c; --c2: #27253d; }
+.box-eights { --c1: #22566b; --c2: #153947; }
+.box-xiangqi { --c1: #5a2340; --c2: #3b152a; }

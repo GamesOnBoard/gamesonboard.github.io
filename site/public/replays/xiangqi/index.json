@@ -1,0 +1,269 @@
+[
+ {
+  "presetId": "standard",
+  "replays": [
+   {
+    "id": "standard-1001",
+    "players": [
+     "Red: Expert bot",
+     "Black: Club bot"
+    ],
+    "moves": 39,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Red checkmated the black general"
+    },
+    "keyMoments": 0
+   },
+   {
+    "id": "standard-1002",
+    "players": [
+     "Red: Expert bot",
+     "Black: Club bot"
+    ],
+    "moves": 297,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Black has no legal move left"
+    },
+    "keyMoments": 1
+   },
+   {
+    "id": "standard-1003",
+    "players": [
+     "Red: Club bot",
+     "Black: Beginner bot"
+    ],
+    "moves": 181,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Red checkmated the black general"
+    },
+    "keyMoments": 4
+   },
+   {
+    "id": "standard-1004",
+    "players": [
+     "Red: Club bot",
+     "Black: Beginner bot"
+    ],
+    "moves": 299,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Red checkmated the black general"
+    },
+    "keyMoments": 4
+   },
+   {
+    "id": "standard-1005",
+    "players": [
+     "Red: Club bot",
+     "Black: Club bot"
+    ],
+    "moves": 48,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "Black checkmated the red general"
+    },
+    "keyMoments": 9
+   },
+   {
+    "id": "standard-1006",
+    "players": [
+     "Red: Club bot",
+     "Black: Club bot"
+    ],
+    "moves": 288,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "Black checkmated the red general"
+    },
+    "keyMoments": 3
+   }
+  ]
+ },
+ {
+  "presetId": "nocannons",
+  "replays": [
+   {
+    "id": "nocannons-1001",
+    "players": [
+     "Red: Expert bot",
+     "Black: Club bot"
+    ],
+    "moves": 45,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Red checkmated the black general"
+    },
+    "keyMoments": 0
+   },
+   {
+    "id": "nocannons-1002",
+    "players": [
+     "Red: Expert bot",
+     "Black: Club bot"
+    ],
+    "moves": 297,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Red checkmated the black general"
+    },
+    "keyMoments": 4
+   },
+   {
+    "id": "nocannons-1003",
+    "players": [
+     "Red: Club bot",
+     "Black: Beginner bot"
+    ],
+    "moves": 123,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Red checkmated the black general"
+    },
+    "keyMoments": 2
+   },
+   {
+    "id": "nocannons-1004",
+    "players": [
+     "Red: Club bot",
+     "Black: Beginner bot"
+    ],
+    "moves": 299,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Red checkmated the black general"
+    },
+    "keyMoments": 2
+   },
+   {
+    "id": "nocannons-1005",
+    "players": [
+     "Red: Club bot",
+     "Black: Club bot"
+    ],
+    "moves": 35,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Red checkmated the black general"
+    },
+    "keyMoments": 3
+   },
+   {
+    "id": "nocannons-1006",
+    "players": [
+     "Red: Club bot",
+     "Black: Club bot"
+    ],
+    "moves": 93,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Black has no legal move left"
+    },
+    "keyMoments": 10
+   }
+  ]
+ },
+ {
+  "presetId": "stalemate",
+  "replays": [
+   {
+    "id": "stalemate-1001",
+    "players": [
+     "Red: Expert bot",
+     "Black: Club bot"
+    ],
+    "moves": 39,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Red checkmated the black general"
+    },
+    "keyMoments": 0
+   },
+   {
+    "id": "stalemate-1002",
+    "players": [
+     "Red: Expert bot",
+     "Black: Club bot"
+    ],
+    "moves": 297,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Red checkmated the black general"
+    },
+    "keyMoments": 1
+   },
+   {
+    "id": "stalemate-1003",
+    "players": [
+     "Red: Club bot",
+     "Black: Beginner bot"
+    ],
+    "moves": 181,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Red checkmated the black general"
+    },
+    "keyMoments": 4
+   },
+   {
+    "id": "stalemate-1004",
+    "players": [
+     "Red: Club bot",
+     "Black: Beginner bot"
+    ],
+    "moves": 299,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Red checkmated the black general"
+    },
+    "keyMoments": 4
+   },
+   {
+    "id": "stalemate-1005",
+    "players": [
+     "Red: Club bot",
+     "Black: Club bot"
+    ],
+    "moves": 48,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "Black checkmated the red general"
+    },
+    "keyMoments": 9
+   },
+   {
+    "id": "stalemate-1006",
+    "players": [
+     "Red: Club bot",
+     "Black: Club bot"
+    ],
+    "moves": 288,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "Black checkmated the red general"
+    },
+    "keyMoments": 3
+   }
+  ]
+ }
+]

@@ -1,0 +1,269 @@
+[
+ {
+  "presetId": "standard",
+  "replays": [
+   {
+    "id": "standard-1001",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Club bot"
+    ],
+    "moves": 19,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Light lost their last die"
+    },
+    "keyMoments": 2
+   },
+   {
+    "id": "standard-1002",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Club bot"
+    ],
+    "moves": 42,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Light lost their last die"
+    },
+    "keyMoments": 13
+   },
+   {
+    "id": "standard-1003",
+    "players": [
+     "Dark: Club bot",
+     "Light: Beginner bot"
+    ],
+    "moves": 28,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Light lost their last die"
+    },
+    "keyMoments": 5
+   },
+   {
+    "id": "standard-1004",
+    "players": [
+     "Dark: Club bot",
+     "Light: Beginner bot"
+    ],
+    "moves": 23,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Light lost their last die"
+    },
+    "keyMoments": 3
+   },
+   {
+    "id": "standard-1005",
+    "players": [
+     "Dark: Club bot",
+     "Light: Club bot"
+    ],
+    "moves": 25,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "Dark lost their last die"
+    },
+    "keyMoments": 3
+   },
+   {
+    "id": "standard-1006",
+    "players": [
+     "Dark: Club bot",
+     "Light: Club bot"
+    ],
+    "moves": 44,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "Dark lost their last die"
+    },
+    "keyMoments": 9
+   }
+  ]
+ },
+ {
+  "presetId": "plain",
+  "replays": [
+   {
+    "id": "plain-1001",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Club bot"
+    ],
+    "moves": 21,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "Dark lost their last die"
+    },
+    "keyMoments": 0
+   },
+   {
+    "id": "plain-1002",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Club bot"
+    ],
+    "moves": 33,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Light lost their last die"
+    },
+    "keyMoments": 6
+   },
+   {
+    "id": "plain-1003",
+    "players": [
+     "Dark: Club bot",
+     "Light: Beginner bot"
+    ],
+    "moves": 20,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Light lost their last die"
+    },
+    "keyMoments": 3
+   },
+   {
+    "id": "plain-1004",
+    "players": [
+     "Dark: Club bot",
+     "Light: Beginner bot"
+    ],
+    "moves": 22,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Light lost their last die"
+    },
+    "keyMoments": 4
+   },
+   {
+    "id": "plain-1005",
+    "players": [
+     "Dark: Club bot",
+     "Light: Club bot"
+    ],
+    "moves": 31,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Light lost their last die"
+    },
+    "keyMoments": 3
+   },
+   {
+    "id": "plain-1006",
+    "players": [
+     "Dark: Club bot",
+     "Light: Club bot"
+    ],
+    "moves": 20,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Light lost their last die"
+    },
+    "keyMoments": 0
+   }
+  ]
+ },
+ {
+  "presetId": "spot",
+  "replays": [
+   {
+    "id": "spot-1001",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Club bot"
+    ],
+    "moves": 15,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Light lost their last die"
+    },
+    "keyMoments": 3
+   },
+   {
+    "id": "spot-1002",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Club bot"
+    ],
+    "moves": 12,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Light lost their last die"
+    },
+    "keyMoments": 3
+   },
+   {
+    "id": "spot-1003",
+    "players": [
+     "Dark: Club bot",
+     "Light: Beginner bot"
+    ],
+    "moves": 15,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "Dark lost their last die"
+    },
+    "keyMoments": 3
+   },
+   {
+    "id": "spot-1004",
+    "players": [
+     "Dark: Club bot",
+     "Light: Beginner bot"
+    ],
+    "moves": 17,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Light lost their last die"
+    },
+    "keyMoments": 7
+   },
+   {
+    "id": "spot-1005",
+    "players": [
+     "Dark: Club bot",
+     "Light: Club bot"
+    ],
+    "moves": 18,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "Dark lost their last die"
+    },
+    "keyMoments": 8
+   },
+   {
+    "id": "spot-1006",
+    "players": [
+     "Dark: Club bot",
+     "Light: Club bot"
+    ],
+    "moves": 12,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "Dark lost their last die"
+    },
+    "keyMoments": 3
+   }
+  ]
+ }
+]
