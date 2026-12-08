@@ -4,8 +4,10 @@
   "replays": [
    {
     "id": "english-1001",
-    "dark": "Club bot",
-    "light": "Beginner bot",
+    "players": [
+     "Dark: Club bot",
+     "Light: Beginner bot"
+    ],
     "moves": 69,
     "result": {
      "winner": 0,
@@ -16,8 +18,10 @@
    },
    {
     "id": "english-1002",
-    "dark": "Club bot",
-    "light": "Beginner bot",
+    "players": [
+     "Dark: Club bot",
+     "Light: Beginner bot"
+    ],
     "moves": 77,
     "result": {
      "winner": 0,
@@ -28,8 +32,10 @@
    },
    {
     "id": "english-1003",
-    "dark": "Club bot",
-    "light": "Club bot",
+    "players": [
+     "Dark: Club bot",
+     "Light: Club bot"
+    ],
     "moves": 59,
     "result": {
      "winner": 0,
@@ -40,8 +46,10 @@
    },
    {
     "id": "english-1004",
-    "dark": "Club bot",
-    "light": "Club bot",
+    "players": [
+     "Dark: Club bot",
+     "Light: Club bot"
+    ],
     "moves": 60,
     "result": {
      "winner": 1,
@@ -52,8 +60,10 @@
    },
    {
     "id": "english-1005",
-    "dark": "Expert bot",
-    "light": "Club bot",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Club bot"
+    ],
     "moves": 65,
     "result": {
      "winner": 0,
@@ -64,8 +74,10 @@
    },
    {
     "id": "english-1006",
-    "dark": "Expert bot",
-    "light": "Club bot",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Club bot"
+    ],
     "moves": 119,
     "result": {
      "winner": 0,
@@ -73,6 +85,34 @@
      "reason": "Light has no pieces left"
     },
     "keyMoments": 2
+   },
+   {
+    "id": "english-1007",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Expert bot"
+    ],
+    "moves": 243,
+    "result": {
+     "winner": 0,
+     "ruleId": "win.no-moves",
+     "reason": "Light has no pieces left"
+    },
+    "keyMoments": 0
+   },
+   {
+    "id": "english-1008",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Expert bot"
+    ],
+    "moves": 110,
+    "result": {
+     "winner": 1,
+     "ruleId": "win.no-moves",
+     "reason": "Dark has no pieces left"
+    },
+    "keyMoments": 0
    }
   ]
  },
@@ -81,8 +121,10 @@
   "replays": [
    {
     "id": "international-1001",
-    "dark": "Club bot",
-    "light": "Beginner bot",
+    "players": [
+     "Dark: Club bot",
+     "Light: Beginner bot"
+    ],
     "moves": 100,
     "result": {
      "winner": 0,
@@ -93,8 +135,10 @@
    },
    {
     "id": "international-1002",
-    "dark": "Club bot",
-    "light": "Beginner bot",
+    "players": [
+     "Dark: Club bot",
+     "Light: Beginner bot"
+    ],
     "moves": 84,
     "result": {
      "winner": 0,
@@ -105,8 +149,10 @@
    },
    {
     "id": "international-1003",
-    "dark": "Club bot",
-    "light": "Club bot",
+    "players": [
+     "Dark: Club bot",
+     "Light: Club bot"
+    ],
     "moves": 106,
     "result": {
      "winner": 0,
@@ -117,8 +163,10 @@
    },
    {
     "id": "international-1004",
-    "dark": "Club bot",
-    "light": "Club bot",
+    "players": [
+     "Dark: Club bot",
+     "Light: Club bot"
+    ],
     "moves": 107,
     "result": {
      "winner": 1,
@@ -129,8 +177,10 @@
    },
    {
     "id": "international-1005",
-    "dark": "Expert bot",
-    "light": "Club bot",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Club bot"
+    ],
     "moves": 112,
     "result": {
      "winner": 0,
@@ -141,8 +191,10 @@
    },
    {
     "id": "international-1006",
-    "dark": "Expert bot",
-    "light": "Club bot",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Club bot"
+    ],
     "moves": 106,
     "result": {
      "winner": 0,
@@ -150,6 +202,34 @@
      "reason": "Light is blocked and cannot move"
     },
     "keyMoments": 4
+   },
+   {
+    "id": "international-1007",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Expert bot"
+    ],
+    "moves": 128,
+    "result": {
+     "winner": 0,
+     "ruleId": "win.no-moves",
+     "reason": "Light has no pieces left"
+    },
+    "keyMoments": 0
+   },
+   {
+    "id": "international-1008",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Expert bot"
+    ],
+    "moves": 132,
+    "result": {
+     "winner": 0,
+     "ruleId": "win.no-moves",
+     "reason": "Light has no pieces left"
+    },
+    "keyMoments": 1
    }
   ]
  },
@@ -158,8 +238,10 @@
   "replays": [
    {
     "id": "casual-1001",
-    "dark": "Club bot",
-    "light": "Beginner bot",
+    "players": [
+     "Dark: Club bot",
+     "Light: Beginner bot"
+    ],
     "moves": 89,
     "result": {
      "winner": 0,
@@ -170,8 +252,10 @@
    },
    {
     "id": "casual-1002",
-    "dark": "Club bot",
-    "light": "Beginner bot",
+    "players": [
+     "Dark: Club bot",
+     "Light: Beginner bot"
+    ],
     "moves": 45,
     "result": {
      "winner": 0,
@@ -182,8 +266,10 @@
    },
    {
     "id": "casual-1003",
-    "dark": "Club bot",
-    "light": "Club bot",
+    "players": [
+     "Dark: Club bot",
+     "Light: Club bot"
+    ],
     "moves": 113,
     "result": {
      "winner": 0,
@@ -194,8 +280,10 @@
    },
    {
     "id": "casual-1004",
-    "dark": "Club bot",
-    "light": "Club bot",
+    "players": [
+     "Dark: Club bot",
+     "Light: Club bot"
+    ],
     "moves": 164,
     "result": {
      "winner": 1,
@@ -206,8 +294,10 @@
    },
    {
     "id": "casual-1005",
-    "dark": "Expert bot",
-    "light": "Club bot",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Club bot"
+    ],
     "moves": 37,
     "result": {
      "winner": 0,
@@ -218,9 +308,39 @@
    },
    {
     "id": "casual-1006",
-    "dark": "Expert bot",
-    "light": "Club bot",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Club bot"
+    ],
     "moves": 97,
+    "result": {
+     "winner": 0,
+     "ruleId": "win.no-moves",
+     "reason": "Light has no pieces left"
+    },
+    "keyMoments": 0
+   },
+   {
+    "id": "casual-1007",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Expert bot"
+    ],
+    "moves": 400,
+    "result": {
+     "winner": null,
+     "ruleId": "limit",
+     "reason": "the game reached 200 moves each, our length limit"
+    },
+    "keyMoments": 0
+   },
+   {
+    "id": "casual-1008",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Expert bot"
+    ],
+    "moves": 225,
     "result": {
      "winner": 0,
      "ruleId": "win.no-moves",

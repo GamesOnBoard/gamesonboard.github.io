@@ -61,6 +61,38 @@ export const xiangqiGuide: StrategyGuide = {
       ],
       tags: ["Cross the river", "Improve a piece", "Only move"],
     },
+    {
+      id: "replies",
+      title: "Answering the central cannon",
+      lead: "Most games start the same way, so the replies have names.",
+      points: [
+        "Screen horses: Black brings both horses out to guard the middle soldier. It is the most common and solid answer.",
+        "Same-direction cannons: Black also puts a cannon on the middle file, meeting force with force. Sharp and tactical.",
+        "Instead of the central cannon, Red can open quietly with an elephant move or by pushing the third or seventh soldier, which leads to slower games.",
+        "Whatever the opening, both sides race to get the chariots onto open files. A chariot that arrives a move late often costs the game.",
+      ],
+    },
+    {
+      id: "blocking",
+      title: "Blocking horses and elephants",
+      lead: "Two pieces can be stopped without being captured.",
+      points: [
+        "A horse moves one step straight, then one step diagonally. If the first point is occupied, that move is blocked, whoever owns the blocking piece. Put a piece on that point to hobble an enemy horse.",
+        "An elephant moves two points diagonally and is blocked if the point in between is taken. Elephants never cross the river, so they only defend.",
+        "Before you attack with a horse, check its legs: a horse with blocked routes is worth far less than its number.",
+      ],
+    },
+    {
+      id: "mistakes",
+      title: "Common beginner mistakes",
+      lead: "What our bots punish most often.",
+      points: [
+        "Forgetting that a cannon needs exactly one piece between it and its target to capture. Moving a piece onto that line can hand over a capture.",
+        "Leaving the generals facing each other down an open file, which is illegal, so the last blocking piece is pinned.",
+        "Moving advisors and elephants as waiting moves, which opens holes around the palace.",
+        "Keeping a chariot at home in the corner for too long.",
+      ],
+    },
   ],
   sources: [
     {

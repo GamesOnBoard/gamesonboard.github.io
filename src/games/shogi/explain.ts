@@ -150,6 +150,8 @@ export function strategyTags(p: ShogiPacket): StrategyTag[] {
   if (p.dropped) tags.push({ id: "threat", label: "Drop", detail: `Puts a ${p.dropped} from hand straight into play.` });
   if (p.threatens.length >= 2) tags.push({ id: "multi", label: "Fork", detail: `Attacks ${list(p.threatens.slice(0, 3).map((t) => `the ${t.piece} on ${t.sq}`))} at once.` });
   else if (p.threatens.length === 1) tags.push({ id: "threat", label: "Attack", detail: `Threatens to win the ${p.threatens[0].piece} on ${p.threatens[0].sq}.` });
+  if (p.piece === "rook" && !p.dropped && !p.captured && p.ply < 30 && p.from === (p.player === 0 ? "2h" : "8b") && p.to[1] === p.from[1])
+    tags.push({ id: "safe", label: "Swing the rook", detail: "A ranging rook: the rook moves across to fight on another file, and the king will castle on the side it left." });
   if (!p.dropped && !p.captured && p.ply < 30 && (p.piece === "gold" || p.piece === "silver" || p.piece === "king")) tags.push({ id: "safe", label: "Build a castle", detail: "Golds and silvers gather around the king to shield it." });
   if (p.exposed) tags.push({ id: "risk", label: "Exposed", detail: `The ${p.promoted ?? p.piece} on ${p.to} can be taken at a loss next move.` });
   if (tags.length === 0 || (tags.length === 1 && tags[0].id === "only")) tags.push({ id: "quiet", label: "Improve a piece", detail: "A quiet move that gives a piece more scope." });

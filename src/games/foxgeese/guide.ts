@@ -48,6 +48,27 @@ export const foxGeeseGuide: StrategyGuide = {
       ],
       tags: ["Hemmed in", "Only move"],
     },
+    {
+      id: "tempo",
+      title: "Geese: keep spare moves",
+      lead: "Geese must move every turn, so a goose with a safe waiting move is worth having.",
+      points: [
+        "The geese cannot pass. If every goose move opens a hole, the fox gets a jump. Keep a goose or two at the back with safe moves to spend while the fox decides.",
+        "Do not use up your spare moves early. Save them for the moment the fox is waiting next to your wall.",
+        "With 17 geese the margin is larger; with 13 there is very little room for a wasted move.",
+      ],
+    },
+    {
+      id: "mistakes",
+      title: "Common beginner mistakes",
+      lead: "What our bots punish most often.",
+      points: [
+        "Geese: pushing one goose ahead of the line, where the fox can jump it from the side.",
+        "Geese: leaving the back row empty early, so the wall has nothing behind it.",
+        "Fox: diving into an arm of the cross, where a few geese can close it in.",
+        "Fox: taking a goose that walks the fox into a corner with no way back out.",
+      ],
+    },
   ],
   sources: [
     {

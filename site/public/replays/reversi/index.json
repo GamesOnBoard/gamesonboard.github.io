@@ -85,6 +85,34 @@
      "reason": "the board is full: Dark has 44 discs to 20"
     },
     "keyMoments": 1
+   },
+   {
+    "id": "standard-1007",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Expert bot"
+    ],
+    "moves": 61,
+    "result": {
+     "winner": 1,
+     "ruleId": "end",
+     "reason": "the board is full: Light has 51 discs to 13"
+    },
+    "keyMoments": 0
+   },
+   {
+    "id": "standard-1008",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Expert bot"
+    ],
+    "moves": 60,
+    "result": {
+     "winner": 1,
+     "ruleId": "end",
+     "reason": "the board is full: Light has 43 discs to 21"
+    },
+    "keyMoments": 2
    }
   ]
  },
@@ -174,6 +202,34 @@
      "reason": "the board is full: Dark has 23 discs to 13"
     },
     "keyMoments": 4
+   },
+   {
+    "id": "small-1007",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Expert bot"
+    ],
+    "moves": 32,
+    "result": {
+     "winner": 1,
+     "ruleId": "end",
+     "reason": "the board is full: Light has 19 discs to 17"
+    },
+    "keyMoments": 2
+   },
+   {
+    "id": "small-1008",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Expert bot"
+    ],
+    "moves": 32,
+    "result": {
+     "winner": 0,
+     "ruleId": "end",
+     "reason": "the board is full: Dark has 23 discs to 13"
+    },
+    "keyMoments": 0
    }
   ]
  },
@@ -263,6 +319,34 @@
      "reason": "the board is full: Light has 36 discs to 28"
     },
     "keyMoments": 5
+   },
+   {
+    "id": "original-1007",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Expert bot"
+    ],
+    "moves": 66,
+    "result": {
+     "winner": 1,
+     "ruleId": "end",
+     "reason": "the board is full: Light has 59 discs to 5"
+    },
+    "keyMoments": 2
+   },
+   {
+    "id": "original-1008",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Expert bot"
+    ],
+    "moves": 64,
+    "result": {
+     "winner": 0,
+     "ruleId": "end",
+     "reason": "the board is full: Dark has 36 discs to 28"
+    },
+    "keyMoments": 2
    }
   ]
  }

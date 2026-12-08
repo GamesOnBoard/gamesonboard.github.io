@@ -60,6 +60,27 @@ export const reversiGuide: StrategyGuide = {
       ],
     },
     {
+      id: "first-moves",
+      title: "The first replies",
+      lead: "From the standard start, the second player has three choices that matter.",
+      points: [
+        "After the first move, Light can reply diagonally, perpendicularly or in parallel to it. Every opening line grows out of one of these three.",
+        "Diagonal and perpendicular replies are the main lines that strong players use. The parallel reply is generally thought to be the weakest.",
+        "In the first dozen moves, stay compact and keep your discs in the middle. A disc pushed out toward the edges early becomes a frontier disc that feeds the opponent moves.",
+      ],
+    },
+    {
+      id: "parity",
+      title: "Parity: get the last move",
+      lead: "In the endgame, the empty squares split into regions, and who moves last in each one gains.",
+      points: [
+        "If nobody passes, the player to move when an odd number of squares are empty gets the last move of the game. Strong players think about this region by region, aiming to move last in each one.",
+        "Play into regions with an odd number of empty squares first. That keeps the last move in the even regions for you.",
+        "A wedge is a disc placed into a gap on an edge between two opposing discs. It cannot be flipped from the edge and often leads to a corner.",
+        "Stable discs cannot be flipped for the rest of the game. They grow out from corners along full edges; count them, not the total, to judge who is ahead late on.",
+      ],
+    },
+    {
       id: "mistakes",
       title: "Common beginner mistakes",
       lead: "",

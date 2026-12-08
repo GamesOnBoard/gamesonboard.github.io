@@ -85,6 +85,34 @@
      "reason": "White checkmated Black"
     },
     "keyMoments": 5
+   },
+   {
+    "id": "standard-1007",
+    "players": [
+     "White: Expert bot",
+     "Black: Expert bot"
+    ],
+    "moves": 189,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "White checkmated Black"
+    },
+    "keyMoments": 2
+   },
+   {
+    "id": "standard-1008",
+    "players": [
+     "White: Expert bot",
+     "Black: Expert bot"
+    ],
+    "moves": 161,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "White checkmated Black"
+    },
+    "keyMoments": 2
    }
   ]
  },
@@ -168,6 +196,34 @@
      "Black: Club bot"
     ],
     "moves": 36,
+    "result": {
+     "winner": null,
+     "ruleId": "draw",
+     "reason": "the same position came up three times"
+    },
+    "keyMoments": 0
+   },
+   {
+    "id": "pawns-1007",
+    "players": [
+     "White: Expert bot",
+     "Black: Expert bot"
+    ],
+    "moves": 117,
+    "result": {
+     "winner": null,
+     "ruleId": "draw",
+     "reason": "the same position came up three times"
+    },
+    "keyMoments": 0
+   },
+   {
+    "id": "pawns-1008",
+    "players": [
+     "White: Expert bot",
+     "Black: Expert bot"
+    ],
+    "moves": 50,
     "result": {
      "winner": null,
      "ruleId": "draw",
@@ -261,6 +317,34 @@
      "winner": null,
      "ruleId": "limit",
      "reason": "the game hit the length limit"
+    },
+    "keyMoments": 6
+   },
+   {
+    "id": "nocastling-1007",
+    "players": [
+     "White: Expert bot",
+     "Black: Expert bot"
+    ],
+    "moves": 33,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "White checkmated Black"
+    },
+    "keyMoments": 2
+   },
+   {
+    "id": "nocastling-1008",
+    "players": [
+     "White: Expert bot",
+     "Black: Expert bot"
+    ],
+    "moves": 147,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "White checkmated Black"
     },
     "keyMoments": 6
    }

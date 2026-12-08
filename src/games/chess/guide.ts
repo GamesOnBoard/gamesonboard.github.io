@@ -60,6 +60,41 @@ export const chessGuide: StrategyGuide = {
       ],
       tags: ["Checkmate", "Only move"],
     },
+    {
+      id: "plans",
+      title: "Middlegame: pawns and plans",
+      lead: "Once the pieces are out, the pawns tell you where to play.",
+      points: [
+        "Put rooks on open files, the files with no pawns on them. A rook that reaches your opponent's second rank attacks pawns from the side and hems in the king.",
+        "An outpost is a square in the enemy half that no enemy pawn can ever attack. A knight planted there is often worth more than a rook.",
+        "Weak pawns are targets: doubled pawns (two on one file), an isolated pawn (no friendly pawns on the files beside it) and a backward pawn (left behind its neighbours). Aim pieces at them, and avoid making them in your own camp.",
+        "Attack where you have more space. If your pawns point toward the king's side, that is usually where your attack belongs.",
+      ],
+    },
+    {
+      id: "technique",
+      title: "Endgame technique",
+      lead: "A few simple rules win most endgames.",
+      points: [
+        "The square of the pawn: draw a square from a passed pawn to its promotion rank. If the defending king can step inside that square, it catches the pawn; if not, the pawn queens.",
+        "Opposition: when two kings face each other with one square between them, the side that does not have to move holds the key squares. In king and pawn endings this alone often decides the result.",
+        "Rooks belong behind passed pawns, your own or your opponent's. From behind, the rook gains scope as the pawn advances.",
+        "Learn the basic mates: king and queen against king, then king and rook against king. Both work by pushing the lone king to an edge with your own king's help.",
+      ],
+      tags: ["Active king"],
+    },
+    {
+      id: "mistakes",
+      title: "Common beginner mistakes",
+      lead: "What our bots punish most often.",
+      points: [
+        "Not asking what the opponent's last move threatens before making your own.",
+        "Leaving a piece undefended where it can be taken for free.",
+        "Moving the pawns in front of a castled king, which opens lines toward it.",
+        "Grabbing pawns with the queen while the rest of the army is still at home.",
+        "Rushing to give check when a quiet move would win more.",
+      ],
+    },
   ],
   sources: [
     {

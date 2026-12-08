@@ -11,7 +11,7 @@ import type { ChessOptions } from "./options";
 export const CHESS_LEVELS: Record<string, AlphaBetaLevel> = {
   beginner: { id: "beginner", name: "Beginner bot", iterations: 0, playoutDepth: 0, depth: 0, noise: 0.08 },
   club: { id: "club", name: "Club bot", iterations: 0, playoutDepth: 0, depth: 1, noise: 0.01 },
-  expert: { id: "expert", name: "Expert bot", iterations: 0, playoutDepth: 0, depth: 3, noise: 0 },
+  expert: { id: "expert", name: "Expert bot", iterations: 0, playoutDepth: 0, depth: 3, noise: 0.004 },
 };
 
 export interface ChessReplayMove extends ChessMove {

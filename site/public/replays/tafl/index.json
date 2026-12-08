@@ -85,6 +85,34 @@
      "reason": "the king escaped to g1"
     },
     "keyMoments": 3
+   },
+   {
+    "id": "brandubh-1007",
+    "players": [
+     "Attackers: Expert bot",
+     "Defenders: Expert bot"
+    ],
+    "moves": 14,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "the king escaped to g1"
+    },
+    "keyMoments": 3
+   },
+   {
+    "id": "brandubh-1008",
+    "players": [
+     "Attackers: Expert bot",
+     "Defenders: Expert bot"
+    ],
+    "moves": 14,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "the king escaped to a1"
+    },
+    "keyMoments": 3
    }
   ]
  },
@@ -174,6 +202,34 @@
      "reason": "the game hit the length limit"
     },
     "keyMoments": 0
+   },
+   {
+    "id": "tablut-1007",
+    "players": [
+     "Attackers: Expert bot",
+     "Defenders: Expert bot"
+    ],
+    "moves": 53,
+    "result": {
+     "winner": 0,
+     "ruleId": "king",
+     "reason": "the attackers captured the king"
+    },
+    "keyMoments": 8
+   },
+   {
+    "id": "tablut-1008",
+    "players": [
+     "Attackers: Expert bot",
+     "Defenders: Expert bot"
+    ],
+    "moves": 67,
+    "result": {
+     "winner": 0,
+     "ruleId": "king",
+     "reason": "the attackers captured the king"
+    },
+    "keyMoments": 7
    }
   ]
  },
@@ -263,6 +319,34 @@
      "reason": "the king escaped to a1"
     },
     "keyMoments": 3
+   },
+   {
+    "id": "strong-1007",
+    "players": [
+     "Attackers: Expert bot",
+     "Defenders: Expert bot"
+    ],
+    "moves": 20,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "the king escaped to g1"
+    },
+    "keyMoments": 4
+   },
+   {
+    "id": "strong-1008",
+    "players": [
+     "Attackers: Expert bot",
+     "Defenders: Expert bot"
+    ],
+    "moves": 24,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "the king escaped to a7"
+    },
+    "keyMoments": 4
    }
   ]
  }

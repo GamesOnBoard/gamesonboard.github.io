@@ -5,6 +5,7 @@
  *   npm run simulate                                  # every game, every preset
  *   npm run simulate -- --game backgammon --games 4
  *   npm run simulate -- --game checkers --preset english --matchups expert-expert
+ *   npm run simulate -- --game chess --matchups expert-expert --append 1   # keep old replays, add new ones
  */
 import { mkdirSync, writeFileSync, existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -99,8 +100,11 @@ for (const game of games) {
   mkdirSync(outDir, { recursive: true });
 
   for (const preset of presets) {
-    const replays: ReturnType<GameScript["simulate"]>[] = [];
-    let seed = seedBase;
+    const file = join(outDir, `${preset.id}.json`);
+    // --append keeps the replays already in the bundle and continues the seeds after them.
+    const replays: ReturnType<GameScript["simulate"]>[] =
+      args.has("append") && existsSync(file) ? JSON.parse(readFileSync(file, "utf8")).replays : [];
+    let seed = Math.max(seedBase, ...replays.map((r) => (r as unknown as { seed: number }).seed ?? 0));
     for (const [dark, light] of matchups) {
       for (let g = 0; g < perMatchup; g++) {
         seed++;
@@ -114,7 +118,6 @@ for (const game of games) {
         );
       }
     }
-    const file = join(outDir, `${preset.id}.json`);
     writeFileSync(file, JSON.stringify({ presetId: preset.id, replays }));
     console.log(`Wrote ${replays.length} replays to ${file}`);
   }

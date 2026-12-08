@@ -59,6 +59,27 @@ export const taflGuide: StrategyGuide = {
       ],
       tags: ["Make room", "Only move"],
     },
+    {
+      id: "diagonals",
+      title: "Attackers: build diagonal walls",
+      lead: "Captures only happen along ranks and files, so diagonal chains are hard to break.",
+      points: [
+        "Attackers standing corner to corner in a diagonal line block the king just as well as a straight wall, but no defender can get between two of them to sandwich one.",
+        "Use diagonal chains to close off each corner region. Four short chains, one per corner, often hold the whole board.",
+        "A straight wall with a gap invites a capture from the side. Close gaps diagonally where you can.",
+      ],
+    },
+    {
+      id: "mistakes",
+      title: "Common beginner mistakes",
+      lead: "What our bots punish most often.",
+      points: [
+        "Attackers: chasing captures in the middle while the king walks to the edge.",
+        "Attackers: moving a corner guard away to make a capture, which reopens the corner.",
+        "Defenders: keeping every defender around the king, so the king has no lines to run along.",
+        "Both: landing a piece between an enemy piece and an empty square that another enemy can reach next move.",
+      ],
+    },
   ],
   sources: [
     {
