@@ -1,3 +1,4 @@
+import { checkersGuide } from "../../../src/games/checkers/guide";
 import { applyMove, countPieces, initialState, isKing, ownerOf, PLAYER_NAMES, squareName, type CheckersState } from "../../../src/games/checkers/engine";
 import { strategyTags } from "../../../src/games/checkers/explain";
 import { PRESETS, SWITCHES, type CheckersOptions } from "../../../src/games/checkers/options";
@@ -15,6 +16,7 @@ function addCoord(cell: HTMLElement, text: string, kind: string) {
 export const checkers: GameAdapter<CheckersOptions, CheckersState, Replay> = {
   id: "checkers",
   title: "Checkers",
+  guide: checkersGuide,
   playerNames: PLAYER_NAMES,
   presets: PRESETS,
   presetLabels: { english: "English", international: "International", casual: "Casual" },

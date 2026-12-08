@@ -1,5 +1,6 @@
 import type { GameResult, Preset, RuleText, SwitchInfo } from "../../../src/core/game";
 import type { BotLook } from "../bots";
+import type { StrategyGuide } from "../../../src/core/guide";
 import type { BasePacket, MoveText, StrategyTag } from "../../../src/core/packet";
 
 export interface ViewerMove {
@@ -62,4 +63,6 @@ export interface GameAdapter<O, S, R extends ViewerReplay<O>> {
   /** Where the meter label comes from: "Bots' estimate" by default. */
   meterLabel?: string;
   makeWorker(): Worker;
+  /** Strategy guide shown in the drawer's Strategy tab. */
+  guide?: StrategyGuide;
 }

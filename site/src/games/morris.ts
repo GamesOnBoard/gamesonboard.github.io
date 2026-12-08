@@ -1,3 +1,4 @@
+import { morrisGuide } from "../../../src/games/morris/guide";
 import {
   applyMove,
   initialState,
@@ -25,6 +26,7 @@ const at = (i: number) => {
 export const morris: GameAdapter<MorrisOptions, MorrisState, MorrisReplay> = {
   id: "morris",
   title: "Nine Men's Morris",
+  guide: morrisGuide,
   playerNames: PLAYER_NAMES,
   presets: PRESETS,
   presetLabels: { nine: "Nine men's", twelve: "Twelve men's", strict: "No flying" },

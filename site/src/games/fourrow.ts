@@ -1,3 +1,4 @@
+import { fourrowGuide } from "../../../src/games/fourrow/guide";
 import { applyMove, cellName, initialState, PLAYER_NAMES, parseCell, type FourRowState } from "../../../src/games/fourrow/engine";
 import { strategyTags, type FourRowPacket } from "../../../src/games/fourrow/explain";
 import { PRESETS, SWITCHES, type FourRowOptions } from "../../../src/games/fourrow/options";
@@ -8,6 +9,7 @@ import type { GameAdapter } from "../viewer/types";
 export const fourrow: GameAdapter<FourRowOptions, FourRowState, FourRowReplay> = {
   id: "fourrow",
   title: "Four in a Row",
+  guide: fourrowGuide,
   playerNames: PLAYER_NAMES,
   presets: PRESETS,
   presetLabels: { standard: "Standard", large: "9x7 grid", pop: "Pull out" },

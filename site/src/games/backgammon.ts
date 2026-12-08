@@ -1,3 +1,4 @@
+import { backgammonGuide } from "../../../src/games/backgammon/guide";
 import {
   applyMove,
   initialState,
@@ -68,6 +69,7 @@ function die(x: number, y: number, n: number, used: boolean): string {
 export const backgammon: GameAdapter<BackgammonOptions, BackgammonState, BackgammonReplay> = {
   id: "backgammon",
   title: "Backgammon",
+  guide: backgammonGuide,
   playerNames: PLAYER_NAMES,
   presets: PRESETS,
   presetLabels: { standard: "Standard", short: "Short game", casual: "Casual" },
