@@ -162,6 +162,28 @@ button:disabled { opacity: 0.6; cursor: wait; }
 .who { font-size: 0.84rem; font-weight: 600; color: var(--muted-ink); }
 .key-badge { padding: 2px 10px; border-radius: 999px; background: var(--red); color: #fff; font-weight: 600; font-size: 0.78rem; }
 .what { font: 600 clamp(19px, 1.7vw, 22px)/1.3 var(--display); margin: 0 0 14px; letter-spacing: -0.01em; }
+/* Live AI coach (opt-in beta) */
+.ai-btn {
+  margin-left: auto; border: 1px solid #cfc5b1; background: transparent; color: var(--ink); border-radius: 999px;
+  padding: 2px 11px; min-height: 28px; font-size: 0.8rem; font-weight: 600; cursor: pointer; font-variant-numeric: tabular-nums;
+}
+.ai-btn:hover { border-color: var(--ink); }
+.ai-btn.on { background: var(--ink); color: var(--ivory); border-color: var(--ink); }
+.ai-btn.busy { border-style: dashed; }
+.ai-panel { border: 1px solid #ddd4c2; background: #fffaf0; border-radius: 12px; padding: 12px 14px; margin: 0 0 12px; font-size: 0.9rem; }
+.ai-panel strong { display: block; font-family: var(--display); font-size: 0.98rem; margin-bottom: 4px; }
+.ai-panel p { margin: 0 0 8px; }
+.ai-panel .ai-small { font-size: 0.82rem; color: var(--muted-ink); }
+.ai-panel .ai-error { color: var(--red-deep); }
+.ai-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.ai-actions button { border-radius: 999px; padding: 6px 14px; min-height: 36px; cursor: pointer; font-weight: 600; font-size: 0.86rem; border: 1px solid var(--ink); }
+.ai-actions .primary { background: var(--ink); color: var(--ivory); }
+.ai-actions .ghost-btn { background: transparent; color: var(--ink); }
+.ai-progress { height: 6px; border-radius: 999px; background: #e2d9c6; overflow: hidden; margin: 2px 0 6px; }
+.ai-progress i { display: block; height: 100%; background: var(--red); transition: width 0.3s; }
+.what.ai-written { margin-bottom: 4px; font: 500 clamp(17px, 1.35vw, 19px)/1.42 var(--body); letter-spacing: 0; }
+.ai-note { margin: 0 0 12px; font-size: 0.78rem; color: var(--muted-ink); }
+.ai-note.pending { animation: dot 1.4s infinite ease-in-out; }
 .part { border-top: 1px solid #ddd4c2; padding-top: 12px; }
 .part h2 { font: 600 0.8rem var(--body); color: var(--muted-ink); margin-bottom: 8px; }
 .tags { display: grid; gap: 6px; margin-bottom: 8px; }

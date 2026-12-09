@@ -2,6 +2,7 @@ import type { GameResult, Preset, RuleText, SwitchInfo } from "../../../src/core
 import type { BotLook } from "../bots";
 import type { StrategyGuide } from "../../../src/core/guide";
 import type { BasePacket, MoveText, StrategyTag } from "../../../src/core/packet";
+import type { AiCommentary } from "../../../src/core/ai";
 
 export interface ViewerMove {
   packet: BasePacket;
@@ -65,4 +66,6 @@ export interface GameAdapter<O, S, R extends ViewerReplay<O>> {
   makeWorker(): Worker;
   /** Strategy guide shown in the drawer's Strategy tab. */
   guide?: StrategyGuide;
+  /** Opt-in live AI commentary written in the visitor's browser (beta). */
+  ai?: AiCommentary<R["moves"][number]["packet"]>;
 }

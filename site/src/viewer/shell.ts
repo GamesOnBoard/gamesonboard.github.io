@@ -48,8 +48,11 @@ export function mountShell(title: string): void {
               <div class="bubble-head">
                 <span id="bubble-who" class="who"></span>
                 <span id="bubble-key" class="key-badge" hidden>Key moment</span>
+                <button id="ai-btn" type="button" class="ai-btn" aria-controls="ai-panel" aria-pressed="false" hidden>✦ AI coach</button>
               </div>
+              <div id="ai-panel" class="ai-panel" hidden></div>
               <p id="what" class="what"></p>
+              <p id="ai-note" class="ai-note" hidden></p>
               <div class="part" id="part-strategy">
                 <h2>Strategy</h2>
                 <div id="tags" class="tags"></div>

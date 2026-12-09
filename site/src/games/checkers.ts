@@ -1,6 +1,7 @@
 import { checkersGuide } from "../../../src/games/checkers/guide";
 import { applyMove, countPieces, initialState, isKing, ownerOf, PLAYER_NAMES, squareName, type CheckersState } from "../../../src/games/checkers/engine";
 import { strategyTags } from "../../../src/games/checkers/explain";
+import { checkersAi } from "../../../src/games/checkers/ai";
 import { PRESETS, SWITCHES, type CheckersOptions } from "../../../src/games/checkers/options";
 import { checkersRules } from "../../../src/games/checkers/rules-text";
 import type { Replay } from "../../../src/games/checkers/simulate";
@@ -17,6 +18,7 @@ export const checkers: GameAdapter<CheckersOptions, CheckersState, Replay> = {
   id: "checkers",
   title: "Checkers",
   guide: checkersGuide,
+  ai: checkersAi,
   playerNames: PLAYER_NAMES,
   presets: PRESETS,
   presetLabels: { english: "English", international: "International", casual: "Casual" },
