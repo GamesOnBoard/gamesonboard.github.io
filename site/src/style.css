@@ -270,7 +270,8 @@ button:disabled { opacity: 0.6; cursor: wait; }
 .house h3 { font-size: 1.1rem; color: var(--ivory); margin-bottom: 4px; }
 .drawer-note { color: var(--on-felt-muted); font-size: 0.88rem; margin: 0 0 12px; }
 .foot-note { margin-top: 26px; }
-.copyright { margin-top: 18px; font-size: 0.8rem; }
+.drawer-legal { margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--felt-line); font-size: 0.78rem; color: var(--on-felt-muted); }
+.drawer-legal p { margin: 0 0 4px; }
 
 /* ---------- one-screen layout on desktop ---------- */
 @media (min-width: 961px) and (min-height: 640px) {
@@ -402,7 +403,10 @@ a.box:hover .box-cta, a.box:focus-visible .box-cta { opacity: 1; transform: none
   background: linear-gradient(180deg, #6b4524, #4a2d15 60%, #2e1b0c);
   box-shadow: 0 14px 24px rgba(0, 0, 0, 0.5), inset 0 2px 0 rgba(255, 255, 255, 0.12);
 }
-.lib-foot { margin: clamp(18px, 3svh, 34px) 0 0; font-size: 0.85rem; color: var(--on-felt-muted); max-width: 80ch; }
+.site-foot { border-top: 1px solid var(--felt-line); padding: 22px max(3vw, 14px) 30px; text-align: center; color: var(--on-felt-muted); }
+.site-foot p { margin: 0 auto; max-width: 72ch; }
+.site-foot-note { font-size: 0.85rem; line-height: 1.55; }
+.site-foot-legal { margin-top: 12px !important; font-size: 0.78rem; opacity: 0.85; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; max-width: none !important; }
 @media (max-width: 960px) {
   .boxes { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
   .box { max-height: none; min-height: 0; }

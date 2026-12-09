@@ -29,5 +29,9 @@ new ResizeObserver(placePlanks).observe(shelf);
 placePlanks();
 
 // Footer privacy line when visits are counted.
-const foot = document.querySelector<HTMLElement>(".lib-foot.copyright");
-if (foot && privacyNote()) foot.textContent += ` ${privacyNote()}`;
+const legal = document.querySelector<HTMLElement>(".site-foot-legal");
+if (legal && privacyNote()) {
+  const note = document.createElement("span");
+  note.textContent = privacyNote();
+  legal.append(note);
+}

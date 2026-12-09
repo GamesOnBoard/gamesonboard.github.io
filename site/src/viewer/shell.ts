@@ -2,6 +2,8 @@ import { COPYRIGHT } from "../copyright";
 import { privacyNote } from "../analytics";
 /** The viewer's page markup, shared by every game page. */
 export function mountShell(title: string): void {
+  const privacy = privacyNote();
+  const legal = `<div class="drawer-legal"><p>${COPYRIGHT}</p>${privacy ? `<p>${privacy}</p>` : ""}</div>`;
   document.body.innerHTML = `
     <header class="top">
       <a class="brand" href="./index.html" title="Back to the game library"><span class="logo" aria-hidden="true"></span>OnBoard</a>
@@ -97,7 +99,7 @@ export function mountShell(title: string): void {
           <p class="drawer-note">Everything above is written in our own words. Ideas and facts come from these sources.</p>
           <ul id="guide-sources" class="source-list"></ul>
         </section>
-        <p class="drawer-note copyright">${COPYRIGHT} ${privacyNote()}</p>
+        ${legal}
       </div>
       <div class="drawer-body" id="pane-rules" role="tabpanel" aria-labelledby="tab-rules">
         <h2 id="rules-title" class="pane-title">The rules</h2>
@@ -113,7 +115,7 @@ export function mountShell(title: string): void {
           </div>
         </section>
         <p class="drawer-note foot-note">Rules are summarized in our own words. Win chances are the bots' own estimates and can be wrong. Every sentence is built from the game engine's facts.</p>
-        <p class="drawer-note copyright">${COPYRIGHT} ${privacyNote()}</p>
+        ${legal}
       </div>
     </aside>`;
   document.getElementById("title")!.textContent = title;
