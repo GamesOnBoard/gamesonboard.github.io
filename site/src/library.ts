@@ -79,10 +79,19 @@ function applySearch() {
   let shown = 0;
   for (const e of entries) {
     const ok = (filter === "all" || e.kinds.includes(filter)) && words.every((w) => e.text.includes(w));
+    const was = !e.li.hidden;
     e.li.hidden = !ok;
+    e.li.classList.remove("reveal");
+    if (ok && !was && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      void e.li.offsetWidth;
+      e.li.classList.add("reveal");
+    }
     if (ok) shown++;
   }
   boxes = entries.filter((e) => !e.li.hidden).map((e) => e.box);
+  // The placeholder counts the games the filter leaves; the count is also read out for screen readers.
+  const inFilter = entries.filter((e) => filter === "all" || e.kinds.includes(filter)).length;
+  input.placeholder = `Search ${inFilter} games`;
   const narrowed = words.length > 0 || filter !== "all";
   status.textContent = narrowed ? `${shown} of ${entries.length} games` : "";
   noMatch.hidden = shown > 0;
