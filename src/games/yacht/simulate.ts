@@ -1,9 +1,10 @@
+import { moveOf, playSeed, runTurns, steer, type BranchPlan } from "../../core/runner";
 import { mulberry32 } from "../../core/rng";
 import { attachReactions, type MoveText, type ReplayOf } from "../../core/packet";
 import type { GameResult } from "../../core/game";
 import type { BotLevel } from "../../bots/mcts";
 import { YACHT_LEVELS, yachtSearch, type YachtLevel } from "./bot";
-import { applyMove, gameResult, initialState, PLAYER_NAMES, rollDice, type YachtMove } from "./engine";
+import { applyMove, gameResult, initialState, PLAYER_NAMES, rollDice, type YachtMove, moveNotation, type YachtState } from "./engine";
 import { buildFactPacket, checkTextAgainstPacket, explainMove, type YachtPacket } from "./explain";
 import type { YachtOptions } from "./options";
 
@@ -22,39 +23,54 @@ export interface SimulateArgs {
   light: BotLevel;
   seed: number;
   onMove?: (ply: number) => void;
+  /** Play a what-if line: keep the recorded moves before the pick (seed must be the recorded game's). */
+  branch?: BranchPlan<YachtReplayMove>;
+  /** Each move once its text is final. */
+  onRecord?: (move: YachtReplayMove, index: number) => void;
 }
 
 export function simulateGame(args: SimulateArgs): YachtReplay {
   const { options, seed } = args;
-  const dice = mulberry32(seed);
-  const think = mulberry32(seed ^ 0x2545f491);
-  let state = initialState(options);
-  const played: Array<{ move: YachtMove; packet: YachtPacket }> = [];
+  const dice = mulberry32(playSeed(seed, args.branch));
+  const think = mulberry32(playSeed(seed, args.branch) ^ 0x2545f491);
+  const start = initialState(options);
   const lastWinPct = [50, 50];
   const seen = [false, false];
-  let result: GameResult | null = null;
-  while (!(result = gameResult(state))) {
-    const level = (state.toMove === 0 ? args.dark : args.light) as YachtLevel;
-    const search = yachtSearch(state, level, think);
-    const c = search.move;
-    const move: YachtMove = c.kind === "roll" ? { kind: "roll", keep: c.keep, result: rollDice(dice, 5 - c.keep.length) } : c;
-    const packet = buildFactPacket(state, move, search, lastWinPct[state.toMove]);
-    if (!seen[state.toMove]) {
-      packet.swing = 0;
-      seen[state.toMove] = true;
-    }
-    played.push({ move, packet });
-    lastWinPct[state.toMove] = packet.winPct;
-    state = applyMove(state, move);
-    args.onMove?.(state.ply);
-  }
-  // A turn opens with a roll: one move, but the bot rates the position, so it is the reply that shows a swing.
-  attachReactions(played.map((p) => p.packet), undefined, (p) => (p as YachtPacket).kind !== "roll" && p.legalMoveCount <= 1);
-  const moves = played.map(({ move, packet }) => {
-    const text = explainMove(packet);
-    const problems = [text.what, text.why, text.smart ?? ""].flatMap((t) => checkTextAgainstPacket(t, packet));
-    if (problems.length) throw new Error(`Explanation failed the fact check: ${problems.join("; ")}`);
-    return { move, packet, text };
+
+  const { moves, result } = runTurns<YachtState, YachtMove, YachtPacket, YachtReplayMove>({
+    state: start,
+    branch: args.branch,
+    over: (s) => gameResult(s),
+    apply: (s, m) => applyMove(s, m),
+    turn: (state, rec, pick) => {
+      const level = (state.toMove === 0 ? args.dark : args.light) as YachtLevel;
+      let move: YachtMove;
+      let packet: YachtPacket;
+      if (rec) {
+        move = rec.move;
+        packet = { ...rec.packet };
+      } else {
+        const search = steer(yachtSearch(state, level, think), pick, (m) => moveNotation(m, state.dice === null));
+        const c = search.move;
+        move = c.kind === "roll" ? { kind: "roll", keep: c.keep, result: rollDice(dice, 5 - c.keep.length) } : c;
+        packet = buildFactPacket(state, move, search, lastWinPct[state.toMove]);
+      }
+      if (!seen[state.toMove]) {
+        packet.swing = 0;
+        seen[state.toMove] = true;
+      }
+      lastWinPct[state.toMove] = packet.winPct;
+      return { move, packet, before: state };
+    },
+    react: (ps) => attachReactions(ps, undefined, (p) => (p as YachtPacket).kind !== "roll" && p.legalMoveCount <= 1),
+    record: (move, packet) => {
+      const text = explainMove(packet);
+      const problems = [text.what, text.why, text.smart ?? ""].flatMap((t) => checkTextAgainstPacket(t, packet));
+      if (problems.length) throw new Error(`Explanation failed the fact check: ${problems.join("; ")}`);
+      return { move, packet, text };
+    },
+    onPly: (s) => args.onMove?.(s.ply),
+    onMove: args.onRecord,
   });
   return {
     id: `${args.presetId}-${seed}`,

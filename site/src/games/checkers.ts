@@ -5,7 +5,6 @@ import { checkersAi } from "../../../src/games/checkers/ai";
 import { PRESETS, SWITCHES, type CheckersOptions } from "../../../src/games/checkers/options";
 import { checkersRules } from "../../../src/games/checkers/rules-text";
 import type { Replay } from "../../../src/games/checkers/simulate";
-import { branchSeed } from "../../../src/core/branch";
 import type { GameAdapter } from "../viewer/types";
 
 function addCoord(cell: HTMLElement, text: string, kind: string) {
@@ -20,7 +19,6 @@ export const checkers: GameAdapter<CheckersOptions, CheckersState, Replay> = {
   title: "Checkers",
   guide: checkersGuide,
   ai: checkersAi,
-  whatIf: { seed: branchSeed },
   playerNames: PLAYER_NAMES,
   presets: PRESETS,
   presetLabels: { english: "English", international: "International", casual: "Casual" },

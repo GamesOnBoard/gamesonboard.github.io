@@ -66,12 +66,6 @@ export interface GameAdapter<O, S, R extends ViewerReplay<O>> {
   makeWorker(): Worker;
   /** Strategy guide shown in the drawer's Strategy tab. */
   guide?: StrategyGuide;
-  /**
-   * What-if lines: the game's worker also takes
-   * { type: "branch", replay, at, notation, seed } and answers with
-   * { type: "move", move, index } for each move, then { type: "done", replay }.
-   */
-  whatIf?: { seed(replayId: string, at: number, notation: string): number };
   /** Opt-in live AI commentary written in the visitor's browser (beta). */
   ai?: AiCommentary<R["moves"][number]["packet"]>;
 }

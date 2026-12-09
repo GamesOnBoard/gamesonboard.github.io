@@ -1,17 +1,9 @@
+import { moveOf, playSeed, runTurns, steer, type BranchPlan } from "../../core/runner";
 import { lookaheadSearch, type LookaheadLevel } from "../../bots/lookahead";
 import { mulberry32 } from "../../core/rng";
 import { attachReactions, type MoveText, type ReplayOf } from "../../core/packet";
 import type { GameResult } from "../../core/game";
-import {
-  applyMove,
-  backgammonEngine,
-  initialState,
-  openingRoll,
-  PLAYER_NAMES,
-  rollDice,
-  type BackgammonMove,
-  type BackgammonStep,
-} from "./engine";
+import { applyMove, backgammonEngine, initialState, openingRoll, PLAYER_NAMES, rollDice, type BackgammonMove, type BackgammonStep, moveNotation, type BackgammonState } from "./engine";
 import { buildFactPacket, checkTextAgainstPacket, explainMove, type BackgammonPacket } from "./explain";
 import type { BackgammonOptions } from "./options";
 
@@ -42,6 +34,10 @@ export interface SimulateArgs {
   light: LookaheadLevel;
   seed: number;
   onMove?: (ply: number) => void;
+  /** Play a what-if line: keep the recorded moves before the pick (seed must be the recorded game's). */
+  branch?: BranchPlan<BackgammonReplayMove>;
+  /** Each move once its text is final. */
+  onRecord?: (move: BackgammonReplayMove, index: number) => void;
 }
 
 /** Play one bot-vs-bot game and record every turn with its explanation. */
@@ -49,28 +45,43 @@ export function simulateGame(args: SimulateArgs): BackgammonReplay {
   const { options, seed } = args;
   // Separate dice and bot streams, so bot strength never changes the dice.
   const dice = mulberry32(seed);
-  const think = mulberry32(seed ^ 0x5bd1e995);
+  const think = mulberry32(playSeed(seed, args.branch) ^ 0x5bd1e995);
   const opening = openingRoll(dice);
-  let state = initialState(options, opening.first, opening.dice);
-  const played: Array<{ move: BackgammonMove; packet: BackgammonPacket }> = [];
+  const start = initialState(options, opening.first, opening.dice);
+  // A what-if line keeps the recorded opening but rolls its own dice after the pick.
+  const rolls = args.branch ? mulberry32(args.branch.seed) : dice;
   const lastWinPct = [50, 50];
-  let result: GameResult | null = null;
-  while (!(result = backgammonEngine.result(state))) {
-    if (!state.dice) state = { ...state, dice: rollDice(dice) };
-    const level = state.toMove === 0 ? args.dark : args.light;
-    const search = lookaheadSearch(backgammonEngine, state, level, think);
-    const packet = buildFactPacket(state, search.move, search, lastWinPct[state.toMove]);
-    played.push({ move: search.move, packet });
-    lastWinPct[state.toMove] = packet.winPct;
-    state = applyMove(state, search.move);
-    args.onMove?.(state.ply);
-  }
-  attachReactions(played.map((p) => p.packet));
-  const moves = played.map(({ move, packet }) => {
-    const text = explainMove(packet);
-    const problems = [text.what, text.why, text.smart ?? ""].flatMap((t) => checkTextAgainstPacket(t, packet));
-    if (problems.length) throw new Error(`Explanation failed the fact check: ${problems.join("; ")}`);
-    return { dice: move.dice, steps: move.steps, packet, text };
+
+  const { moves, result } = runTurns<BackgammonState, BackgammonMove, BackgammonPacket, BackgammonReplayMove>({
+    state: start,
+    branch: args.branch,
+    over: (s) => backgammonEngine.result(s),
+    apply: (s, m) => applyMove(s, m),
+    turn: (state, rec, pick) => {
+      if (!state.dice) state = { ...state, dice: (rec ?? pick?.original)?.dice ?? rollDice(rolls) };
+      const level = state.toMove === 0 ? args.dark : args.light;
+      let move: BackgammonMove;
+      let packet: BackgammonPacket;
+      if (rec) {
+        move = moveOf<BackgammonMove>(rec);
+        packet = { ...rec.packet };
+      } else {
+        const search = steer(lookaheadSearch(backgammonEngine, state, level, think), pick, (m) => moveNotation(m));
+        move = search.move;
+        packet = buildFactPacket(state, move, search, lastWinPct[state.toMove]);
+      }
+      lastWinPct[state.toMove] = packet.winPct;
+      return { move, packet, before: state };
+    },
+    react: (ps) => attachReactions(ps),
+    record: (move, packet) => {
+      const text = explainMove(packet);
+      const problems = [text.what, text.why, text.smart ?? ""].flatMap((t) => checkTextAgainstPacket(t, packet));
+      if (problems.length) throw new Error(`Explanation failed the fact check: ${problems.join("; ")}`);
+      return { dice: move.dice, steps: move.steps, packet, text };
+    },
+    onPly: (s) => args.onMove?.(s.ply),
+    onMove: args.onRecord,
   });
   return {
     id: `${args.presetId}-${seed}`,

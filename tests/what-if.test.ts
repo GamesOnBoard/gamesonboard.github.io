@@ -1,13 +1,16 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { branchId, branchSeed, decisionFor } from "../src/core/branch";
-import { simulateBranch, simulateGame, type Replay } from "../src/games/checkers/simulate";
+import { simulateGame, type Replay } from "../src/games/checkers/simulate";
+import { playLine } from "../src/core/runner";
 import { BOT_LEVELS } from "../src/bots/mcts";
 import { PRESETS } from "../src/games/checkers/options";
 import { formatTries, parseDeepLink, parseTries } from "../site/src/viewer/links";
 
 const fast = { ...BOT_LEVELS.beginner, iterations: 30 };
 const english = PRESETS.find((p) => p.id === "english")!.options;
+const simulateBranch = (a: { replay: Replay; at: number; notation: string; seed: number; onMove?: (m: Replay["moves"][number], i: number) => void }) =>
+  playLine(simulateGame, a.replay, a.at, a.notation, a.seed, a.onMove);
 const game = (): Replay => simulateGame({ presetId: "english", options: english, dark: fast, light: fast, seed: 7 });
 
 describe("what-if lines", () => {

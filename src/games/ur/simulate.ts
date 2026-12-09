@@ -1,9 +1,10 @@
+import { moveOf, playSeed, runTurns, steer, type BranchPlan } from "../../core/runner";
 import { mulberry32 } from "../../core/rng";
 import { attachReactions, type MoveText, type ReplayOf } from "../../core/packet";
 import type { GameResult } from "../../core/game";
 import type { BotLevel } from "../../bots/mcts";
 import { UR_LEVELS, urSearch, type UrLevel } from "./bot";
-import { applyMove, gameResult, initialState, PLAYER_NAMES, rollDice } from "./engine";
+import { applyMove, gameResult, initialState, PLAYER_NAMES, rollDice, moveNotation, type UrState, type UrMove } from "./engine";
 import { buildFactPacket, checkTextAgainstPacket, explainMove, type UrPacket } from "./explain";
 import type { UrOptions } from "./options";
 
@@ -23,37 +24,55 @@ export interface SimulateArgs {
   light: BotLevel;
   seed: number;
   onMove?: (ply: number) => void;
+  /** Play a what-if line: keep the recorded moves before the pick (seed must be the recorded game's). */
+  branch?: BranchPlan<UrReplayMove>;
+  /** Each move once its text is final. */
+  onRecord?: (move: UrReplayMove, index: number) => void;
 }
 
 export function simulateGame(args: SimulateArgs): UrReplay {
   const { options, seed } = args;
-  const dice = mulberry32(seed);
-  const think = mulberry32(seed ^ 0x2545f491);
-  let state = initialState(options);
-  const played: Array<{ roll: number; from: number; packet: UrPacket }> = [];
+  const dice = mulberry32(playSeed(seed, args.branch));
+  const think = mulberry32(playSeed(seed, args.branch) ^ 0x2545f491);
+  const start = initialState(options);
   const lastWinPct = [50, 50];
   const seen = [false, false];
-  let result: GameResult | null = null;
-  while (!(result = gameResult(state))) {
-    state = { ...state, roll: rollDice(dice) };
-    const level = (state.toMove === 0 ? args.dark : args.light) as UrLevel;
-    const search = urSearch(state, level, think);
-    const packet = buildFactPacket(state, search.move, search, lastWinPct[state.toMove]);
-    if (!seen[state.toMove]) {
-      packet.swing = 0;
-      seen[state.toMove] = true;
-    }
-    played.push({ roll: search.move.roll, from: search.move.from, packet });
-    lastWinPct[state.toMove] = packet.winPct;
-    state = applyMove(state, search.move);
-    args.onMove?.(state.ply);
-  }
-  attachReactions(played.map((p) => p.packet));
-  const moves = played.map(({ roll, from, packet }) => {
-    const text = explainMove(packet);
-    const problems = [text.what, text.why, text.smart ?? ""].flatMap((t) => checkTextAgainstPacket(t, packet));
-    if (problems.length) throw new Error(`Explanation failed the fact check: ${problems.join("; ")}`);
-    return { roll, from, packet, text };
+
+  const { moves, result } = runTurns<UrState, UrMove, UrPacket, UrReplayMove>({
+    state: start,
+    branch: args.branch,
+    over: (s) => gameResult(s),
+    apply: (s, m) => applyMove(s, m),
+    turn: (state, rec, pick) => {
+      state = { ...state, roll: (rec ?? pick?.original)?.roll ?? rollDice(dice) };
+      const level = (state.toMove === 0 ? args.dark : args.light) as UrLevel;
+      let move: UrMove;
+      let packet: UrPacket;
+      if (rec) {
+        move = moveOf<UrMove>(rec);
+        packet = { ...rec.packet };
+      } else {
+        const search = steer(urSearch(state, level, think), pick, (m) => moveNotation(m, state));
+        move = search.move;
+        packet = buildFactPacket(state, move, search, lastWinPct[state.toMove]);
+      }
+      if (!seen[state.toMove]) {
+        packet.swing = 0;
+        seen[state.toMove] = true;
+      }
+      lastWinPct[state.toMove] = packet.winPct;
+      return { move, packet, before: state };
+    },
+    react: (ps) => attachReactions(ps),
+    record: (move, packet) => {
+      const { roll, from } = move;
+      const text = explainMove(packet);
+      const problems = [text.what, text.why, text.smart ?? ""].flatMap((t) => checkTextAgainstPacket(t, packet));
+      if (problems.length) throw new Error(`Explanation failed the fact check: ${problems.join("; ")}`);
+      return { roll, from, packet, text };
+    },
+    onPly: (s) => args.onMove?.(s.ply),
+    onMove: args.onRecord,
   });
   return {
     id: `${args.presetId}-${seed}`,

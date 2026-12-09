@@ -2,7 +2,7 @@ import { botSvg, type Mood } from "../bots";
 import { mountShell } from "./shell";
 import { track } from "../analytics";
 import { formatTries, keyButtonLabel, nextKeyStep, parseDeepLink, plural, sideWins } from "./links";
-import { branchId, decisionFor } from "../../../src/core/branch";
+import { branchId, branchSeed, decisionFor } from "../../../src/core/branch";
 import type { GameAdapter, ViewerReplay } from "./types";
 import { sectionForTag, SOURCE_USE_LABEL, type GuideSection } from "../../../src/core/guide";
 import { mountAiCommentary, type AiCard, type AiMove } from "../ai/commentary-ui";
@@ -312,8 +312,7 @@ function branchSource(at: number): Replay | null {
  */
 function startWhatIf(at: number, notation: string, autoplay: boolean): Promise<boolean> {
   const from = branchSource(at);
-  const wf = game.whatIf;
-  if (!from || !wf) return Promise.resolve(false);
+  if (!from) return Promise.resolve(false);
   const p = from.moves[at]?.packet;
   if (!p || p.legalMoveCount < 2 || !p.candidates.some((c) => c.notation === notation)) return Promise.resolve(false);
   const prev = view.line;
@@ -391,7 +390,7 @@ function startWhatIf(at: number, notation: string, autoplay: boolean): Promise<b
       $("game-meta").textContent = "Something went wrong while the bots played this line.";
       resolve(false);
     };
-    worker.postMessage({ type: "branch", replay: from, at, notation, seed: wf.seed(from.id, at, notation) });
+    worker.postMessage({ type: "branch", replay: from, at, notation, seed: branchSeed(from.id, at, notation) });
   });
 }
 
@@ -596,8 +595,8 @@ function renderBubble(animate: boolean) {
 /** The moves the bot considered; with what-if lines, each one can be played out. */
 function renderOptions(r: Replay, at: number, box: HTMLElement) {
   const p = r.moves[at].packet;
-  const canTry = Boolean(game.whatIf) && p.legalMoveCount > 1 && p.candidates.length > 1;
-  if (!canTry && p.keyMoment && game.whatIf) {
+  const canTry = p.legalMoveCount > 1 && p.candidates.length > 1;
+  if (!canTry && p.keyMoment) {
     // A forced move: the real decision came earlier.
     const j = decisionFor(r.moves, at);
     if (j !== null) {
