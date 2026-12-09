@@ -1,4 +1,5 @@
 import type { SearchResult } from "../../bots/mcts";
+import { insightText } from "../../core/insight";
 import { list, smartLines, type BasePacket, type MoveText, type StrategyTag } from "../../core/packet";
 import type { HeartsCandidate } from "./bot";
 import {
@@ -48,6 +49,37 @@ export interface HeartsPacket extends BasePacket {
   expected: number | null;
   nextExpected: { card: string; points: number } | null;
   scores: number[];
+  /** What the move changed (see insightFacts). */
+  insight?: HeartsInsight;
+}
+
+export interface HeartsInsight {
+  /** Penalty points each seat has taken so far this hand, after a trick ends mid-hand. */
+  taken: number[];
+  /** The Q♠ has not been taken yet. */
+  queenOut: boolean;
+}
+
+/** Engine facts after a trick ends mid-hand: points taken so far, and whether the Q♠ is still out. */
+export function insightFacts(before: HeartsState, move: HeartsMove): { insight?: HeartsInsight } {
+  if (move.kind !== "play" || before.trick.length !== 3) return {};
+  const after = applyMove(before, move);
+  if (after.hand !== before.hand || after.toMove < 0) return {};
+  const taken = after.taken.map((cs) => cs.reduce((a, c) => a + cardPoints(c), 0));
+  return { insight: { taken, queenOut: !after.taken.some((cs) => cs.includes(QS)) } };
+}
+
+/** Layer 1b: the hand's points so far after a scoring trick, and a moon in the making. */
+function insightLine(p: HeartsPacket): string | null {
+  const ins = p.insight;
+  if (!ins || !p.trick || !p.trick.points) return null;
+  const parts: string[] = [];
+  const total = ins.taken.reduce((a, b) => a + b, 0);
+  const out = 26 - total;
+  parts.push(`Points this hand so far: ${PLAYER_NAMES.map((n, i) => `${n} ${ins.taken[i]}`).join(", ")}; ${out} still to come${ins.queenOut ? ", the Q♠ among them" : ""}.`);
+  const holders = ins.taken.map((x, i) => (x > 0 ? i : -1)).filter((i) => i >= 0);
+  if (holders.length === 1 && total >= 10 && out > 0) parts.push(`${PLAYER_NAMES[holders[0]]} has every point so far; taking all the rest would shoot the moon.`);
+  return insightText(parts);
 }
 
 const T = 9;
@@ -153,6 +185,7 @@ export function buildFactPacket(
     handEnd,
     expected: legal.length > 1 ? Math.round(mine.expected[seat]) : null,
     nextExpected: legal.length > 1 && next ? { card: cardName((next.move as { card: number }).card), points: Math.round(next.expected[seat]) } : null,
+    ...insightFacts(before, move)
   };
 }
 
@@ -188,7 +221,7 @@ export function explainMove(p: HeartsPacket): MoveText {
   if (p.expected !== null && p.nextExpected && p.nextExpected.points !== p.expected) {
     smart.push(`${who}'s bot expects to take about ${pts(p.expected)} for the rest of this hand with this card, against ${pts(p.nextExpected.points)} with the ${p.nextExpected.card}.`);
   }
-  return { what, why: why.join(" "), smart: smart.length ? smart.join(" ") : null };
+  return { what, insight: insightLine(p), why: why.join(" "), smart: smart.length ? smart.join(" ") : null };
 }
 
 export function checkTextAgainstPacket(text: string, p: HeartsPacket): string[] {

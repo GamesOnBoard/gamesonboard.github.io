@@ -1,4 +1,5 @@
 import type { SearchResult } from "../../bots/mcts";
+import { insightText } from "../../core/insight";
 import { basePacketNumbers, checkNumbers, list, smartLines, type BasePacket, type MoveText, type StrategyTag } from "../../core/packet";
 import {
   applyMove,
@@ -40,6 +41,39 @@ export interface DominoPacket extends BasePacket {
   handEnd: { winner: number | null; points: number; blocked: boolean; pips: number[] } | null;
   scores: number[];
   matchOver: boolean;
+  /** What the move changed (see insightFacts). */
+  insight?: DominoInsight;
+}
+
+export interface DominoInsight {
+  /** For each open end after the move: its number, and how many tiles with that number are not on the line yet. */
+  ends: Array<{ n: number; out: number }>;
+}
+
+/** Engine facts: how many tiles that match each open end are still unplayed (public: 7 per number, minus the line). */
+export function insightFacts(before: DominoState, move: DominoMove): { insight?: DominoInsight } {
+  if (move.kind !== "play") return {};
+  const after = applyMove(before, move);
+  const e = ends(after);
+  if (!e || after.hand !== before.hand) return {};
+  const onLine = new Set(after.line.map((x) => x.tile));
+  const out = (n: number) => TILES.filter(([a, b], t) => (a === n || b === n) && !onLine.has(t)).length;
+  const nums = e[0] === e[1] ? [e[0]] : [e[0], e[1]];
+  return { insight: { ends: nums.map((n) => ({ n, out: out(n) })) } };
+}
+
+const NUMW = ["no", "one", "two", "three", "four", "five", "six", "seven"];
+
+/** Layer 1b: how many tiles can still match each open end. */
+function insightLine(p: DominoPacket): string | null {
+  const ins = p.insight;
+  if (!ins || p.handEnd) return null;
+  const dead = ins.ends.filter((x) => x.out === 0);
+  const live = ins.ends.filter((x) => x.out > 0 && x.out <= 2);
+  const parts: string[] = [];
+  if (dead.length) parts.push(`Every ${list(dead.map((x) => String(x.n)))} is already on the line, so ${dead.length === 1 ? "that end is" : "those ends are"} closed for good.`);
+  for (const x of live) parts.push(`Only ${NUMW[x.out]} tile${x.out === 1 ? "" : "s"} with a ${x.n} ${x.out === 1 ? "is" : "are"} still unplayed, so the ${x.n} end is close to closing.`);
+  return insightText(parts);
 }
 
 export function buildFactPacket(before: DominoState, move: DominoMove, search: SearchResult<DominoMove>, prevMoverWinPct: number): DominoPacket {
@@ -83,6 +117,7 @@ export function buildFactPacket(before: DominoState, move: DominoMove, search: S
     handEnd: lh ? { winner: lh.winner, points: lh.points, blocked: lh.blocked, pips: lh.pips } : null,
     scores: after.scores.slice(),
     matchOver: after.scores.some((x) => x >= target(before.options)),
+    ...insightFacts(before, move)
   };
 }
 
@@ -110,7 +145,7 @@ export function explainMove(p: DominoPacket): MoveText {
   if (p.handEnd && !p.handEnd.blocked && p.handEnd.winner !== null) why.push("Going out scores the pips left in the opponent's hand.");
   const smart = smartLines(p, PLAYER_NAMES);
   if (p.foeStuck && !p.handEnd) smart.push(`${foe} holds no tile that fits these ends.`);
-  return { what, why: why.join(" "), smart: smart.length ? smart.join(" ") : null };
+  return { what, insight: insightLine(p), why: why.join(" "), smart: smart.length ? smart.join(" ") : null };
 }
 
 export function checkTextAgainstPacket(text: string, p: DominoPacket): string[] {
