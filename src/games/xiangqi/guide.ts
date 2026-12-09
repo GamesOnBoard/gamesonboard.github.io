@@ -25,7 +25,7 @@ export const xiangqiGuide: StrategyGuide = {
         "Cannons are better early, when there are many screens to jump over. Horses get better late, when the board is open and they are no longer blocked.",
         "Do not leave a piece where it can be taken for free. Before each move, ask which enemy pieces can reach the square you are going to.",
       ],
-      tags: ["Capture", "Exposed"],
+      tags: ["Capture", "Exposed", "Defend"],
     },
     {
       id: "tactics",
@@ -48,7 +48,7 @@ export const xiangqiGuide: StrategyGuide = {
         "Move a defender only when it closes a real gap, not as a waiting move.",
         "The middle file is the most dangerous line into the palace. Keep it blocked when the enemy has a cannon or chariot on it.",
       ],
-      tags: ["Guard the palace", "Checkmate"],
+      tags: ["Guard the palace", "Checkmate", "Threaten mate", "Stop a mate"],
     },
     {
       id: "soldiers",

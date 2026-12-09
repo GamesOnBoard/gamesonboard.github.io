@@ -62,7 +62,7 @@ export function simulateGame(args: SimulateArgs): HeartsReplay {
     react: (ps) => attachReactions(ps, 10),
     record: (move, packet) => {
       const text = explainMove(packet);
-      const problems = [text.what, text.why, text.smart ?? ""].flatMap((t) => checkTextAgainstPacket(t, packet));
+      const problems = [text.what, text.insight ?? "", text.why, text.smart ?? ""].flatMap((t) => checkTextAgainstPacket(t, packet));
       if (problems.length) throw new Error(`Explanation failed the fact check: ${problems.join("; ")}`);
       return { move, packet, text };
     },

@@ -547,6 +547,7 @@ function renderBubble(animate: boolean) {
     $("bubble-who").textContent = r ? `${r.players[mover].bot.name} · ${PLAYER_NAMES[mover]}` : "";
     $("what").textContent = r ? start.what : "No game loaded. Open House rules to start one.";
     $("why").textContent = start.why;
+    $("insight").textContent = "";
     for (const id of start.ruleIds) addRule(id);
     $("smart").textContent = "";
     $("guide-links").innerHTML = "";
@@ -573,6 +574,7 @@ function renderBubble(animate: boolean) {
     }
     aiCard.show(aiMove(r, view.step), ahead, suffix);
   }
+  $("insight").textContent = m.text.insight ?? "";
   $("bubble-key").hidden = !p.keyMoment;
   $("why").textContent = m.text.why;
   for (const id of p.ruleIds) addRule(id);

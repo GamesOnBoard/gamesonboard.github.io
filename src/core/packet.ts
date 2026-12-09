@@ -1,5 +1,6 @@
 import type { GameResult } from "./game";
 import type { BotLevel } from "../bots/mcts";
+import { possessive, standingLine } from "./insight";
 
 /**
  * Fields every game's fact packet shares, so the viewer and key-moment logic
@@ -30,6 +31,8 @@ export interface BasePacket {
 export interface MoveText {
   /** Layer 1, always shown: one sentence on what happened. */
   what: string;
+  /** Layer 1b, shown under the headline: what the move changes, from engine facts (threats, material, standing). */
+  insight?: string | null;
   /** Layer 2, on tap: why the move is allowed. */
   why: string;
   /** Layer 3: why it is a good (or bad) choice. */
@@ -110,8 +113,10 @@ export function smartLines(p: BasePacket, names: readonly string[], dice = false
   if (p.keyMoment && p.reaction) {
     const dir = p.reaction.swing < 0 ? "down" : "up";
     parts.push(
-      `Key moment: after this move${dice ? " and the next roll" : ""}, ${names[p.reaction.player]}'s bot rates its chance to win at ${p.reaction.winPct}%, ${dir} ${Math.abs(p.reaction.swing)} points from before.`,
+      `Key moment: after this move${dice ? " and the next roll" : ""}, ${possessive(names[p.reaction.player])} bot rates its chance to win at ${p.reaction.winPct}%, ${dir} ${Math.abs(p.reaction.swing)} points from before.`,
     );
+    const standing = standingLine(p, names);
+    if (standing) parts.push(standing);
   }
   const alt = p.legalMoveCount > 1 ? p.candidates.find((c) => c.notation !== p.notation) : undefined;
   if (alt) parts.push(`The bot rated this move at ${p.winPct}% to win, against ${alt.winRate}% for its next choice, ${alt.notation}.`);

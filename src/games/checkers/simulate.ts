@@ -12,7 +12,7 @@ import {
   type CheckersMove,
   type CheckersState,
 } from "./engine";
-import { attachReactions, buildFactPacket, checkTextAgainstPacket, explainMove, type FactPacket, type MoveText } from "./explain";
+import { attachReactions, buildFactPacket, checkTextAgainstPacket, explainMove, insightFacts, type FactPacket, type MoveText } from "./explain";
 import type { CheckersOptions } from "./options";
 
 export interface ReplayMove {
@@ -77,9 +77,10 @@ export function simulateGame(args: SimulateArgs): Replay {
       return { move, packet };
     },
     react: (ps) => attachReactions(ps),
+    enrich: (s, m) => insightFacts(s, m),
     record: (move, packet) => {
       const text = explainMove(packet);
-      const problems = [text.what, text.why, text.smart ?? ""].flatMap((t) => checkTextAgainstPacket(t, packet));
+      const problems = [text.what, text.insight ?? "", text.why, text.smart ?? ""].flatMap((t) => checkTextAgainstPacket(t, packet));
       if (problems.length) throw new Error(`Explanation failed the fact check: ${problems.join("; ")}`);
       return { from: move.from, path: move.path, captures: move.captures, promotes: move.promotes, packet, text };
     },
