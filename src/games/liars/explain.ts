@@ -1,4 +1,5 @@
 import { basePacketNumbers, checkNumbers, smartLines, type BasePacket, type MoveText, type StrategyTag } from "../../core/packet";
+import { insightText } from "../../core/insight";
 import { ownCount, type LiarsSearch } from "./bot";
 import { bidText, challengeLoser, countFor, moveNotation, moveRuleIds, numWord, PLAYER_NAMES, type LiarsMove, type LiarsState } from "./engine";
 
@@ -58,6 +59,22 @@ export function buildFactPacket(before: LiarsState, move: LiarsMove, search: Lia
   };
 }
 
+/** Layer 1b: what a bid asks of the hidden cup, and the dice count after a challenge. */
+function insightLine(p: LiarsPacket): string | null {
+  const who = PLAYER_NAMES[p.player];
+  const foe = PLAYER_NAMES[1 - p.player];
+  if (p.kind === "bid" && p.bid) {
+    const need = p.bid.q - p.own;
+    const hidden = p.diceLeft[1 - p.player];
+    const face = `${p.bid.f}${p.own === 1 ? "" : "s"}`;
+    const holds = p.own === 0 ? `${who} holds no ${p.bid.f}s${p.wild && p.bid.f !== 1 ? " or ones" : ""}` : `${who} holds ${numWord(p.own)} ${face}${p.wild && p.bid.f !== 1 ? " counting ones" : ""}`;
+    if (need <= 0) return `${holds}, so the bid is already true from ${who}'s own cup.`;
+    return `${holds}, so the bid needs ${numWord(need)} more among ${foe}'s ${numWord(hidden)} hidden ${hidden === 1 ? "die" : "dice"}.`;
+  }
+  if (p.loser !== null) return insightText([`Dice left: ${who} ${p.diceLeft[p.player]}, ${foe} ${p.diceLeft[1 - p.player]}.`]);
+  return null;
+}
+
 export function explainMove(p: LiarsPacket): MoveText {
   const who = PLAYER_NAMES[p.player];
   const foe = PLAYER_NAMES[1 - p.player];
@@ -75,7 +92,7 @@ export function explainMove(p: LiarsPacket): MoveText {
   if (p.wild) why.push("Ones are wild: a 1 counts as whatever number is bid.");
   const smart = smartLines(p, PLAYER_NAMES);
   if (p.standingTrue !== null && p.kind !== "bid") smart.unshift(`From its own cup, ${who}'s bot gave the bid a ${p.standingTrue}% chance of being true.`);
-  return { what, why: why.join(" "), smart: smart.length ? smart.join(" ") : null };
+  return { what, insight: insightLine(p), why: why.join(" "), smart: smart.length ? smart.join(" ") : null };
 }
 
 export function checkTextAgainstPacket(text: string, p: LiarsPacket): string[] {

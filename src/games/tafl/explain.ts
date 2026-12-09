@@ -1,5 +1,6 @@
 import type { PlayerId } from "../../core/game";
 import type { SearchResult } from "../../bots/mcts";
+import { insightText, possessive } from "../../core/insight";
 import { basePacketNumbers, checkNumbers, list, smartLines, type BasePacket, type MoveText, type StrategyTag } from "../../core/packet";
 import {
   applyMove,
@@ -39,6 +40,42 @@ export interface TaflPacket extends BasePacket {
   /** The moved attacker now sits next to a corner, guarding it (corner-escape games). */
   guardsCorner: boolean;
   piecesLeft: number[];
+  /** What the move changed (see insightFacts). */
+  insight?: TaflInsight;
+}
+
+export interface TaflInsight {
+  /** Mover's pieces the other side could capture before this move and no longer can (the moved piece counts if it is safe now). */
+  saved: string[];
+  /** Mover's pieces (other than the moved one) the other side can capture now and could not before. */
+  opened: string[];
+}
+
+/** Engine facts: own pieces this move takes out of danger, or newly leaves open. */
+export function insightFacts(before: TaflState, move: TaflMove): { insight: TaflInsight } {
+  const p = before.toMove;
+  const foe = (1 - p) as PlayerId;
+  const after = applyMove(before, move);
+  const name = (c: number) => cellName(before.n, c);
+  const over = kingAt(after) < 0 || (before.cells[move.from] === KING && isEscape(before.options, before.n, move.to));
+  const was = captureMap({ ...before, toMove: foe });
+  const now = over ? new Map<number, number[]>() : captureMap(after);
+  const saved = [...was.keys()].filter((c) => c !== move.from && after.cells[c] === before.cells[c] && !now.has(c)).map(name);
+  if (was.has(move.from) && !now.has(move.to)) saved.unshift(name(move.from));
+  const opened = [...now.keys()].filter((c) => c !== move.to && after.cells[c] === before.cells[c] && !was.has(c)).map(name);
+  return { insight: { saved, opened } };
+}
+
+/** Layer 1b: pieces saved or left open, and the count after a capture. */
+function insightLine(p: TaflPacket): string | null {
+  const ins = p.insight;
+  if (!ins || p.kingTaken || p.escaped) return null;
+  const foe = PLAYER_NAMES[1 - p.player];
+  const parts: string[] = [];
+  if (p.captured.length) parts.push(`Pieces left: ${p.piecesLeft[0]} attackers, and ${p.piecesLeft[1]} defenders besides the king.`);
+  if (ins.opened.length) parts.push(`It leaves ${ins.opened.length === 1 ? `the piece on ${ins.opened[0]}` : `the pieces on ${list(ins.opened)}`} open to capture.`);
+  else if (ins.saved.length) parts.push(ins.saved.length === 1 && ins.saved[0] === p.from ? "It moves the piece out of danger." : `It ends the ${possessive(foe.toLowerCase())} threat to ${ins.saved.length === 1 ? `the piece on ${ins.saved[0]}` : `the pieces on ${list(ins.saved)}`}.`);
+  return insightText(parts);
 }
 
 /** Squares from which `side` could capture the piece on `target` next move, and pieces `side` could capture. */
@@ -110,6 +147,7 @@ export function buildFactPacket(before: TaflState, move: TaflMove, search: Searc
     threatens: threatens.map(name),
     guardsCorner,
     piecesLeft: [after.cells.filter((v) => v === 1).length, after.cells.filter((v) => v === 2).length],
+    ...insightFacts(before, move)
   };
 }
 
@@ -127,12 +165,12 @@ export function explainMove(p: TaflPacket): MoveText {
   if (p.escaped) why.push("The defenders win as soon as the king reaches an escape square.");
   if (p.legalMoveCount === 1) why.push(`This was the ${who.toLowerCase()}' only legal move.`);
   const smart = smartLines(p, PLAYER_NAMES);
-  return { what, why: why.join(" "), smart: smart.length ? smart.join(" ") : null };
+  return { what, insight: insightLine(p), why: why.join(" "), smart: smart.length ? smart.join(" ") : null };
 }
 
 export function checkTextAgainstPacket(text: string, p: TaflPacket): string[] {
   const problems = checkNumbers(text, basePacketNumbers(p));
-  const allowed = new Set<string>([p.from, p.to, ...p.captured, ...p.routes, ...p.shut, ...p.exposedTo, ...p.threatens, ...p.candidates.flatMap((c) => c.notation.split("-"))]);
+  const allowed = new Set<string>([p.from, p.to, ...p.captured, ...p.routes, ...p.shut, ...p.exposedTo, ...p.threatens, ...(p.insight ? [...p.insight.saved, ...p.insight.opened] : []), ...p.candidates.flatMap((c) => c.notation.split("-"))]);
   for (const sq of text.match(/\b[a-i][1-9]\b/g) ?? []) if (!allowed.has(sq)) problems.push(`square ${sq} is not in the facts`);
   return problems;
 }

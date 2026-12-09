@@ -4,7 +4,7 @@ import { attachReactions, type MoveText, type ReplayOf } from "../../core/packet
 import type { GameResult } from "../../core/game";
 import { LUDO_LEVELS, ludoSearch, type LudoLevel } from "./bot";
 import { applyMove, gameResult, initialState, PLAYER_NAMES, rollDie, seatsOf, moveNotation, type LudoState, type LudoMove } from "./engine";
-import { buildFactPacket, checkTextAgainstPacket, explainMove, type LudoPacket } from "./explain";
+import { buildFactPacket, checkTextAgainstPacket, explainMove, insightFacts, type LudoPacket } from "./explain";
 import type { LudoOptions } from "./options";
 
 export interface LudoReplayMove {
@@ -60,6 +60,7 @@ export function simulateGame(args: SimulateArgs): LudoReplay {
       return { move, packet, before: state };
     },
     react: (ps) => attachReactions(ps, 8),
+    enrich: (s, m) => insightFacts(s, m),
     record: (move, packet) => {
       const { die, token } = move;
       const text = explainMove(packet);

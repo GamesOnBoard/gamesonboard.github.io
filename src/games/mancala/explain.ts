@@ -1,5 +1,6 @@
 import type { PlayerId } from "../../core/game";
 import type { SearchResult } from "../../bots/mcts";
+import { insightText } from "../../core/insight";
 import { basePacketNumbers, checkNumbers, list, smartLines, type BasePacket, type MoveText, type StrategyTag } from "../../core/packet";
 import {
   applyMove,
@@ -9,6 +10,7 @@ import {
   opposite,
   ownerOf,
   pitName,
+  totalSeeds,
   pitsOf,
   playablePits,
   PLAYER_NAMES,
@@ -36,6 +38,41 @@ export interface MancalaPacket extends BasePacket {
   storeShots: string[];
   /** Kalah: opponent's pits that could capture next turn, and how many seeds. */
   foeCaptures: Array<{ pit: string; seeds: number }>;
+  /** What the move changed (see insightFacts). */
+  insight?: MancalaInsight;
+}
+
+export interface MancalaInsight {
+  /** The opponent's best capture before the move (as if it were their turn), if this move took it away. */
+  stopped: { pit: string; seeds: number } | null;
+  /** Seeds a store needs to hold to win outright: more than half of all seeds. */
+  winAt: number;
+}
+
+/** Engine facts: a capture the move took away, and the winning line. */
+export function insightFacts(before: MancalaState, move: MancalaMove): { insight: MancalaInsight } {
+  const p = before.toMove;
+  const foe = (1 - p) as PlayerId;
+  const after = applyMove(before, move);
+  const was = captureShots({ ...before, toMove: foe }, foe)[0];
+  const now = captureShots({ ...after, toMove: foe }, foe)[0];
+  const stopped = was && (!now || now.seeds < was.seeds) ? { pit: pitName(was.pit), seeds: was.seeds } : null;
+  return { insight: { stopped, winAt: Math.floor(totalSeeds(before.options) / 2) + 1 } };
+}
+
+/** Layer 1b: a capture taken away, and how far each store is from winning. */
+function insightLine(p: MancalaPacket): string | null {
+  const ins = p.insight;
+  if (!ins) return null;
+  const who = PLAYER_NAMES[p.player];
+  const foe = PLAYER_NAMES[1 - p.player];
+  const parts: string[] = [];
+  if (ins.stopped && !p.captured) parts.push(`It takes away ${foe}'s chance to capture ${seedsWord(ins.stopped.seeds)} by sowing ${ins.stopped.pit}.`);
+  const need = ins.winAt - p.stores.mine;
+  if (p.stores.mine < ins.winAt && need <= 8) {
+    parts.push(`${who} needs ${need === 1 ? "one more seed" : `${need} more seeds`} in store to win outright (${ins.winAt}).`);
+  }
+  return insightText(parts);
 }
 
 /** Kalah: pits of `p` whose seeds end exactly in p's store. */
@@ -93,6 +130,7 @@ export function buildFactPacket(
     stores: { mine: after.pits[STORE[p]], theirs: after.pits[STORE[foe]] },
     storeShots: storeShots({ ...after, toMove: p }, p).map(pitName),
     foeCaptures: captureShots(foeView, foe).slice(0, 2).map((x) => ({ pit: pitName(x.pit), seeds: x.seeds })),
+    ...insightFacts(before, move)
   };
 }
 
@@ -123,12 +161,12 @@ export function explainMove(p: MancalaPacket): MoveText {
   if (p.legalMoveCount === 1) why.push(`This was ${who}'s only legal move.`);
 
   const smart = smartLines(p, PLAYER_NAMES);
-  return { what, why: why.join(" "), smart: smart.length ? smart.join(" ") : null };
+  return { what, insight: insightLine(p), why: why.join(" "), smart: smart.length ? smart.join(" ") : null };
 }
 
 export function checkTextAgainstPacket(text: string, p: MancalaPacket): string[] {
   const problems = checkNumbers(text, basePacketNumbers(p));
-  const allowed = new Set<string>([p.pit, p.last, ...p.capturedFrom, ...p.storeShots, ...p.foeCaptures.map((x) => x.pit), ...p.candidates.map((c) => c.notation)]);
+  const allowed = new Set<string>([p.pit, p.last, ...p.capturedFrom, ...p.storeShots, ...p.foeCaptures.map((x) => x.pit), ...(p.insight?.stopped ? [p.insight.stopped.pit] : []), ...p.candidates.map((c) => c.notation)]);
   for (const x of text.match(/\b[DL][1-6]\b/g) ?? []) if (!allowed.has(x)) problems.push(`pit ${x} is not in the facts`);
   return problems;
 }

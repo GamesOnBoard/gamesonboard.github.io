@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import * as chess from "../src/games/chess/engine";
 import { STANDARD } from "../src/games/chess/options";
 import { explainMove as explainChess, insightFacts as chessFacts, type ChessPacket } from "../src/games/chess/explain";
@@ -114,5 +114,40 @@ describe("line game insight facts", () => {
     expect(chains(dt.initialState(DOTS))).toEqual([]);
     const bundle = JSON.parse(readFileSync("site/public/replays/dots/small.json", "utf8")) as { replays: Array<{ moves: Array<{ packet: { insight: { chainsAfter: number[]; boxesLeft: number } } }> }> };
     for (const r of bundle.replays) for (const m of r.moves) expect(m.packet.insight.chainsAfter.reduce((x, y) => x + y, 0)).toBeLessThanOrEqual(m.packet.insight.boxesLeft);
+  });
+});
+
+describe("race and dice game insight lines in stored replays", () => {
+  const all = (game: string) => {
+    const dir = `site/public/replays/${game}`;
+    const out: Array<{ packet: Record<string, unknown> & { insight?: Record<string, unknown> }; text: { insight?: string | null } }> = [];
+    for (const f of readdirSync(dir).filter((x) => x !== "index.json"))
+      for (const r of JSON.parse(readFileSync(`${dir}/${f}`, "utf8")).replays) out.push(...r.moves);
+    return out;
+  };
+  it("Backgammon: entry odds match the closed points (36 minus closed squared)", () => {
+    let seen = 0;
+    for (const m of all("backgammon")) {
+      const hit = m.text.insight?.match(/(\d+) of 36 rolls bring one in/);
+      if (!hit) continue;
+      seen++;
+      const c = m.packet.insight!.homeClosed as number;
+      expect(Number(hit[1])).toBe(36 - c * c);
+      expect(m.packet.insight!.foeOnBar).toBeGreaterThan(0);
+    }
+    expect(seen).toBeGreaterThan(5);
+  });
+  it("Liar's Dice: a bid's shortfall is the bid count minus the bidder's own dice", () => {
+    for (const m of all("liars")) {
+      const p = m.packet as unknown as { kind: string; bid: { q: number } | null; own: number };
+      if (p.kind !== "bid" || !p.bid) continue;
+      expect(m.text.insight).toMatch(p.bid.q - p.own <= 0 ? /already true/ : /needs/);
+    }
+  });
+  it("Mancala: a capture taken away was really on offer before the move", () => {
+    for (const m of all("mancala")) {
+      const stopped = m.packet.insight?.stopped as { seeds: number } | null;
+      if (stopped) expect(stopped.seeds).toBeGreaterThan(0);
+    }
   });
 });

@@ -1,5 +1,6 @@
 import type { PlayerId } from "../../core/game";
 import type { SearchResult } from "../../bots/mcts";
+import { insightText } from "../../core/insight";
 import { basePacketNumbers, checkNumbers, smartLines, type BasePacket, type MoveText, type StrategyTag } from "../../core/packet";
 import { applyMove, distance, gain, inTarget, legalMoves, moveNotation, moveRuleIds, movesFor, NAMES, PLAYER_NAMES, rowsLeft, target, type HalmaMove, type HalmaState } from "./engine";
 
@@ -18,6 +19,34 @@ export interface HalmaPacket extends BasePacket {
   nextBest: { mine: number; mineBefore: number; theirs: number; theirsBefore: number };
   /** Race count: total rows left for each side after the move. */
   race: { mine: number; theirs: number };
+  /** What the move changed (see insightFacts). */
+  insight?: HalmaInsight;
+}
+
+export interface HalmaInsight {
+  /** Race count before the move: rows each side still needs. */
+  raceBefore: { mine: number; theirs: number };
+}
+
+/** Engine facts: the race before the move, to tell when the lead changes hands. */
+export function insightFacts(before: HalmaState, move: HalmaMove): { insight: HalmaInsight } {
+  void move;
+  const p = before.toMove;
+  return { insight: { raceBefore: { mine: distance(before, p), theirs: distance(before, (1 - p) as PlayerId) } } };
+}
+
+/** Layer 1b: the race in plain words when the lead changes hands or a long chain jumps it. */
+function insightLine(p: HalmaPacket): string | null {
+  const ins = p.insight;
+  if (!ins) return null;
+  const who = PLAYER_NAMES[p.player];
+  const foe = PLAYER_NAMES[1 - p.player];
+  const lead = p.race.theirs - p.race.mine;
+  const before = ins.raceBefore.theirs - ins.raceBefore.mine;
+  // The other side moves next, so a level count leaves them a move ahead.
+  if (lead >= 3 && before <= 0) return insightText([`${who} takes the lead in the race: ${p.race.mine} rows to go against ${p.race.theirs} for ${foe}.`]);
+  if (p.hops >= 3) return insightText([lead === 0 ? `The race is level at ${p.race.mine} rows each.` : `${lead > 0 ? who : foe} leads the race, ${Math.min(p.race.mine, p.race.theirs)} rows to go against ${Math.max(p.race.mine, p.race.theirs)}.`]);
+  return null;
 }
 
 const best = (s: HalmaState, p: PlayerId) => movesFor({ ...s, toMove: p }, p).reduce((a, m) => Math.max(a, gain(p, m)), 0);
@@ -54,6 +83,7 @@ export function buildFactPacket(before: HalmaState, move: HalmaMove, search: Sea
     home: { mine: inTarget(after, p), theirs: inTarget(after, foe), of: tgt.size },
     nextBest: { mine: best(after, p), mineBefore: best(before, p), theirs: best(after, foe), theirsBefore: best(before, foe) },
     race: { mine: distance(after, p), theirs: distance(after, foe) },
+    ...insightFacts(before, move)
   };
 }
 
@@ -70,7 +100,7 @@ export function explainMove(p: HalmaPacket): MoveText {
   if (p.hops) why.push("A peg may hop over any neighbouring peg into the empty hole beyond, and keep hopping in the same turn.");
   else why.push("A peg may step to any neighbouring empty hole.");
   const smart = smartLines(p, PLAYER_NAMES);
-  return { what, why: why.join(" "), smart: smart.length ? smart.join(" ") : null };
+  return { what, insight: insightLine(p), why: why.join(" "), smart: smart.length ? smart.join(" ") : null };
 }
 
 export function checkTextAgainstPacket(text: string, p: HalmaPacket): string[] {
