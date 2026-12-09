@@ -6,18 +6,30 @@ function kings(n: number): string {
   return n === 0 ? "no kings" : n === 1 ? "1 king" : `${n} kings`;
 }
 
-/** The facts a model may use for one Checkers move, read straight off the packet. */
+/** The mover's own estimate in words, so the model has no percentage to misread. */
+function standing(winPct: number): string {
+  if (winPct >= 70) return "clearly ahead";
+  if (winPct >= 56) return "a little ahead";
+  if (winPct > 44) return "about even";
+  if (winPct > 30) return "a little behind";
+  return "clearly behind";
+}
+
+/**
+ * The facts a model may use for one Checkers move, read straight off the
+ * packet. A first run with the real model (146 moves) showed it misreads win
+ * percentages ("64% better than") and credits a bot's second choice to the
+ * other side, so the facts give the estimate in words, leave out the
+ * alternatives (the card lists them), and keep numbers only for key moments.
+ */
 export function checkersAiFacts(p: FactPacket, text: MoveText, tags: StrategyTag[], names: readonly string[]): string[] {
   const who = names[p.player];
   const facts = [text.what];
   if (p.legalMoveCount === 1) facts.push(`It was ${who}'s only legal move.`);
   else if (p.forcedCapture) facts.push(`Captures are mandatory, so ${who} had to capture.`);
-  for (const t of tags) facts.push(`Strategy idea "${t.label}": ${t.detail}`);
-  if (p.legalMoveCount > 1) {
-    facts.push(`${who}'s bot rates its own chance to win at ${p.winPct}% after this move.`);
-    const alt = p.candidates.find((c) => c.notation !== p.notation);
-    if (alt) facts.push(`The next-best move it considered was ${alt.notation}, rated ${alt.winRate}%.`);
-  }
+  else facts.push(`${who} chose this move out of ${p.legalMoveCount} legal moves.`);
+  for (const t of tags) facts.push(`${t.label}: ${t.detail}`);
+  if (p.legalMoveCount > 1) facts.push(`After this move, ${who}'s bot thinks ${who} is ${standing(p.winPct)}.`);
   if (p.keyMoment && p.reaction) {
     const dir = p.reaction.swing < 0 ? "dropped" : "rose";
     facts.push(
@@ -27,6 +39,7 @@ export function checkersAiFacts(p: FactPacket, text: MoveText, tags: StrategyTag
   const d = p.materialAfter.dark;
   const l = p.materialAfter.light;
   facts.push(`Pieces left: ${names[0]} ${d.men + d.kings} (${kings(d.kings)}), ${names[1]} ${l.men + l.kings} (${kings(l.kings)}).`);
+  facts.push("The game goes on after this move.");
   return facts;
 }
 
@@ -47,7 +60,17 @@ export function checkCheckersAiText(text: string, p: FactPacket, facts: string[]
   if (/\b(threat\w*|attack\w*)\b/.test(lower) && p.threats.length === 0 && !facts.some((f) => /threat|attack/i.test(f))) {
     problems.push("mentions a threat the facts do not have");
   }
-  if (/\b(win|wins|won)\s+the\s+game\b|\bcheckmate\b/.test(lower)) problems.push("claims a result");
+  if (/\b(win|wins|won|ends?|ended|ending|decides?|decided)\s+the\s+game\b|\bgame\s+(is\s+)?over\b|\bcheckmate\b/.test(lower)) {
+    problems.push("claims a result");
+  }
+  if (/\d+%\s+(better|worse|less|more|higher|lower|stronger|weaker)\b/.test(lower)) problems.push("misreads a percentage");
+  if (/\bonly (legal |possible )?(move|choice|option)\b/.test(lower) && p.legalMoveCount > 1) problems.push("calls a free choice the only move");
+  if (/["“”]|\bstrategy\b/.test(lower)) problems.push("quotes a label instead of explaining it");
+  // Whole moves such as d2-c1 must be this move (the facts name no other).
+  const moves = new Set([p.notation]);
+  for (const m of text.match(/\b[a-j](?:10|[1-9])(?:[-x][a-j](?:10|[1-9]))+\b/g) ?? []) {
+    if (!moves.has(m)) problems.push(`move ${m} is not in the facts`);
+  }
   return problems;
 }
 
