@@ -18,9 +18,27 @@
     </header>
 
     <main class="lib">
-      <div class="lib-intro">
-        <h1>The game library</h1>
-        <p>Pick a box. The bots play a full game and explain every move: what happened, why it is allowed, and why it was smart. At a key moment, pick a different move and watch where it leads.</p>
+      <div class="lib-head">
+        <div class="lib-intro">
+          <h1>The game library</h1>
+          <p>Pick a box. The bots play a full game and explain every move: what happened, why it is allowed, and why it was smart. At a key moment, pick a different move and watch where it leads.</p>
+        </div>
+        <div class="lib-tools" role="search">
+          <label class="search">
+            <span class="sr-only">Search games</span>
+            <svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <input id="game-search" type="search" placeholder="Search 25 games" autocomplete="off" spellcheck="false" />
+            <kbd class="search-key" aria-hidden="true">/</kbd>
+          </label>
+          <div class="filters" role="group" aria-label="Filter games">
+            <button type="button" class="filter active" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter" data-filter="board" aria-pressed="false">Board</button>
+            <button type="button" class="filter" data-filter="dice" aria-pressed="false">Dice</button>
+            <button type="button" class="filter" data-filter="cards" aria-pressed="false">Cards and tiles</button>
+            <button type="button" class="filter" data-filter="four" aria-pressed="false">4 players</button>
+          </div>
+          <p id="search-status" class="search-status" aria-live="polite"></p>
+        </div>
       </div>
 
       <section class="shelf" aria-label="Games">
@@ -913,6 +931,7 @@
             <p class="box-blurb">Draw, discard and build sets and runs. Knock with little deadwood, or wait for gin and its bonus.</p>
           </li>
         </ul>
+        <p id="no-match" class="no-match" hidden>No games match that search. <button type="button" id="clear-search" class="link-btn">Show all games</button></p>
       </section>
 
     </main>

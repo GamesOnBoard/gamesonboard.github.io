@@ -7,24 +7,28 @@ export function mountShell(title: string): void {
   document.body.innerHTML = `
     <header class="top">
       <a class="brand" href="./index.html" title="Back to the game library"><span class="logo" aria-hidden="true"></span>OnBoard</a>
-      <nav class="toolbar" aria-label="Game">
+      <nav class="top-actions" aria-label="Page">
         <a class="shelf-link" href="./index.html">All games</a>
-        <div id="presets" class="presets" role="tablist" aria-label="Rules"></div>
-        <select id="game-select" aria-label="Game"></select>
         <button id="guide-btn" type="button" class="rules-btn ghost" aria-controls="drawer" aria-expanded="false">Strategy</button>
         <button id="rules-btn" type="button" class="rules-btn" aria-controls="drawer" aria-expanded="false">Rules</button>
       </nav>
     </header>
 
     <main>
-      <div class="intro">
-        <h1 id="title"></h1>
-        <p id="game-meta" class="game-meta"></p>
-        <div id="whatif-bar" class="whatif-bar" hidden>
-          <span class="whatif-label">What-if</span>
-          <span id="whatif-text" class="whatif-text"></span>
-          <button id="whatif-back" type="button" class="whatif-back">Back to the real game</button>
+      <div class="game-bar">
+        <div class="intro">
+          <h1 id="title"></h1>
+          <p id="game-meta" class="game-meta"></p>
         </div>
+        <div class="toolbar" role="group" aria-label="Rules and game">
+          <div id="presets" class="presets" role="tablist" aria-label="Rules"></div>
+          <select id="game-select" aria-label="Game"></select>
+        </div>
+      </div>
+      <div id="whatif-bar" class="whatif-bar" hidden>
+        <span class="whatif-label">What-if</span>
+        <span id="whatif-text" class="whatif-text"></span>
+        <button id="whatif-back" type="button" class="whatif-back">Back to the real game</button>
       </div>
 
       <section class="stage">
@@ -37,15 +41,20 @@ export function mountShell(title: string): void {
 
           <div class="seat-row" id="seats-bottom"></div>
 
-          <div class="controls">
-            <button id="btn-first" type="button" title="Start" aria-label="Start">⏮</button>
-            <button id="btn-prev" type="button" title="Previous move (←)" aria-label="Previous move">◀</button>
-            <button id="btn-play" type="button" class="primary" title="Play / pause (space)">▶ Play</button>
-            <button id="btn-next" type="button" title="Next move (→)" aria-label="Next move">▶</button>
-            <button id="btn-last" type="button" title="End" aria-label="End">⏭</button>
+          <div class="transport">
+            <div class="controls">
+              <button id="btn-first" type="button" title="Start" aria-label="Start">⏮</button>
+              <button id="btn-prev" type="button" title="Previous move (←)" aria-label="Previous move">◀</button>
+              <button id="btn-play" type="button" class="primary" title="Play / pause (space)">▶ Play</button>
+              <button id="btn-next" type="button" title="Next move (→)" aria-label="Next move">▶</button>
+              <button id="btn-last" type="button" title="End" aria-label="End">⏭</button>
+            </div>
+            <div class="scrub-wrap">
+              <input id="scrub" type="range" min="0" max="0" value="0" aria-label="Move" />
+              <span id="move-count" class="move-count" aria-hidden="true"></span>
+            </div>
             <button id="btn-key" type="button" class="key" title="Jump to the next key moment, where you can try other moves">Next key moment</button>
           </div>
-          <input id="scrub" type="range" min="0" max="0" value="0" aria-label="Move" />
         </div>
 
         <aside class="side">
@@ -78,7 +87,7 @@ export function mountShell(title: string): void {
             </div>
           </div>
 
-          <div class="meter" aria-label="Who is ahead, by the bots' estimates">
+          <div class="meter panel" aria-label="Who is ahead, by the bots' estimates">
             <div class="meter-labels" id="meter-labels"></div>
             <div class="meter-track" id="meter-track"></div>
           </div>
