@@ -8,7 +8,21 @@ if (/(^|[#&])preset=/.test(location.hash)) {
 // One walnut plank under each row of boxes, lined up with the bottom of that row.
 const shelf = document.querySelector<HTMLElement>(".shelf")!;
 const boxes = [...document.querySelectorAll<HTMLElement>(".box")];
+// Center a short last row (e.g. one box under a full row of six).
+function centerLastRow() {
+  const items = boxes.map((b) => b.closest("li") ?? b);
+  for (const li of items) li.style.translate = "";
+  if (items.length < 2) return;
+  const top0 = items[0].getBoundingClientRect().top;
+  const cols = items.filter((li) => Math.abs(li.getBoundingClientRect().top - top0) < 2).length;
+  const left = items.length % cols;
+  if (cols < 2 || left === 0) return;
+  const step = items[1].getBoundingClientRect().left - items[0].getBoundingClientRect().left;
+  const shift = ((cols - left) / 2) * step;
+  for (const li of items.slice(-left)) li.style.translate = `${shift}px 0`;
+}
 function placePlanks() {
+  centerLastRow();
   for (const p of shelf.querySelectorAll(".plank")) p.remove();
   const base = shelf.getBoundingClientRect().top;
   const rows = new Map<number, number>();
