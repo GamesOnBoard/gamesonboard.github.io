@@ -1,7 +1,8 @@
 import { botSvg, type Mood } from "../bots";
 import { mountShell } from "./shell";
 import { track } from "../analytics";
-import { keyButtonLabel, nextKeyStep, parseDeepLink, plural, sideWins } from "./links";
+import { formatTries, keyButtonLabel, nextKeyStep, parseDeepLink, plural, sideWins } from "./links";
+import { branchId, decisionFor } from "../../../src/core/branch";
 import type { GameAdapter, ViewerReplay } from "./types";
 import { sectionForTag, SOURCE_USE_LABEL, type GuideSection } from "../../../src/core/guide";
 import { mountAiCommentary, type AiCard, type AiMove } from "../ai/commentary-ui";
@@ -35,6 +36,19 @@ interface View {
   step: number; // number of moves applied, 0..moves.length
   timer: number | null;
   thinkToken: number;
+  /** A what-if line being shown instead of the recorded game, or null. */
+  line: Line | null;
+}
+
+/** A what-if line: the recorded game with one or more moves replaced by the visitor's picks. */
+interface Line {
+  /** The recorded game it branches from. */
+  base: Replay;
+  /** Picks in order: move index, the visitor's move, and the move it replaced. */
+  tries: Array<{ at: number; notation: string; played: string; player: number }>;
+  /** The bots are still playing it out. */
+  pending: boolean;
+  worker: Worker | null;
 }
 
 const view: View = {
@@ -46,7 +60,11 @@ const view: View = {
   step: 0,
   timer: null,
   thinkToken: 0,
+  line: null,
 };
+
+/** Finished what-if lines by id, so a pick made before shows again at once. */
+const lineCache = new Map<string, Replay>();
 
 const bundleCache = new Map<string, Replay[]>();
 
@@ -210,8 +228,9 @@ function renderGameSelect() {
   sel.onchange = () => selectReplay(view.replays[Number(sel.value)]);
 }
 
-function selectReplay(r: Replay | null) {
+function selectReplay(r: Replay | null, keepLine = false) {
   stop();
+  if (!keepLine) endLine();
   view.replay = r;
   view.positions = [];
   view.step = 0;
@@ -222,7 +241,7 @@ function selectReplay(r: Replay | null) {
       s = game.apply(s, m, i, r);
       view.positions.push(s);
     });
-    $("game-meta").textContent = `${plural(r.moves.length, "move")} · ${describeResult(r)} · ${plural(r.keyMoments.length, "key moment")}`;
+    renderMeta();
   } else {
     view.positions = [game.initial(null, view.options)];
     $("game-meta").textContent = "";
@@ -234,8 +253,175 @@ function selectReplay(r: Replay | null) {
   }
   renderMoveList();
   $<HTMLInputElement>("scrub").max = String(r ? r.moves.length : 0);
+  renderLineBar();
   show(0);
 }
+
+function renderMeta() {
+  const r = view.replay;
+  if (!r) return;
+  $("game-meta").textContent = view.line?.pending
+    ? `${plural(r.moves.length, "move")} so far · the bots are playing on…`
+    : `${plural(r.moves.length, "move")} · ${describeResult(r)} · ${plural(r.keyMoments.length, "key moment")}`;
+}
+
+// ---------- what-if lines ----------
+
+const pending = () => view.line?.pending === true;
+
+function endLine() {
+  view.line?.worker?.terminate();
+  view.line = null;
+}
+
+/** Shows a what-if line (finished or still being played) in place of the recorded game. */
+function showLine(line: Line, r: Replay) {
+  const old = view.line;
+  if (old && old !== line) old.worker?.terminate();
+  view.line = line;
+  selectReplay(r, true);
+}
+
+/** The recorded game with these picks applied, if every line is finished. */
+function replayFor(base: Replay, tries: Line["tries"]): Replay | null {
+  let r: Replay | undefined = base;
+  for (const t of tries) {
+    r = lineCache.get(branchId(r.id, t.at, t.notation));
+    if (!r) return null;
+  }
+  return r;
+}
+
+/** Which earlier line (or the recorded game) a line came from. */
+const parentOf = (line: Line) => replayFor(line.base, line.tries.slice(0, -1));
+
+/**
+ * The game a pick at move `at` branches from: the shortest one with the same
+ * moves before `at`, so a pick gets the same line however you reached it.
+ */
+function branchSource(at: number): Replay | null {
+  const r = view.replay;
+  if (!view.line) return r;
+  return replayFor(view.line.base, view.line.tries.filter((t) => t.at < at)) ?? r;
+}
+
+/**
+ * Replace move index `at` of the game on the board with `notation`, one of the
+ * moves its bot considered, and let the same bots play on. Moves stream in
+ * from the worker; resolves once the line is finished (false if refused).
+ */
+function startWhatIf(at: number, notation: string, autoplay: boolean): Promise<boolean> {
+  const from = branchSource(at);
+  const wf = game.whatIf;
+  if (!from || !wf) return Promise.resolve(false);
+  const p = from.moves[at]?.packet;
+  if (!p || p.legalMoveCount < 2 || !p.candidates.some((c) => c.notation === notation)) return Promise.resolve(false);
+  const prev = view.line;
+  // Picking the recorded move again at the latest pick means: go back.
+  const last = prev?.tries[prev.tries.length - 1];
+  if (prev && last && last.at === at && notation === last.played) {
+    const tries = prev.tries.slice(0, -1);
+    const parent = parentOf(prev);
+    if (tries.length === 0 || !parent) selectReplay(prev.base);
+    else showLine({ base: prev.base, tries, pending: false, worker: null }, parent);
+    show(at + 1, true);
+    return Promise.resolve(true);
+  }
+  if (notation === p.notation) return Promise.resolve(false);
+  if (autoplay) count("what-if", "Tried a what-if move");
+  const base = prev ? prev.base : from;
+  const tries = [...(prev ? prev.tries.filter((t) => t.at < at) : []), { at, notation, played: p.notation, player: p.player }];
+  const id = branchId(from.id, at, notation);
+  const done = lineCache.get(id);
+  if (done) {
+    showLine({ base, tries, pending: false, worker: null }, done);
+    if (autoplay) {
+      show(at + 1, true);
+      startTimer();
+    } else show(at + 1);
+    return Promise.resolve(true);
+  }
+
+  const r: Replay = {
+    ...from,
+    id,
+    moves: from.moves.slice(0, at),
+    result: { winner: null, ruleId: "", reason: "still being played" } as Replay["result"],
+    keyMoments: from.keyMoments.filter((k) => k < at),
+  };
+  const worker = game.makeWorker();
+  const line: Line = { base, tries, pending: true, worker };
+  showLine(line, r);
+  show(at);
+  if (autoplay) showThinking(p.player);
+  return new Promise((resolve) => {
+    worker.onmessage = (e: MessageEvent) => {
+      if (view.line !== line) return;
+      const msg = e.data as { type: "move"; move: Replay["moves"][number]; index: number } | { type: "done"; replay: Replay };
+      if (msg.type === "move") {
+        const i = r.moves.length;
+        r.moves.push(msg.move);
+        view.positions.push(game.apply(view.positions[i], msg.move, i, r));
+        if (msg.move.packet.keyMoment) r.keyMoments.push(msg.move.packet.ply);
+        appendMoveItem(i);
+        $<HTMLInputElement>("scrub").max = String(r.moves.length);
+        renderMeta();
+        renderKeyButton();
+        if (i === at && autoplay) {
+          show(at + 1, true);
+          startTimer();
+        }
+        return;
+      }
+      worker.terminate();
+      line.worker = null;
+      line.pending = false;
+      r.result = msg.replay.result;
+      lineCache.set(id, r);
+      renderMeta();
+      renderLineBar();
+      // Refresh the card if it is showing the last move, so it says how the game ended.
+      if (view.step === r.moves.length) show(view.step);
+      resolve(true);
+    };
+    worker.onerror = () => {
+      worker.terminate();
+      line.worker = null;
+      line.pending = false;
+      $("game-meta").textContent = "Something went wrong while the bots played this line.";
+      resolve(false);
+    };
+    worker.postMessage({ type: "branch", replay: from, at, notation, seed: wf.seed(from.id, at, notation) });
+  });
+}
+
+/** How the recorded game ended, next to the end of a what-if line. */
+function realGameNote(base: Replay, r: Replay): string {
+  const res = base.result.winner === null ? "a draw" : `a win for ${base.players[base.result.winner].side}`;
+  const n = plural(base.moves.length, "move");
+  return base.result.winner === r.result.winner
+    ? ` Same result as the real game (${res} in ${n}).`
+    : ` The real game ended differently: ${res} in ${n}.`;
+}
+
+function renderLineBar() {
+  const line = view.line;
+  const bar = $("whatif-bar");
+  bar.hidden = !line;
+  if (!line) return;
+  const t = line.tries[line.tries.length - 1];
+  const mover = PLAYER_NAMES[t.player];
+  const more = line.tries.length > 1 ? ` (${line.tries.length} changes from the real game)` : "";
+  $("whatif-text").textContent = `At move ${t.at + 1}, ${mover} plays ${t.notation} instead of ${t.played}${more}. The same bots play on from there.`;
+}
+
+$("whatif-back").onclick = () => {
+  const line = view.line;
+  if (!line) return;
+  const at = line.tries[0].at;
+  selectReplay(line.base);
+  show(at + 1);
+};
 
 // ---------- the table: board and bots ----------
 
@@ -287,7 +473,7 @@ function ownEstimate(player: number): number {
 
 function moodFor(player: number): Mood {
   const r = view.replay;
-  if (r && view.step === r.moves.length && r.moves.length > 0) {
+  if (r && view.step === r.moves.length && r.moves.length > 0 && !pending()) {
     if (r.result.winner === null) return "neutral";
     return r.result.winner === player ? "win" : "sad";
   }
@@ -372,10 +558,14 @@ function renderBubble(animate: boolean) {
 
   const m = r.moves[view.step - 1];
   const p = m.packet;
-  const last = view.step === r.moves.length;
-  $("bubble-who").textContent = `${r.players[p.player].bot.name} (${PLAYER_NAMES[p.player]}) · move ${view.step} of ${r.moves.length}`;
-  const suffix = last ? ` Game over: ${describeResult(r)}.` : "";
-  $("what").textContent = m.text.what + suffix;
+  const line = view.line;
+  const last = view.step === r.moves.length && !pending();
+  const of = pending() ? "" : ` of ${r.moves.length}`;
+  $("bubble-who").textContent = `${r.players[p.player].bot.name} (${PLAYER_NAMES[p.player]}) · move ${view.step}${of}`;
+  let suffix = last ? ` Game over: ${describeResult(r)}.` : "";
+  if (last && line) suffix += realGameNote(line.base, r);
+  const pick = line?.tries.find((t) => t.at === view.step - 1);
+  $("what").textContent = (pick ? `Your pick instead of ${pick.played}: ` : "") + m.text.what + suffix;
   if (aiCard) {
     const ahead: AiMove<Packet>[] = [];
     for (let i = 1; i <= AI_LOOKAHEAD; i++) {
@@ -400,21 +590,78 @@ function renderBubble(animate: boolean) {
   }
   renderGuideLinks(game.strategyTags(p).map((t) => t.label));
   $("smart").textContent = m.text.smart ?? "";
-  if (p.legalMoveCount > 1 && p.candidates.length > 1) {
-    const h = document.createElement("div");
-    h.className = "options-title";
-    h.textContent = "Moves considered, with estimated chance to win";
-    optBox.appendChild(h);
-    for (const c of p.candidates) {
-      const row = document.createElement("div");
-      row.className = "opt" + (c.notation === p.notation ? " chosen" : "");
-      row.innerHTML = `<span class="opt-move"></span><span class="opt-bar"><i></i></span><span class="opt-pct"></span>`;
-      row.querySelector(".opt-move")!.textContent = c.notation + (c.notation === p.notation ? " ✓" : "");
-      (row.querySelector(".opt-bar i") as HTMLElement).style.width = `${c.winRate}%`;
-      row.querySelector(".opt-pct")!.textContent = `${c.winRate}%`;
-      optBox.appendChild(row);
+  renderOptions(r, view.step - 1, optBox);
+}
+
+/** The moves the bot considered; with what-if lines, each one can be played out. */
+function renderOptions(r: Replay, at: number, box: HTMLElement) {
+  const p = r.moves[at].packet;
+  const canTry = Boolean(game.whatIf) && p.legalMoveCount > 1 && p.candidates.length > 1;
+  if (!canTry && p.keyMoment && game.whatIf) {
+    // A forced move: the real decision came earlier.
+    const j = decisionFor(r.moves, at);
+    if (j !== null) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "link-btn whatif-jump";
+      b.textContent = `This move was forced. Try other choices at move ${j + 1}, the decision that led here`;
+      b.onclick = () => (stop(), show(j + 1, true));
+      box.appendChild(b);
     }
   }
+  if (p.legalMoveCount < 2 || p.candidates.length < 2) return;
+  const pick = view.line?.tries.find((t) => t.at === at);
+  const h = document.createElement("div");
+  h.className = "options-title";
+  h.textContent = !canTry
+    ? "Moves considered, with estimated chance to win"
+    : p.keyMoment || pick
+      ? "What if? Pick another move and watch the bots play it out"
+      : "Moves considered · pick one to see how it plays out";
+  box.appendChild(h);
+  const latest = view.line?.tries[view.line.tries.length - 1];
+  const outcomes: Array<Replay | null> = p.candidates.map((c) => {
+    if (c.notation === p.notation) return pending() ? null : r;
+    if (pick && c.notation === pick.played) return view.line && latest === pick ? parentOf(view.line) : null;
+    const src = branchSource(at);
+    return src ? (lineCache.get(branchId(src.id, at, c.notation)) ?? null) : null;
+  });
+  const explored = outcomes.filter(Boolean).length > 1;
+  p.candidates.forEach((c, i) => {
+    const played = c.notation === p.notation;
+    const real = pick !== undefined && c.notation === pick.played;
+    const row = document.createElement(canTry ? "button" : "div") as HTMLElement;
+    row.className = "opt" + (played ? " chosen" : "") + (canTry ? " opt-try" : "") + (real ? " real" : "");
+    row.innerHTML = `<span class="opt-move"></span><span class="opt-bar"><i></i></span><span class="opt-pct"></span>`;
+    const note = played ? (pick ? "Your pick" : "Played") : real ? "Real game" : "";
+    row.querySelector(".opt-move")!.textContent = c.notation + (played && !pick ? " ✓" : "");
+    (row.querySelector(".opt-bar i") as HTMLElement).style.width = `${c.winRate}%`;
+    row.querySelector(".opt-pct")!.textContent = `${c.winRate}%`;
+    const outcome = outcomes[i];
+    const ending = explored && outcome ? outcome.result.winner : undefined;
+    const said = ending === undefined ? "" : `${ending === null ? "Draw" : sideWins(r.players[ending].side)} after ${plural(outcome!.moves.length, "move")}`;
+    if (said || (pick && note)) {
+      const out = document.createElement("span");
+      out.className = "opt-out";
+      out.textContent = [pick ? note : "", said].filter(Boolean).join(" · ");
+      row.appendChild(out);
+    }
+    if (canTry) {
+      const b = row as HTMLButtonElement;
+      b.type = "button";
+      if (played) {
+        b.disabled = true;
+        b.title = pick ? "Your pick, now on the board" : "The move the bot played";
+      } else {
+        b.title = real ? "Go back to the line this move came from" : `Play ${c.notation} instead and let the bots play on`;
+        b.onclick = () => {
+          stop();
+          void startWhatIf(at, c.notation, true);
+        };
+      }
+    }
+    box.appendChild(row);
+  });
 }
 
 function showThinking(player: number) {
@@ -457,18 +704,21 @@ function renderMeter() {
 }
 
 function renderMoveList() {
-  const ol = $("movelist");
-  ol.innerHTML = "";
-  view.replay?.moves.forEach((m, i) => {
-    const li = document.createElement("li");
-    li.textContent = `${i + 1}. ${m.packet.notation}` + (m.packet.keyMoment ? " ★" : "");
-    li.className = m.packet.player === 0 ? "mv-dark" : "mv-light";
-    li.onclick = () => {
-      stop();
-      show(i + 1, true);
-    };
-    ol.appendChild(li);
-  });
+  $("movelist").innerHTML = "";
+  view.replay?.moves.forEach((_, i) => appendMoveItem(i));
+}
+
+function appendMoveItem(i: number) {
+  const m = view.replay!.moves[i];
+  const li = document.createElement("li");
+  li.textContent = `${i + 1}. ${m.packet.notation}` + (m.packet.keyMoment ? " ★" : "");
+  li.className = m.packet.player === 0 ? "mv-dark" : "mv-light";
+  if (view.line && i >= view.line.tries[0].at) li.classList.add("mv-whatif");
+  li.onclick = () => {
+    stop();
+    show(i + 1, true);
+  };
+  $("movelist").appendChild(li);
 }
 
 function show(step: number, animate = false) {
@@ -508,11 +758,22 @@ function stepForward(thinkMs: number) {
 function play() {
   if (view.timer !== null) return stop();
   count("play", "Played a replay");
-  if (view.replay && view.step >= view.replay.moves.length) show(0);
-  $("btn-play").textContent = "⏸ Pause";
+  if (view.replay && view.step >= view.replay.moves.length && !pending()) show(0);
+  startTimer();
   stepForward(700);
+}
+
+function startTimer() {
+  if (view.timer !== null) window.clearInterval(view.timer);
+  $("btn-play").textContent = "⏸ Pause";
   view.timer = window.setInterval(() => {
-    if (!view.replay || view.step >= view.replay.moves.length) return stop();
+    const r = view.replay;
+    if (r && view.step >= r.moves.length && pending()) {
+      // A what-if line is still being played: wait for the next move.
+      const p = r.moves[view.step - 1]?.packet.player ?? 0;
+      return showThinking(seats[(seats.indexOf(p) + 1) % seats.length]);
+    }
+    if (!r || view.step >= r.moves.length) return stop();
     stepForward(700);
   }, 2800);
 }
@@ -714,14 +975,19 @@ async function start() {
     $<HTMLSelectElement>("game-select").value = String(link.game);
     selectReplay(view.replays[link.game]);
   }
+  for (const t of link.tries) {
+    if (!(await startWhatIf(t.at, t.notation, false))) break;
+  }
   if (link.move !== null) show(link.move);
 }
 
 /** The link this view would have, or "" when it cannot be linked (custom games). */
 function currentHash(): string {
   if (view.presetId === "custom" || !view.replay) return "";
-  const game = view.replays.indexOf(view.replay) + 1;
-  return `#preset=${view.presetId}&game=${game}&move=${view.step}`;
+  const base = view.line ? view.line.base : view.replay;
+  const game = view.replays.indexOf(base) + 1;
+  const tries = view.line ? `&try=${formatTries(view.line.tries)}` : "";
+  return `#preset=${view.presetId}&game=${game}&move=${view.step}${tries}`;
 }
 
 // Safari (and Firefox) stop honouring history.replaceState after about 100

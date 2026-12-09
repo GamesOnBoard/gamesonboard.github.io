@@ -61,10 +61,10 @@ describe("QA pass fixes", () => {
 
   it("deep links ignore broken numbers instead of breaking the page", () => {
     const ids = ["english", "international"];
-    expect(parseDeepLink("#preset=international&game=2&move=20", ids, "english")).toEqual({ presetId: "international", game: 1, move: 20 });
-    expect(parseDeepLink("#preset=nope&game=abc&move=abc", ids, "english")).toEqual({ presetId: "english", game: 0, move: null });
-    expect(parseDeepLink("", ids, "english")).toEqual({ presetId: "english", game: 0, move: null });
-    expect(parseDeepLink("#game=0&move=-3", ids, "english")).toEqual({ presetId: "english", game: 0, move: null });
+    expect(parseDeepLink("#preset=international&game=2&move=20", ids, "english")).toEqual({ presetId: "international", game: 1, move: 20, tries: [] });
+    expect(parseDeepLink("#preset=nope&game=abc&move=abc", ids, "english")).toEqual({ presetId: "english", game: 0, move: null, tries: [] });
+    expect(parseDeepLink("", ids, "english")).toEqual({ presetId: "english", game: 0, move: null, tries: [] });
+    expect(parseDeepLink("#game=0&move=-3", ids, "english")).toEqual({ presetId: "english", game: 0, move: null, tries: [] });
   });
 
   it("counts read naturally", () => {
