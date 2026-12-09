@@ -24,6 +24,16 @@ export const VERIFY = {
   bing: process.env.BING_SITE_VERIFICATION || "",
 };
 
+/**
+ * GoatCounter site code: the "code" part of https://<code>.goatcounter.com.
+ * Visitor counting is cookieless and needs no consent banner. count.js skips
+ * localhost by itself. Build with GOATCOUNTER_CODE="" to leave the script out
+ * (forks, test builds), or another code to count elsewhere.
+ */
+export const ANALYTICS = {
+  goatcounter: process.env.GOATCOUNTER_CODE ?? "gamesonboard",
+};
+
 export const SITE_NAME = "OnBoard";
 
 export interface PageSeo {

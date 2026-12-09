@@ -1,5 +1,6 @@
 import { botSvg, type Mood } from "../bots";
 import { mountShell } from "./shell";
+import { track } from "../analytics";
 import { keyButtonLabel, nextKeyStep, parseDeepLink, plural, sideWins } from "./links";
 import type { GameAdapter, ViewerReplay } from "./types";
 import { sectionForTag, SOURCE_USE_LABEL, type GuideSection } from "../../../src/core/guide";
@@ -21,6 +22,8 @@ type GameState = S;
 type Options = O;
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/** Count a reader action for this game, e.g. "play/checkers" (once per page view). */
+const count = (action: string, label: string) => track(`${action}/${game.id}`, `${label}: ${game.title}`);
 
 interface View {
   presetId: string;
@@ -72,7 +75,10 @@ function renderPresets() {
     b.title = p.name;
     b.className = p.id === view.presetId ? "active" : "";
     b.setAttribute("aria-selected", String(p.id === view.presetId));
-    b.onclick = () => selectPreset(p.id);
+    b.onclick = () => {
+      if (p.id !== view.presetId) count(`rule-set-${p.id}`, `Rule set ${p.name}`);
+      selectPreset(p.id);
+    };
     box.appendChild(b);
   }
   const preset = PRESETS.find((p) => p.id === view.presetId);
@@ -124,6 +130,7 @@ function runCustom() {
   const button = $<HTMLButtonElement>("custom-run");
   const status = $("custom-status");
   button.disabled = true;
+  count("house-rules", "Played house rules");
   status.textContent = "The bots are playing…";
   const worker = game.makeWorker();
   worker.onmessage = (e: MessageEvent) => {
@@ -450,6 +457,7 @@ function show(step: number, animate = false) {
   renderBubble(animate);
   renderMeter();
   renderKeyButton();
+  if (animate && max > 0 && view.step === max) count("finished", "Watched a game to the end");
   const list = $("movelist");
   const items = list.children;
   for (let i = 0; i < items.length; i++) items[i].classList.toggle("current", i === view.step - 1);
@@ -475,6 +483,7 @@ function stepForward(thinkMs: number) {
 
 function play() {
   if (view.timer !== null) return stop();
+  count("play", "Played a replay");
   if (view.replay && view.step >= view.replay.moves.length) show(0);
   $("btn-play").textContent = "⏸ Pause";
   stepForward(700);
@@ -494,6 +503,7 @@ function nextKeyMoment() {
   stop();
   const r = view.replay;
   if (!r) return;
+  count("key-moment", "Jumped to a key moment");
   // With no key moment left, stay put (the button says so) rather than jumping to the end.
   const next = nextKeyStep(r.keyMoments, view.step);
   if (next !== null) show(next, true);
@@ -550,7 +560,10 @@ function renderGuideLinks(labels: string[]) {
     b.type = "button";
     b.className = "guide-link";
     b.textContent = `Guide: ${sec.title}`;
-    b.onclick = () => openGuideSection(sec.id);
+    b.onclick = () => {
+      count("strategy-link", "Opened strategy from a move");
+      openGuideSection(sec.id);
+    };
     box.appendChild(b);
   }
 }
@@ -621,6 +634,11 @@ if (!guide) {
 type Tab = "rules" | "guide";
 let drawerTab: Tab = "rules";
 
+function countTab(tab: Tab) {
+  if (tab === "guide") count("strategy", "Opened strategy");
+  else count("rules", "Opened rules");
+}
+
 function setTab(tab: Tab) {
   drawerTab = tab;
   for (const t of ["rules", "guide"] as const) {
@@ -630,11 +648,12 @@ function setTab(tab: Tab) {
     $(`pane-${t}`).hidden = !on;
   }
 }
-$("tab-rules").onclick = () => setTab("rules");
-$("tab-guide").onclick = () => setTab("guide");
+$("tab-rules").onclick = () => (setTab("rules"), countTab("rules"));
+$("tab-guide").onclick = () => (setTab("guide"), countTab("guide"));
 
 function setDrawer(open: boolean, tab?: Tab) {
   if (tab) setTab(tab);
+  if (open) countTab(drawerTab);
   const drawer = $("drawer");
   drawer.classList.toggle("open", open);
   drawer.setAttribute("aria-hidden", String(!open));

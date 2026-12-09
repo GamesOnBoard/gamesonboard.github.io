@@ -28,7 +28,7 @@ import { spades } from "../src/games/spades";
 import { gin } from "../src/games/gin";
 import type { RuleText } from "../../src/core/game";
 import type { StrategyGuide } from "../../src/core/guide";
-import { ALL_PAGES, GAMES, SITE_NAME, SITE_URL, VERIFY, imageUrl, pageUrl, type PageSeo } from "./pages";
+import { ALL_PAGES, ANALYTICS, GAMES, SITE_NAME, SITE_URL, VERIFY, imageUrl, pageUrl, type PageSeo } from "./pages";
 
 /** What the static page text needs from a game adapter. */
 interface GameText {
@@ -76,6 +76,12 @@ function headTags(p: PageSeo): string {
   ];
   if (VERIFY.google) tags.push(`<meta name="google-site-verification" content="${esc(VERIFY.google)}" />`);
   if (VERIFY.bing) tags.push(`<meta name="msvalidate.01" content="${esc(VERIFY.bing)}" />`);
+  const gc = ANALYTICS.goatcounter;
+  if (gc) {
+    if (!/^[a-z0-9-]+$/.test(gc)) throw new Error(`seo: GoatCounter code "${gc}" should be letters, digits and dashes`);
+    // Cookieless page and event counts. Events go through site/src/analytics.ts.
+    tags.push(`<script data-goatcounter="https://${gc}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>`);
+  }
   tags.push(`<script type="application/ld+json">\n${jsonLd(structuredData(p))}\n</script>`);
   // Game pages carry a plain-text copy of the rules and guide for readers and
   // crawlers without JavaScript. The viewer replaces it as soon as it runs.
