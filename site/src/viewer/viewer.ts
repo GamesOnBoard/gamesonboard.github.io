@@ -364,6 +364,7 @@ function startWhatIf(at: number, notation: string, autoplay: boolean): Promise<b
         if (msg.move.packet.keyMoment) r.keyMoments.push(msg.move.packet.ply);
         appendMoveItem(i);
         $<HTMLInputElement>("scrub").max = String(r.moves.length);
+        renderCount();
         renderMeta();
         renderKeyButton();
         if (i === at && autoplay) {
@@ -725,6 +726,7 @@ function show(step: number, animate = false) {
   const max = view.replay ? view.replay.moves.length : 0;
   view.step = Number.isNaN(step) ? 0 : Math.max(0, Math.min(max, step));
   $<HTMLInputElement>("scrub").value = String(view.step);
+  renderCount();
   renderBoard(animate);
   renderBots(null);
   renderBubble(animate);
@@ -791,6 +793,12 @@ function nextKeyMoment() {
   // With no key moment left, stay put (the button says so) rather than jumping to the end.
   const next = nextKeyStep(r.keyMoments, view.step);
   if (next !== null) show(next, true);
+}
+
+/** "12 / 69" beside the slider. */
+function renderCount() {
+  const max = view.replay ? view.replay.moves.length : 0;
+  $("move-count").textContent = `${view.step} / ${max}`;
 }
 
 function renderKeyButton() {
@@ -1022,26 +1030,37 @@ window.addEventListener("hashchange", () => {
 });
 
 // Fit the board into the space between the seats on desktop (any aspect ratio),
-// then match the players' seats and slider to the board's width.
+// then size the board column, the commentary column and the title bar to match,
+// so the whole table sits centered as one block.
 const frame = document.querySelector<HTMLElement>(".board-frame")!;
 const table = document.querySelector<HTMLElement>(".table")!;
+const side = document.querySelector<HTMLElement>(".side")!;
+const mainEl = document.querySelector<HTMLElement>("main")!;
 const oneScreen = window.matchMedia("(min-width: 961px) and (min-height: 640px)");
 function fitBoard() {
   if (oneScreen.matches) {
     const gap = parseFloat(getComputedStyle(table).rowGap) || 0;
+    const colGap = parseFloat(getComputedStyle(mainEl).columnGap) || 0;
     let other = 0;
     for (const el of Array.from(table.children) as HTMLElement[]) if (el !== frame) other += el.offsetHeight + gap;
     const h = Math.max(200, table.clientHeight - other);
-    const w = Math.min(table.clientWidth, h * game.aspect);
+    const pad = parseFloat(getComputedStyle(mainEl).paddingLeft) + parseFloat(getComputedStyle(mainEl).paddingRight);
+    const room = mainEl.clientWidth - pad - side.offsetWidth - colGap;
+    const w = Math.max(280, Math.min(room, h * game.aspect));
     frame.style.width = `${w}px`;
     frame.style.height = `${w / game.aspect}px`;
+    mainEl.style.setProperty("--bw", `${w}px`);
+    mainEl.style.setProperty("--cw", `${w + colGap + side.offsetWidth}px`);
   } else {
     frame.style.width = "";
     frame.style.height = "";
+    mainEl.style.removeProperty("--cw");
+    mainEl.style.setProperty("--bw", `${frame.offsetWidth}px`);
   }
-  table.style.setProperty("--bw", `${frame.offsetWidth}px`);
 }
-new ResizeObserver(fitBoard).observe(table);
+const fitter = new ResizeObserver(fitBoard);
+fitter.observe(table);
+fitter.observe(mainEl);
 oneScreen.addEventListener("change", fitBoard);
 
 start();
