@@ -1,5 +1,6 @@
 import type { PlayerId } from "../../core/game";
 import type { SearchResult } from "../../bots/mcts";
+import { captureInsight, captureInsightAllowed, captureInsightLine, checkMaterialNumbers, type CaptureInsight, type CaptureRules } from "../../core/capture-insight";
 import { basePacketNumbers, checkNumbers, list, smartLines, type BasePacket, type MoveText, type StrategyTag } from "../../core/packet";
 import {
   applyMove,
@@ -11,6 +12,7 @@ import {
   kindOf,
   kingAt,
   legalMoves,
+  material,
   moveNotation,
   moveRuleIds,
   PIECE_NAMES,
@@ -37,6 +39,30 @@ export interface ShogiPacket extends BasePacket {
   threatens: { sq: string; piece: string }[];
   /** Pieces in hand after the move: [Sente, Gote]. */
   inHand: number[];
+  /** What the move changed, read off the positions before and after it (see insightFacts). */
+  insight?: CaptureInsight;
+}
+
+const RULES: CaptureRules<ShogiState, ShogiMove> = {
+  turn: (s) => s.toMove,
+  passTo: (s, side) => ({ ...s, toMove: side }),
+  moves: legalMoves,
+  apply: applyMove,
+  from: (m) => m.from,
+  to: (m) => m.to,
+  at: (s, c) => s.board[c],
+  value: (s, c) => VALUES[kindOf(s.board[c])] ?? 0,
+  pieceName: (s, c) => PIECE_NAMES[kindOf(s.board[c])],
+  defended: (s, c, by) => attacked(s.board, c, by),
+  inCheck: (s, side) => inCheck(s.board, side),
+  cellName,
+  notation: moveNotation,
+  material: (s) => [material(s, 0), material(s, 1)].map((m) => Math.round(m)),
+};
+
+/** Engine facts on what a move changes: pieces it saves, leaves open or attacks, and mate threats. */
+export function insightFacts(before: ShogiState, move: ShogiMove): { insight: CaptureInsight } {
+  return { insight: captureInsight(RULES, before, move) };
 }
 
 export function buildFactPacket(before: ShogiState, move: ShogiMove, search: SearchResult<ShogiMove>, prevMoverWinPct: number): ShogiPacket {
@@ -89,6 +115,7 @@ export function buildFactPacket(before: ShogiState, move: ShogiMove, search: Sea
     exposed,
     threatens,
     inHand: after.hands.map((h) => h.reduce((a, b) => a + b, 0)),
+    ...insightFacts(before, move),
   };
 }
 
@@ -129,12 +156,13 @@ export function explainMove(p: ShogiPacket): MoveText {
   else if (p.check) why.push("A king in check must escape at once: move, block (a drop counts) or capture the attacker.");
   if (p.legalMoveCount === 1) why.push(`This was ${who}'s only legal move.`);
   const smart = smartLines(p, PLAYER_NAMES);
-  return { what, why: why.join(" "), smart: smart.length ? smart.join(" ") : null };
+  return { what, insight: captureInsightLine(p, PLAYER_NAMES), why: why.join(" "), smart: smart.length ? smart.join(" ") : null };
 }
 
 export function checkTextAgainstPacket(text: string, p: ShogiPacket): string[] {
-  const problems = checkNumbers(text, [...basePacketNumbers(p), ...p.inHand]);
-  const allowed = new Set<string>([p.from ?? "", p.to, p.kingSq ?? "", ...p.threatens.map((t) => t.sq)]);
+  const ins = captureInsightAllowed(p.insight, /[1-9][a-i]/g);
+  const problems = [...checkNumbers(text, [...basePacketNumbers(p), ...p.inHand]), ...checkMaterialNumbers(text, ins.numbers)];
+  const allowed = new Set<string>([p.from ?? "", p.to, p.kingSq ?? "", ...p.threatens.map((t) => t.sq), ...ins.squares]);
   for (const c of p.candidates) for (const m of c.notation.match(/[1-9][a-i]/g) ?? []) allowed.add(m);
   for (const sq of text.match(/\b[1-9][a-i]\b/g) ?? []) if (!allowed.has(sq)) problems.push(`square ${sq} is not in the facts`);
   return problems;
@@ -154,6 +182,9 @@ export function strategyTags(p: ShogiPacket): StrategyTag[] {
     tags.push({ id: "safe", label: "Swing the rook", detail: "A ranging rook: the rook moves across to fight on another file, and the king will castle on the side it left." });
   if (!p.dropped && !p.captured && p.ply < 30 && (p.piece === "gold" || p.piece === "silver" || p.piece === "king")) tags.push({ id: "safe", label: "Build a castle", detail: "Golds and silvers gather around the king to shield it." });
   if (p.exposed) tags.push({ id: "risk", label: "Exposed", detail: `The ${p.promoted ?? p.piece} on ${p.to} can be taken at a loss next move.` });
+  if (p.insight?.mateThreat) tags.push({ id: "threat", label: "Threaten mate", detail: `${p.insight.mateThreat} would be mate next move.` });
+  if (p.insight?.stopsMate) tags.push({ id: "safe", label: "Stop a mate", detail: `Takes away ${p.insight.stopsMate}, which was mate.` });
+  else if (p.insight?.saved.length && !p.captured && !p.insight.hanging.length) tags.push({ id: "safe", label: "Defend", detail: "Ends a threat to one of its own pieces." });
   if (tags.length === 0 || (tags.length === 1 && tags[0].id === "only")) tags.push({ id: "quiet", label: "Improve a piece", detail: "A quiet move that gives a piece more scope." });
   return tags;
 }

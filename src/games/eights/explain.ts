@@ -1,4 +1,5 @@
 import type { SearchResult } from "../../bots/mcts";
+import { insightText } from "../../core/insight";
 import { basePacketNumbers, checkNumbers, smartLines, type BasePacket, type MoveText, type StrategyTag } from "../../core/packet";
 import {
   applyMove,
@@ -36,6 +37,34 @@ export interface EightsPacket extends BasePacket {
   suitHeld: number;
   handEnd: { winner: number | null; points: number; blocked: boolean; values: number[] } | null;
   scores: number[];
+  /** What the move changed (see insightFacts). */
+  insight?: EightsInsight;
+}
+
+export interface EightsInsight {
+  /** Cards of the suit now to follow that are not yet on the discard pile (eights excluded). */
+  suitUnseen: number;
+}
+
+/** Engine facts after a play: how many cards of the suit to follow have not been played yet. */
+export function insightFacts(before: EightsState, move: EightsMove): { insight?: EightsInsight } {
+  if (move.kind !== "play") return {};
+  const after = applyMove(before, move);
+  if (after.hand !== before.hand) return {};
+  const played = after.pile.filter((c) => suitOf(c) === after.suit && !isEight(c)).length;
+  return { insight: { suitUnseen: 12 - played } };
+}
+
+/** Layer 1b: a player close to going out, and a suit running dry. */
+function insightLine(p: EightsPacket): string | null {
+  const ins = p.insight;
+  if (!ins || p.handEnd || p.kind !== "play") return null;
+  const parts: string[] = [];
+  p.cardsLeft.forEach((n, i) => {
+    if (n > 0 && n <= 2) parts.push(`${PLAYER_NAMES[i]} is down to ${n === 1 ? "one card" : "two cards"}.`);
+  });
+  if (ins.suitUnseen <= 3) parts.push(`Only ${ins.suitUnseen === 0 ? "no" : ins.suitUnseen} ${p.suit} besides the eights ${ins.suitUnseen === 1 ? "is" : "are"} still unplayed.`.replace("Only no", "No"));
+  return insightText(parts);
 }
 
 export function buildFactPacket(before: EightsState, move: EightsMove, search: SearchResult<EightsMove>, prevMoverWinPct: number): EightsPacket {
@@ -74,6 +103,7 @@ export function buildFactPacket(before: EightsState, move: EightsMove, search: S
     suitHeld: move.kind === "play" ? handAfter.filter((c) => !isEight(c) && suitOf(c) === move.suit).length : 0,
     handEnd: ended && after.lastHand ? { ...after.lastHand } : null,
     scores: after.scores.slice(),
+    ...insightFacts(before, move)
   };
 }
 
@@ -99,7 +129,7 @@ export function explainMove(p: EightsPacket): MoveText {
   else why.push("A card can be played if it matches the suit or the rank of the top card.");
   const smart = smartLines(p, PLAYER_NAMES);
   if (p.foeStuck && !p.handEnd) smart.push(`${foe} has nothing that fits and will have to draw.`);
-  return { what, why: why.join(" "), smart: smart.length ? smart.join(" ") : null };
+  return { what, insight: insightLine(p), why: why.join(" "), smart: smart.length ? smart.join(" ") : null };
 }
 
 export function checkTextAgainstPacket(text: string, p: EightsPacket): string[] {

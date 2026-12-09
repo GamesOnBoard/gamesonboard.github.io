@@ -546,8 +546,11 @@ function renderBubble(animate: boolean) {
   if (!r || view.step === 0) {
     const start = game.startText(r, r?.options ?? view.options);
     $("bubble-who").textContent = r ? `${r.players[mover].bot.name} · ${PLAYER_NAMES[mover]}` : "";
-    $("what").textContent = r ? start.what : "No game loaded. Open House rules to start one.";
+    const picks = r?.moves.some((m) => m.packet.legalMoveCount > 1 && m.packet.candidates.length > 1);
+    const tip = picks ? " At a key moment, pick a different move from the list and the bots play it out, so you can see where it leads." : "";
+    $("what").textContent = r ? start.what + tip : "No game loaded. Open House rules to start one.";
     $("why").textContent = start.why;
+    $("insight").textContent = "";
     for (const id of start.ruleIds) addRule(id);
     $("smart").textContent = "";
     $("guide-links").innerHTML = "";
@@ -574,6 +577,7 @@ function renderBubble(animate: boolean) {
     }
     aiCard.show(aiMove(r, view.step), ahead, suffix);
   }
+  $("insight").textContent = m.text.insight ?? "";
   $("bubble-key").hidden = !p.keyMoment;
   $("why").textContent = m.text.why;
   for (const id of p.ruleIds) addRule(id);

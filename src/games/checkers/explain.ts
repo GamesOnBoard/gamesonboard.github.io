@@ -1,5 +1,6 @@
 import type { PlayerId } from "../../core/game";
 import type { SearchResult } from "../../bots/mcts";
+import { insightText, standingLine } from "../../core/insight";
 import {
   applyMove,
   countPieces,
@@ -58,11 +59,84 @@ export interface FactPacket {
   /** Opponent pieces the mover threatens to capture next turn. */
   threats: string[];
   materialAfter: { dark: { men: number; kings: number }; light: { men: number; kings: number } };
+  /** What the move changed, read off the positions before and after it (see insightFacts). */
+  insight?: CheckersInsight;
+}
+
+export interface CheckersInsight {
+  /** Mover's pieces the opponent could capture before this move and no longer can. */
+  saved: string[];
+  /** Mover's pieces the opponent can capture now, each with the squares of the pieces that can take it. */
+  openTo: Array<{ square: string; kind: "man" | "king"; by: string[]; wasOpen: boolean }>;
+  /** Opponent pieces the mover now threatens that it did not threaten before. */
+  newThreats: Array<{ square: string; kind: "man" | "king" }>;
+  /** Captures are compulsory and the opponent has one, so their next move must be a capture. */
+  foeMustCapture: boolean;
+  /** Pieces on the board before the move: [Dark, Light]. */
+  piecesBefore: [number, number];
+}
+
+/** Squares the side to move in `s` can capture, with the squares of the pieces that can take each. */
+function capturable(s: CheckersState): Map<string, string[]> {
+  const n = s.options.boardSize;
+  const out = new Map<string, string[]>();
+  for (const m of legalMovesInfo(s).moves)
+    for (const c of m.captures) {
+      const by = out.get(squareName(c, n)) ?? [];
+      const from = squareName(m.from, n);
+      if (!by.includes(from)) by.push(from);
+      out.set(squareName(c, n), by);
+    }
+  return out;
+}
+
+/** Engine facts on what a move changes: threats it ends, opens or creates. */
+export function insightFacts(before: CheckersState, move: CheckersMove): { insight: CheckersInsight } {
+  const n = before.options.boardSize;
+  const me = before.toMove;
+  const foe = (1 - me) as PlayerId;
+  const after = applyMove(before, move);
+  const foeBefore = capturable({ ...before, toMove: foe });
+  const foeAfter = capturable({ ...after, toMove: foe });
+  const mineBefore = capturable({ ...before, toMove: me });
+  const mineAfter = capturable({ ...after, toMove: me });
+  const from = squareName(move.from, n);
+  const to = squareName(move.path[move.path.length - 1], n);
+  // The moved piece counts as saved only if it is safe on its new square.
+  const saved = [...foeBefore.keys()].filter((sq) => !foeAfter.has(sq) && !(sq === from && foeAfter.has(to))).sort();
+  const kind = (sq: string) => (isKing(after.board[parseName(sq, n)]) ? "king" : "man") as "man" | "king";
+  const openTo = [...foeAfter.entries()]
+    .map(([square, by]) => ({ square, kind: kind(square), by: by.sort(), wasOpen: foeBefore.has(square) }))
+    .sort((a, b) => a.square.localeCompare(b.square));
+  const newThreats = [...mineAfter.keys()]
+    .filter((sq) => !mineBefore.has(sq))
+    .sort()
+    .map((square) => ({ square, kind: kind(square) }));
+  const pieces = (s: CheckersState, p: PlayerId) => {
+    const c = countPieces(s, p);
+    return c.men + c.kings;
+  };
+  return {
+    insight: {
+      saved,
+      openTo,
+      newThreats,
+      foeMustCapture: before.options.mandatoryCapture && foeAfter.size > 0,
+      piecesBefore: [pieces(before, 0), pieces(before, 1)],
+    },
+  };
+}
+
+function parseName(name: string, n: number): number {
+  for (let sq = 0; sq < n * n; sq++) if (squareName(sq, n) === name) return sq;
+  return -1;
 }
 
 export interface MoveText {
   /** Layer 1, always shown: one sentence on what happened. */
   what: string;
+  /** Layer 1b, under the headline: what the move changes. */
+  insight?: string | null;
   /** Layer 2, on tap: why the move is allowed (rule ids give the full text). */
   why: string;
   /** Layer 3, key moments only: why it is a good (or bad) choice. */
@@ -129,6 +203,7 @@ export function buildFactPacket(
     piecesAtRisk: [...atRisk].sort(),
     threats: [...threats].sort(),
     materialAfter: { dark: countPieces(after, 0), light: countPieces(after, 1) },
+    ...insightFacts(before, move),
   };
 }
 
@@ -200,6 +275,8 @@ export function explainMove(p: FactPacket): MoveText {
       parts.push(
         `Key moment: after this move, ${other}'s bot rates its chance to win at ${p.reaction.winPct}%, ${dir} ${Math.abs(p.reaction.swing)} points from before.`,
       );
+      const standing = standingLine(p, PLAYER_NAMES);
+      if (standing) parts.push(standing);
     }
     if (alt) {
       parts.push(`The bot rated this move at ${p.winPct}% to win, against ${alt.winRate}% for its next choice, ${alt.notation}.`);
@@ -207,7 +284,54 @@ export function explainMove(p: FactPacket): MoveText {
     smart = parts.length > 0 ? parts.join(" ") : null;
   }
 
-  return { what, why: whyParts.join(" "), smart };
+  return { what, insight: insightLine(p), why: whyParts.join(" "), smart };
+}
+
+const KINDS = { man: ["man", "men"], king: ["king", "kings"] } as const;
+
+/** "the man on d4", "the men on d4 and f4", "the pieces on d4 and f4" */
+function pieces(items: Array<{ square: string; kind: "man" | "king" }>): string {
+  const kinds = new Set(items.map((i) => i.kind));
+  const noun = kinds.size > 1 ? "pieces" : KINDS[items[0].kind][items.length > 1 ? 1 : 0];
+  return `the ${noun} on ${list(items.map((i) => i.square))}`;
+}
+
+/** Layer 1b: what the move changes, from the insight facts. At most two sentences. */
+function insightLine(p: FactPacket): string | null {
+  const ins = p.insight;
+  if (!ins) return null;
+  const who = PLAYER_NAMES[p.player];
+  const foe = PLAYER_NAMES[1 - p.player];
+  const parts: string[] = [];
+  if (p.captured.length > 0) {
+    const m = p.materialAfter;
+    const mine = p.player === 0 ? m.dark : m.light;
+    const theirs = p.player === 0 ? m.light : m.dark;
+    const a = mine.men + mine.kings;
+    const b = theirs.men + theirs.kings;
+    const was = ins.piecesBefore[p.player] - ins.piecesBefore[1 - p.player];
+    if (a === b) parts.push(`That levels the pieces at ${a} each.`);
+    else if (a > b) parts.push(`${who} ${was > 0 ? "is now further ahead" : "goes ahead"}, ${a} pieces to ${b}.`);
+    else parts.push(`${foe} is still ahead, ${b} pieces to ${a}.`);
+  }
+  const moved = p.to;
+  if (ins.openTo.length > 0) {
+    const by = [...new Set(ins.openTo.flatMap((o) => o.by))].sort();
+    const still = ins.openTo.every((o) => o.wasOpen);
+    const self = ins.openTo.length === 1 && ins.openTo[0].square === moved;
+    const head = still
+      ? `${pieces(ins.openTo).replace(/^the/, "The")} ${ins.openTo.length > 1 ? "are" : "is"} still open to a jump`
+      : self
+        ? `It leaves the ${ins.openTo[0].kind} open to a jump`
+        : `It leaves ${pieces(ins.openTo)} open to a jump`;
+    parts.push(`${head} from ${list(by)}${ins.foeMustCapture ? `, and captures are compulsory, so ${foe} must take.` : "."}`);
+  } else if (ins.saved.length > 0) {
+    parts.push(ins.saved.length === 1 && ins.saved[0] === p.from ? `It moves the ${p.pieceKind} out of danger.` : `It ends ${foe}'s threat to ${list(ins.saved)}.`);
+  }
+  if (ins.newThreats.length > 0) {
+    parts.push(`${who} now threatens to jump ${pieces(ins.newThreats)}.`);
+  }
+  return insightText(parts);
 }
 
 /**
@@ -224,6 +348,7 @@ export function checkTextAgainstPacket(text: string, p: FactPacket): string[] {
     ...p.piecesAtRisk,
     ...p.threats,
     ...p.candidates.flatMap((c) => c.notation.split(/[-x]/)),
+    ...(p.insight ? [...p.insight.saved, ...p.insight.newThreats.map((t) => t.square), ...p.insight.openTo.flatMap((o) => [o.square, ...o.by])] : []),
   ]);
   const allowedNumbers = new Set<string>([
     String(p.winPct),
@@ -235,7 +360,9 @@ export function checkTextAgainstPacket(text: string, p: FactPacket): string[] {
   for (const sq of text.match(/\b[a-j](?:10|[1-9])\b/g) ?? []) {
     if (!allowedSquares.has(sq)) problems.push(`square ${sq} is not in the facts`);
   }
-  for (const pct of text.match(/\b\d+(?=%| points)/g) ?? []) {
+  const m = p.materialAfter;
+  allowedNumbers.add(String(m.dark.men + m.dark.kings)).add(String(m.light.men + m.light.kings)).add(String(p.captured.length));
+  for (const pct of text.match(/\b\d+(?=%| points| pieces| each)|(?<=pieces to )\d+/g) ?? []) {
     if (!allowedNumbers.has(pct)) problems.push(`number ${pct} is not in the facts`);
   }
   return problems;

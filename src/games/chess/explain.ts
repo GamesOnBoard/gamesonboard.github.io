@@ -1,6 +1,7 @@
 import type { PlayerId } from "../../core/game";
 import type { SearchResult } from "../../bots/mcts";
 import { basePacketNumbers, checkNumbers, list, smartLines, type BasePacket, type MoveText, type StrategyTag } from "../../core/packet";
+import { captureInsight, captureInsightAllowed, captureInsightLine, checkMaterialNumbers, type CaptureInsight, type CaptureRules } from "../../core/capture-insight";
 import {
   applyMove,
   attacked,
@@ -40,6 +41,8 @@ export interface ChessPacket extends BasePacket {
   /** Enemy pieces (square and name) the moved piece now attacks and could win. */
   threatens: { sq: string; piece: string }[];
   material: number[];
+  /** What the move changed, read off the positions before and after it (see insightFacts). */
+  insight?: CaptureInsight;
 }
 
 /** Squares a piece on `from` attacks (captures included), on board `b`. */
@@ -53,6 +56,28 @@ function attacksFrom(b: number[], from: number): number[] {
     if (attacked(only, t, side)) out.push(t);
   }
   return out;
+}
+
+const RULES: CaptureRules<ChessState, ChessMove> = {
+  turn: (s) => s.toMove,
+  passTo: (s, side) => ({ ...s, toMove: side, ep: -1 }),
+  moves: legalMoves,
+  apply: applyMove,
+  from: (m) => m.from,
+  to: (m) => m.to,
+  at: (s, c) => s.board[c],
+  value: (s, c) => VALUES[kindOf(s.board[c])],
+  pieceName: (s, c) => PIECE_NAMES[kindOf(s.board[c])],
+  defended: (s, c, by) => attacked(s.board, c, by),
+  inCheck: (s, side) => inCheck(s.board, side),
+  cellName,
+  notation: moveNotation,
+  material: (s) => [material(s.board, 0), material(s.board, 1)].map((m) => Math.round(m)),
+};
+
+/** Engine facts on what a move changes: pieces it saves, leaves open or attacks, and mate threats. */
+export function insightFacts(before: ChessState, move: ChessMove): { insight: CaptureInsight } {
+  return { insight: captureInsight(RULES, before, move) };
 }
 
 export function buildFactPacket(before: ChessState, move: ChessMove, search: SearchResult<ChessMove>, prevMoverWinPct: number): ChessPacket {
@@ -108,6 +133,7 @@ export function buildFactPacket(before: ChessState, move: ChessMove, search: Sea
     exposed,
     threatens,
     material: [material(after.board, 0), material(after.board, 1)].map((m) => Math.round(m)),
+    ...insightFacts(before, move),
   };
 }
 
@@ -140,12 +166,13 @@ export function explainMove(p: ChessPacket): MoveText {
   else if (p.check) why.push("A king in check must get out of it at once: move, block or capture the attacker.");
   if (p.legalMoveCount === 1) why.push(`This was ${who}'s only legal move.`);
   const smart = smartLines(p, PLAYER_NAMES);
-  return { what, why: why.join(" "), smart: smart.length ? smart.join(" ") : null };
+  return { what, insight: captureInsightLine(p, PLAYER_NAMES), why: why.join(" "), smart: smart.length ? smart.join(" ") : null };
 }
 
 export function checkTextAgainstPacket(text: string, p: ChessPacket): string[] {
-  const problems = checkNumbers(text, basePacketNumbers(p));
-  const allowed = new Set<string>([p.from, p.to, p.kingSq ?? "", ...p.threatens.map((t) => t.sq)]);
+  const ins = captureInsightAllowed(p.insight, /[a-h][1-8]/g);
+  const problems = [...checkNumbers(text, basePacketNumbers(p)), ...checkMaterialNumbers(text, ins.numbers)];
+  const allowed = new Set<string>([p.from, p.to, p.kingSq ?? "", ...p.threatens.map((t) => t.sq), ...ins.squares]);
   for (const c of p.candidates) for (const m of c.notation.match(/[a-h][1-8]/g) ?? []) allowed.add(m);
   for (const sq of text.match(/\b[a-h][1-8]\b/g) ?? []) if (!allowed.has(sq)) problems.push(`square ${sq} is not in the facts`);
   return problems;
@@ -171,6 +198,9 @@ export function strategyTags(p: ChessPacket): StrategyTag[] {
   if (p.piece === "king" && !p.castle && !p.check && Math.max(...p.material) <= 16 && "cdef".includes(p.to[0]) && "3456".includes(p.to[1]))
     tags.push({ id: "safe", label: "Active king", detail: "With most pieces traded, the king is safe to walk to the centre, where it supports pawns and attacks enemy ones." });
   if (p.exposed) tags.push({ id: "risk", label: "Exposed", detail: `The ${p.promo ?? p.piece} on ${p.to} can be taken at a loss next move.` });
+  if (p.insight?.mateThreat) tags.push({ id: "threat", label: "Threaten mate", detail: `${p.insight.mateThreat} would be mate next move.` });
+  if (p.insight?.stopsMate) tags.push({ id: "safe", label: "Stop a mate", detail: `Takes away ${p.insight.stopsMate}, which was mate.` });
+  else if (p.insight?.saved.length && !p.captured && !p.insight.hanging.length) tags.push({ id: "safe", label: "Defend", detail: "Ends a threat to one of its own pieces." });
   if (tags.length === 0 || (tags.length === 1 && tags[0].id === "only")) tags.push({ id: "quiet", label: "Improve a piece", detail: "A quiet move that gives a piece more scope." });
   return tags;
 }

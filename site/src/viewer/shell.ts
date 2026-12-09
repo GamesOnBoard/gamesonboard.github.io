@@ -53,7 +53,7 @@ export function mountShell(title: string): void {
               <input id="scrub" type="range" min="0" max="0" value="0" aria-label="Move" />
               <span id="move-count" class="move-count" aria-hidden="true"></span>
             </div>
-            <button id="btn-key" type="button" class="key" title="Jump to the next key moment">Next key moment</button>
+            <button id="btn-key" type="button" class="key" title="Jump to the next key moment, where you can try other moves">Next key moment</button>
           </div>
         </div>
 
@@ -68,6 +68,7 @@ export function mountShell(title: string): void {
               </div>
               <div id="ai-panel" class="ai-panel" hidden></div>
               <p id="what" class="what"></p>
+              <p id="insight" class="insight"></p>
               <p id="ai-note" class="ai-note" hidden></p>
               <p id="ai-std" class="ai-std" hidden></p>
               <div class="part" id="part-strategy">

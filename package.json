@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "simulate": "tsx scripts/simulate.ts",
     "retext": "tsx scripts/retext.ts",
+    "refresh": "tsx scripts/refresh.ts",
     "dev": "vite site",
     "build": "vite build site",
     "preview": "vite preview site",

@@ -5,7 +5,7 @@ import type { GameResult } from "../../core/game";
 import type { BotLevel } from "../../bots/mcts";
 import { YACHT_LEVELS, yachtSearch, type YachtLevel } from "./bot";
 import { applyMove, gameResult, initialState, PLAYER_NAMES, rollDice, type YachtMove, moveNotation, type YachtState } from "./engine";
-import { buildFactPacket, checkTextAgainstPacket, explainMove, type YachtPacket } from "./explain";
+import { buildFactPacket, checkTextAgainstPacket, explainMove, insightFacts, type YachtPacket } from "./explain";
 import type { YachtOptions } from "./options";
 
 export interface YachtReplayMove {
@@ -63,9 +63,10 @@ export function simulateGame(args: SimulateArgs): YachtReplay {
       return { move, packet, before: state };
     },
     react: (ps) => attachReactions(ps, undefined, (p) => (p as YachtPacket).kind !== "roll" && p.legalMoveCount <= 1),
+    enrich: (s, m) => insightFacts(s, m),
     record: (move, packet) => {
       const text = explainMove(packet);
-      const problems = [text.what, text.why, text.smart ?? ""].flatMap((t) => checkTextAgainstPacket(t, packet));
+      const problems = [text.what, text.insight ?? "", text.why, text.smart ?? ""].flatMap((t) => checkTextAgainstPacket(t, packet));
       if (problems.length) throw new Error(`Explanation failed the fact check: ${problems.join("; ")}`);
       return { move, packet, text };
     },

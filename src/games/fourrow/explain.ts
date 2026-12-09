@@ -1,5 +1,6 @@
 import type { PlayerId } from "../../core/game";
 import type { SearchResult } from "../../bots/mcts";
+import { insightText } from "../../core/insight";
 import { basePacketNumbers, checkNumbers, list, smartLines, type BasePacket, type MoveText, type StrategyTag } from "../../core/packet";
 import {
   applyMove,
@@ -34,6 +35,49 @@ export interface FourRowPacket extends BasePacket {
   foeWins: string[];
   /** The move fills the cell just below an opponent's winning cell. */
   givesFoe: string[];
+  /** What the move changed (see insightFacts). */
+  insight?: FourRowInsight;
+}
+
+export interface FourRowInsight {
+  /** Opponent's winning cells for later (not yet playable) that this disc filled. */
+  spoiled: string[];
+  /** Empty cells that would complete a four, before and after the move: [mover, opponent]. */
+  spacesBefore: [number, number];
+  spacesAfter: [number, number];
+}
+
+/** Engine facts: future winning cells this disc took away, and how many each side has. */
+export function insightFacts(before: FourRowState, move: FourRowMove): { insight: FourRowInsight } {
+  const p = before.toMove;
+  const foe = (1 - p) as PlayerId;
+  const after = applyMove(before, move);
+  const foeBefore = winningCells(before, mark(foe));
+  const playableBefore = playableWins({ ...before, toMove: foe }, mark(foe));
+  const spoiled = move.pop ? [] : foeBefore.filter((x) => after.grid[x] !== 0 && before.grid[x] === 0 && !playableBefore.includes(x));
+  return {
+    insight: {
+      spoiled: spoiled.map((x) => cellName(before.rows, x)),
+      spacesBefore: [winningCells(before, mark(p)).length, foeBefore.length],
+      spacesAfter: [winningCells(after, mark(p)).length, winningCells(after, mark(foe)).length],
+    },
+  };
+}
+
+/** Layer 1b: winning spaces taken away, and who has more, in plain words. */
+function insightLine(p: FourRowPacket): string | null {
+  const ins = p.insight;
+  if (!ins || p.won.length) return null;
+  const who = PLAYER_NAMES[p.player];
+  const foe = PLAYER_NAMES[1 - p.player];
+  const parts: string[] = [];
+  if (ins.spoiled.length) parts.push(`It also takes ${list(ins.spoiled)}, a space that would have completed a ${foe} four later on.`);
+  const [a, b] = ins.spacesAfter;
+  if (a !== ins.spacesBefore[0] || b !== ins.spacesBefore[1]) {
+    if (a === 0 && b === 0) parts.push("Neither side has a space that would complete a four.");
+    else parts.push(`Spaces that would complete a four: ${who} ${a}, ${foe} ${b}.`);
+  }
+  return insightText(parts);
 }
 
 export function buildFactPacket(
@@ -77,6 +121,7 @@ export function buildFactPacket(
     laterThreats: myAfterAll.filter((x) => !myPlayable.includes(x)).map(name),
     foeWins: foeAfter.map(name),
     givesFoe: move.pop ? [] : foeAll.filter((x) => x === cellIdx + 1 && x % before.rows !== 0).map(name),
+    ...insightFacts(before, move)
   };
 }
 
@@ -92,7 +137,7 @@ export function explainMove(p: FourRowPacket): MoveText {
   if (p.won.length) why.push("Four in a straight line, in any direction, wins the game.");
   if (p.legalMoveCount === 1) why.push(`This was ${who}'s only legal move.`);
   const smart = smartLines(p, PLAYER_NAMES);
-  return { what, why: why.join(" "), smart: smart.length ? smart.join(" ") : null };
+  return { what, insight: insightLine(p), why: why.join(" "), smart: smart.length ? smart.join(" ") : null };
 }
 
 export function checkTextAgainstPacket(text: string, p: FourRowPacket): string[] {
@@ -105,6 +150,7 @@ export function checkTextAgainstPacket(text: string, p: FourRowPacket): string[]
     ...p.laterThreats,
     ...p.foeWins,
     ...p.givesFoe,
+    ...(p.insight?.spoiled ?? []),
     ...p.candidates.map((c) => c.notation.replace("pull ", "")),
   ]);
   for (const sq of text.match(/\b[a-i][1-7]\b/g) ?? []) if (!allowed.has(sq)) problems.push(`cell ${sq} is not in the facts`);

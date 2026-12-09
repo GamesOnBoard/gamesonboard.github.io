@@ -25,7 +25,7 @@ export const shogiGuide: StrategyGuide = {
         "Promoted rooks (dragons) and bishops (horses) are the strongest pieces in the game.",
         "Trades are not neutral as in chess: whoever can use the traded pieces first as drops gains.",
       ],
-      tags: ["Capture", "Exposed", "Promotion"],
+      tags: ["Capture", "Exposed", "Promotion", "Defend"],
     },
     {
       id: "drops",
@@ -47,7 +47,7 @@ export const shogiGuide: StrategyGuide = {
         "Once promoted, a dragon behind enemy lines can pick off loose pieces and support mating drops.",
         "In the endgame, speed beats material: count how many moves each side needs to mate the other.",
       ],
-      tags: ["Checkmate", "Improve a piece", "Only move"],
+      tags: ["Checkmate", "Improve a piece", "Only move", "Threaten mate", "Stop a mate"],
     },
     {
       id: "rook-styles",

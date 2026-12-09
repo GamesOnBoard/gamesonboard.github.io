@@ -1,5 +1,6 @@
 import type { PlayerId } from "../../core/game";
 import type { SearchResult } from "../../bots/mcts";
+import { insightText } from "../../core/insight";
 import { basePacketNumbers, checkNumbers, list, smartLines, type BasePacket, type MoveText, type StrategyTag } from "../../core/packet";
 import {
   applyMove,
@@ -40,6 +41,42 @@ export interface MorrisPacket extends BasePacket {
   theirs: { board: number; hand: number };
   /** The move left a mill that can be reopened and closed again ("running mill"). */
   opensMill: boolean;
+  /** What the move changed (see insightFacts). */
+  insight?: MorrisInsight;
+}
+
+export interface MorrisInsight {
+  /** Opponent's legal moves after the move, and before it (as if it were their turn); null while they still place or fly. */
+  foeMoves: number | null;
+  foeMovesBefore: number | null;
+}
+
+/** Engine facts: how boxed in the opponent is, once they slide. */
+export function insightFacts(before: MorrisState, move: MorrisMove): { insight: MorrisInsight } {
+  const foe = (1 - before.toMove) as PlayerId;
+  const after = applyMove(before, move);
+  const slides = (s: MorrisState) => (legalMovesInfo(s).phase === "move" ? legalMovesInfo(s).moves.length : null);
+  return { insight: { foeMoves: slides(after), foeMovesBefore: slides({ ...before, toMove: foe }) } };
+}
+
+/** Layer 1b: pieces left after a removal, and an opponent running out of moves. */
+function insightLine(p: MorrisPacket): string | null {
+  const ins = p.insight;
+  if (!ins) return null;
+  const who = PLAYER_NAMES[p.player];
+  const foe = PLAYER_NAMES[1 - p.player];
+  const parts: string[] = [];
+  if (p.removed) {
+    const a = p.mine.board + p.mine.hand;
+    const b = p.theirs.board + p.theirs.hand;
+    if (b < 3) return null;
+    parts.push(a === b ? `Both sides have ${a} pieces.` : `${a > b ? who : foe} leads ${Math.max(a, b)} pieces to ${Math.min(a, b)}.`);
+  }
+  const n = ins.foeMoves;
+  if (n !== null && n > 0 && n <= 3 && n !== ins.foeMovesBefore) {
+    parts.push(`${foe} has only ${n === 1 ? "one legal move" : `${n} legal moves`}; a player who cannot move loses.`);
+  }
+  return insightText(parts);
 }
 
 export function buildFactPacket(
@@ -94,6 +131,7 @@ export function buildFactPacket(
     mine: { board: onBoard(after, p), hand: after.inHand[p] },
     theirs: { board: onBoard(after, foe), hand: after.inHand[foe] },
     opensMill,
+    ...insightFacts(before, move)
   };
 }
 
@@ -119,7 +157,7 @@ export function explainMove(p: MorrisPacket): MoveText {
   if (p.legalMoveCount === 1) why.push(`This was ${who}'s only legal move.`);
 
   const smart = smartLines(p, PLAYER_NAMES);
-  return { what, why: why.join(" "), smart: smart.length ? smart.join(" ") : null };
+  return { what, insight: insightLine(p), why: why.join(" "), smart: smart.length ? smart.join(" ") : null };
 }
 
 export function checkTextAgainstPacket(text: string, p: MorrisPacket): string[] {

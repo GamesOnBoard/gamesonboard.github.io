@@ -1,3 +1,4 @@
+import { insightText } from "../../core/insight";
 import type { SearchResult } from "../../bots/mcts";
 import { smartLines, type BasePacket, type MoveText, type StrategyTag } from "../../core/packet";
 import { handCount, type SpadesCandidate } from "./bot";
@@ -43,6 +44,46 @@ export interface SpadesPacket extends BasePacket {
   expected: number | null;
   nextExpected: { card: string; points: number } | null;
   scores: number[];
+  /** What the move changed (see insightFacts). */
+  insight?: SpadesInsight;
+}
+
+export interface SpadesInsight {
+  /** After a trick ends mid-hand: tricks won and bid per team, and tricks still to play. */
+  teams: Array<{ won: number; bid: number }>;
+  tricksLeft: number;
+  /** Nil bidders who have now taken a trick. */
+  nilsBroken: number[];
+}
+
+/** Engine facts after a trick ends mid-hand: both teams against their bids, and broken nils. */
+export function insightFacts(before: SpadesState, move: SpadesMove): { insight?: SpadesInsight } {
+  if (move.kind !== "play" || before.trick.length !== 3 || before.hands[before.toMove].length === 1) return {};
+  const trickNow = [...before.trick, { seat: before.toMove, card: move.card }];
+  const w = trickWinner(trickNow);
+  const won = before.won.map((x, i) => (i === w ? x + 1 : x));
+  const teams = [0, 1].map((t) => ({ won: won[t] + won[t + 2], bid: (before.bids[t] ?? 0) + (before.bids[t + 2] ?? 0) }));
+  const nilsBroken = before.bids[w] === 0 && before.won[w] === 0 ? [w] : [];
+  return { insight: { teams, tricksLeft: 13 - (before.tricks.length + 1), nilsBroken } };
+}
+
+/** Layer 1b: the other team's contract, and contracts that can no longer be made. */
+function insightLine(p: SpadesPacket): string | null {
+  const ins = p.insight;
+  if (!ins || !p.trick) return null;
+  const parts: string[] = [];
+  for (const q of ins.nilsBroken) parts.push(`${PLAYER_NAMES[q]}'s nil has failed.`);
+  const winTeam = p.trick.winner === "South" || p.trick.winner === "North" ? 0 : 1;
+  const other = 1 - winTeam;
+  const t = ins.teams[other];
+  if (t.bid > 0) {
+    const need = t.bid - t.won;
+    if (need > ins.tricksLeft) parts.push(`${TEAM_NAMES[other]} can no longer make their bid of ${t.bid}: they need ${need} of the ${ins.tricksLeft} tricks left.`);
+    else if (need > 0) parts.push(`${TEAM_NAMES[other]} have ${t.won} of their ${t.bid}, with ${ins.tricksLeft} tricks left to play.`);
+  }
+  const mine = ins.teams[winTeam];
+  if (mine.bid > 0 && mine.won === mine.bid) parts.push(`${TEAM_NAMES[winTeam]} have made their bid; any further trick is an overtrick, a bag.`);
+  return insightText(parts);
 }
 
 /** Rough match chance from team scores plus the expected net this hand. Guess, to tune. */
@@ -130,6 +171,7 @@ export function buildFactPacket(before: SpadesState, move: SpadesMove, search: S
     handEnd,
     expected: legal.length > 1 ? teamNet(mine.expected) : null,
     nextExpected: legal.length > 1 && next ? { card: cardName((next.move as { card: number }).card), points: teamNet(next.expected) } : null,
+    ...insightFacts(before, move)
   };
 }
 
@@ -161,7 +203,7 @@ export function explainMove(p: SpadesPacket): MoveText {
   if (p.legalMoveCount === 1) why.push(`This was ${who}'s only legal card.`);
   const smart = smartLines(p, PLAYER_NAMES);
   if (p.expected !== null && p.nextExpected && p.nextExpected.points !== p.expected) smart.push(`${who}'s bot expects its team to net about ${p.expected} points for the rest of this hand with this card, against ${p.nextExpected.points} with the ${p.nextExpected.card}.`);
-  return { what, why: why.join(" "), smart: smart.length ? smart.join(" ") : null };
+  return { what, insight: insightLine(p), why: why.join(" "), smart: smart.length ? smart.join(" ") : null };
 }
 
 export function checkTextAgainstPacket(text: string, p: SpadesPacket): string[] {

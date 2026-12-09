@@ -5,7 +5,7 @@ import type { GameResult } from "../../core/game";
 import type { BotLevel } from "../../bots/mcts";
 import { UR_LEVELS, urSearch, type UrLevel } from "./bot";
 import { applyMove, gameResult, initialState, PLAYER_NAMES, rollDice, moveNotation, type UrState, type UrMove } from "./engine";
-import { buildFactPacket, checkTextAgainstPacket, explainMove, type UrPacket } from "./explain";
+import { buildFactPacket, checkTextAgainstPacket, explainMove, insightFacts, type UrPacket } from "./explain";
 import type { UrOptions } from "./options";
 
 export interface UrReplayMove {
@@ -64,10 +64,11 @@ export function simulateGame(args: SimulateArgs): UrReplay {
       return { move, packet, before: state };
     },
     react: (ps) => attachReactions(ps),
+    enrich: (s, m) => insightFacts(s, m),
     record: (move, packet) => {
       const { roll, from } = move;
       const text = explainMove(packet);
-      const problems = [text.what, text.why, text.smart ?? ""].flatMap((t) => checkTextAgainstPacket(t, packet));
+      const problems = [text.what, text.insight ?? "", text.why, text.smart ?? ""].flatMap((t) => checkTextAgainstPacket(t, packet));
       if (problems.length) throw new Error(`Explanation failed the fact check: ${problems.join("; ")}`);
       return { roll, from, packet, text };
     },

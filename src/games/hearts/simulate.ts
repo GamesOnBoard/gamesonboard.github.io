@@ -4,7 +4,7 @@ import { attachReactions, type MoveText, type ReplayOf } from "../../core/packet
 import type { GameResult } from "../../core/game";
 import { HEARTS_LEVELS, heartsSearch, type HeartsLevel } from "./bot";
 import { applyMove, gameResult, initialState, PLAYER_NAMES, type HeartsMove, cardName, type HeartsState } from "./engine";
-import { buildFactPacket, checkTextAgainstPacket, explainMove, type HeartsPacket } from "./explain";
+import { buildFactPacket, checkTextAgainstPacket, explainMove, insightFacts, type HeartsPacket } from "./explain";
 import type { HeartsOptions } from "./options";
 
 export interface HeartsReplayMove {
@@ -60,9 +60,10 @@ export function simulateGame(args: SimulateArgs): HeartsReplay {
       return { move, packet, before: state };
     },
     react: (ps) => attachReactions(ps, 10),
+    enrich: (s, m) => insightFacts(s, m),
     record: (move, packet) => {
       const text = explainMove(packet);
-      const problems = [text.what, text.why, text.smart ?? ""].flatMap((t) => checkTextAgainstPacket(t, packet));
+      const problems = [text.what, text.insight ?? "", text.why, text.smart ?? ""].flatMap((t) => checkTextAgainstPacket(t, packet));
       if (problems.length) throw new Error(`Explanation failed the fact check: ${problems.join("; ")}`);
       return { move, packet, text };
     },
