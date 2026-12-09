@@ -23,11 +23,12 @@ describe("checkers AI facts", () => {
     }
   });
 
-  it("give the model the key-moment swing and the alternative", () => {
+  it("give the model the key-moment swing but no percentages to misread otherwise", () => {
     const prompt = aiUserPrompt(factsOf(keyMove));
     expect(prompt).toContain("key moment");
     expect(prompt).toContain(`${keyMove.packet.reaction!.winPct}%`);
-    expect(prompt).toContain(keyMove.packet.candidates[1].notation);
+    expect(prompt).not.toContain(keyMove.packet.candidates[1].notation);
+    expect(aiUserPrompt(factsOf(quietMove))).not.toMatch(/\d%/);
   });
 });
 
@@ -65,5 +66,32 @@ describe("quiet moves", () => {
     const q = quietMove.packet as FactPacket;
     const text = `${PLAYER_NAMES[q.player]} steps from ${q.from} to ${q.to}, building up without leaving anything open to capture.`;
     expect(checkersAi.check(text, q, factsOf(quietMove))).toEqual([]);
+  });
+});
+
+// Lines Qwen3 1.7B really wrote for English games 1 and 2 (run on a MacBook Air, 2026-12-09).
+describe("real model lines", () => {
+  const english = replays.filter((r) => r.presetId === "english");
+  const at = (g: number, m: number) => english[g - 1].moves[m - 1];
+  const check = (g: number, m: number, text: string) => checkersAi.check(text, at(g, m).packet as FactPacket, factsOf(at(g, m))).join("; ");
+
+  it("match the stored games", () => {
+    expect(at(1, 7).text.what).toBe("Dark's man jumps from a3 to c5, capturing Light's man on b4.");
+    expect(at(2, 74).text.what).toBe("Light moves a man from d2 to e1. It reaches the far row and is crowned king.");
+  });
+
+  it("rejects the errors the first guardrail missed", () => {
+    expect(check(1, 7, "Dark captures Light's piece on b4. Dark's move ends the game.")).toContain("result");
+    expect(check(1, 17, "Dark builds up by moving from c3 to b4. Their bot rates this move 64% better than c1-d2.")).not.toBe("");
+    expect(check(1, 25, "Dark builds up with a1-b2, improving position at 69%. Light's best move is c1-d2 at 64%.")).not.toBe("");
+    expect(check(1, 36, "Light's move to g5 strengthens the position, improving the board. The bot rates this move 31%, while the next best option is rated 2%.")).not.toBe("");
+    expect(check(1, 44, 'Light moves man from g5 to f4. Strategy idea "Make a threat" applies.')).toContain("label");
+    expect(check(2, 74, "Light crowned king on e1, strengthening the position. Bot rates win at 2% after moving d2-c1.")).not.toBe("");
+  });
+
+  it("still accepts its faithful lines", () => {
+    expect(check(1, 33, "Dark crowned king by moving from c7 to b8.")).toBe("");
+    expect(check(1, 67, "Dark's king jumped from e5 to g3, capturing Light's king on f4.")).toBe("");
+    expect(check(2, 47, "Dark's king jumps from c7 to g3, capturing d6 and f4. Light's bot now rates itself at 6%, down 40 points.")).toBe("");
   });
 });

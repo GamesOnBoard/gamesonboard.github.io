@@ -15,9 +15,9 @@ export interface AiCommentary<P extends BasePacket> {
 
 export const AI_SYSTEM_PROMPT = [
   "You are a friendly board game coach commenting live on a game between two bots, for a beginner.",
-  "Rewrite the FACTS as 2 short sentences of commentary, at most 45 words in total.",
-  "Rules: use only the FACTS. Do not add squares, numbers, pieces, threats or plans that the FACTS do not state.",
-  "Copy square names (like c3) and percentages exactly. Say who moved by colour. No lists, no headings, no emoji.",
+  "Using only the FACTS, write 2 short sentences, at most 40 words: what the move did, then why it helps or what it risks, in plain words.",
+  "Do not add squares, numbers, moves, pieces, threats, plans or results that the FACTS do not state. The game is not over.",
+  "Avoid percentages unless it is a key moment. Copy square names (like c3) exactly. Say who moved by colour. No quotes, labels, lists or emoji.",
 ].join(" ");
 
 export function aiUserPrompt(facts: string[]): string {
@@ -47,6 +47,10 @@ export function checkAiBasics(text: string, facts: string[]): string[] {
   // Numbers glued to a letter (square names like c3) are checked by the game.
   for (const n of text.match(/(?<![A-Za-z\d])\d+(?![A-Za-z\d])/g) ?? []) {
     if (!allowed.has(n)) problems.push(`number ${n} is not in the facts`);
+  }
+  // A percentage must be a percentage in the facts, not a piece count that happens to match.
+  for (const pct of text.match(/\d+(?=\s*(%|percent))/g) ?? []) {
+    if (!factText.includes(`${pct}%`)) problems.push(`${pct}% is not a percentage in the facts`);
   }
   return problems;
 }

@@ -184,6 +184,9 @@ button:disabled { opacity: 0.6; cursor: wait; }
 .what.ai-written { margin-bottom: 4px; font: 500 clamp(17px, 1.35vw, 19px)/1.42 var(--body); letter-spacing: 0; }
 .ai-note { margin: 0 0 12px; font-size: 0.78rem; color: var(--muted-ink); }
 .ai-note.pending { animation: dot 1.4s infinite ease-in-out; }
+.ai-note .ai-compare { font-size: inherit; padding: 0; min-height: 0; margin: 0; }
+.ai-std { margin: -4px 0 12px; padding: 8px 12px; border-left: 3px solid #cfc5b1; background: #efe8da; border-radius: 0 8px 8px 0; font-size: 0.9rem; color: #3c423f; }
+.ai-std b { font-weight: 600; color: var(--muted-ink); font-size: 0.82rem; }
 .part { border-top: 1px solid #ddd4c2; padding-top: 12px; }
 .part h2 { font: 600 0.8rem var(--body); color: var(--muted-ink); margin-bottom: 8px; }
 .tags { display: grid; gap: 6px; margin-bottom: 8px; }

@@ -36,6 +36,15 @@ export function mountAiCommentary<P extends BasePacket>(
   const btn = $("ai-btn");
   const panel = $("ai-panel");
   const note = $("ai-note");
+  const std = $("ai-std");
+  const COMPARE = "onboard.ai.compare";
+  let compare = (() => {
+    try {
+      return localStorage.getItem(COMPARE) === "on";
+    } catch {
+      return false;
+    }
+  })();
   const what = $("what");
   btn.hidden = false;
 
@@ -55,20 +64,50 @@ export function mountAiCommentary<P extends BasePacket>(
   }
 
   /** The text to show for a model result, or why it was not shown. */
-  function judge(r: AiResult, m: AiMove<P>, facts: string[]): { text: string } | { problem: string } {
+  function judge(r: AiResult, m: AiMove<P>, facts: string[]): { text: string } | { problem: string; rejected: string } {
     const text = cleanAiText(r.text);
-    if (!text) return { problem: "no text" };
+    if (!text) return { problem: "no text", rejected: "" };
     const problems = ai.check(text, m.packet, facts);
     if (problems.length > 0) {
       console.info("[OnBoard AI] kept the standard text:", problems.join("; "), "|", text);
-      return { problem: problems[0] };
+      return { problem: problems[0], rejected: text };
     }
     return { text };
+  }
+
+  /** A small link in the note that shows or hides the other version underneath. */
+  function compareToggle() {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "link-btn ai-compare";
+    b.textContent = compare ? "Hide comparison" : "Compare";
+    b.onclick = () => {
+      compare = !compare;
+      try {
+        if (compare) localStorage.setItem(COMPARE, "on");
+        else localStorage.removeItem(COMPARE);
+      } catch {
+        // Storage may be blocked; the choice then lasts for this visit.
+      }
+      if (compare) count("ai-compare", "Compared AI and standard text");
+      renderMove();
+    };
+    note.append(" · ", b);
+  }
+
+  function showOther(label: string, text: string) {
+    if (!compare || !text) return;
+    std.hidden = false;
+    std.innerHTML = "<b></b> <span></span>";
+    std.querySelector("b")!.textContent = label;
+    std.querySelector("span")!.textContent = text;
   }
 
   function renderMove() {
     note.hidden = true;
     note.className = "ai-note";
+    std.hidden = true;
+    delete what.dataset.ai;
     if (!shown || !live.ready) return;
     const { move, suffix, facts } = shown;
     const r = live.cached(move.key);
@@ -83,12 +122,18 @@ export function mountAiCommentary<P extends BasePacket>(
       what.textContent = verdict.text + suffix;
       what.classList.add("ai-written");
       const speed = r.tokensPerSec ? `, ${r.tokensPerSec} tokens/s` : "";
+      what.dataset.ai = "shown";
       note.textContent = `✦ Written live by ${AI_MODEL.name} in your browser, from the engine's facts · ${(r.ms / 1000).toFixed(1)} s`;
       note.title = `Took ${(r.ms / 1000).toFixed(1)} s${speed}`;
+      compareToggle();
+      showOther("Standard text:", move.text.what + suffix);
     } else {
+      what.dataset.ai = "rejected";
       note.textContent = "✦ Standard text shown: the AI's version did not match the facts.";
       note.title = verdict.problem;
       note.classList.add("kept");
+      compareToggle();
+      showOther(`AI's version (not shown: ${verdict.problem}):`, verdict.rejected);
     }
   }
 
@@ -183,6 +228,7 @@ export function mountAiCommentary<P extends BasePacket>(
     what.textContent = shown.move.text.what + shown.suffix;
     what.classList.remove("ai-written");
     note.hidden = true;
+    std.hidden = true;
   }
 
   btn.onclick = async () => {
