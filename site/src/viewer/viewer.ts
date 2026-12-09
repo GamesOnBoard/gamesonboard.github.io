@@ -4,6 +4,7 @@ import { track } from "../analytics";
 import { keyButtonLabel, nextKeyStep, parseDeepLink, plural, sideWins } from "./links";
 import type { GameAdapter, ViewerReplay } from "./types";
 import { sectionForTag, SOURCE_USE_LABEL, type GuideSection } from "../../../src/core/guide";
+import { mountAiCommentary, type AiCard, type AiMove } from "../ai/commentary-ui";
 
 /**
  * The shared replay viewer: a felt table with the board in the middle, the two
@@ -48,6 +49,19 @@ const view: View = {
 };
 
 const bundleCache = new Map<string, Replay[]>();
+
+// Live AI commentary, for games that offer it. Nothing loads until the visitor opts in.
+type Packet = Replay["moves"][number]["packet"];
+const aiCard: AiCard<Packet> | null = game.ai ? mountAiCommentary(game.ai, PLAYER_NAMES, count) : null;
+/** How many moves ahead the model writes while you watch. */
+const AI_LOOKAHEAD = 2;
+
+function aiMove(r: Replay, step: number): AiMove<Packet> | null {
+  const m = r.moves[step - 1];
+  if (!m) return null;
+  const key = `${r.id}:${step}`;
+  return { key, packet: m.packet, text: m.text, tags: game.strategyTags(m.packet) };
+}
 
 async function loadBundle(presetId: string): Promise<Replay[]> {
   if (bundleCache.has(presetId)) return bundleCache.get(presetId)!;
@@ -352,6 +366,7 @@ function renderBubble(animate: boolean) {
     $("smart").textContent = "";
     $("guide-links").innerHTML = "";
     $("part-strategy").hidden = true;
+    aiCard?.show(null, r ? [1, 2].map((i) => aiMove(r, i)).filter((x) => x !== null) : [], "");
     return;
   }
 
@@ -359,7 +374,16 @@ function renderBubble(animate: boolean) {
   const p = m.packet;
   const last = view.step === r.moves.length;
   $("bubble-who").textContent = `${r.players[p.player].bot.name} (${PLAYER_NAMES[p.player]}) · move ${view.step} of ${r.moves.length}`;
-  $("what").textContent = m.text.what + (last ? ` Game over: ${describeResult(r)}.` : "");
+  const suffix = last ? ` Game over: ${describeResult(r)}.` : "";
+  $("what").textContent = m.text.what + suffix;
+  if (aiCard) {
+    const ahead: AiMove<Packet>[] = [];
+    for (let i = 1; i <= AI_LOOKAHEAD; i++) {
+      const next = aiMove(r, view.step + i);
+      if (next) ahead.push(next);
+    }
+    aiCard.show(aiMove(r, view.step), ahead, suffix);
+  }
   $("bubble-key").hidden = !p.keyMoment;
   $("why").textContent = m.text.why;
   for (const id of p.ruleIds) addRule(id);
