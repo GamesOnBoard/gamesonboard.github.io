@@ -80,3 +80,39 @@ describe("standing line", () => {
     expect(standingLine(p(80, 70), ["Dark", "Light"])).toBeNull();
   });
 });
+
+import * as rv from "../src/games/reversi/engine";
+import { STANDARD as RV } from "../src/games/reversi/options";
+import { stableDiscs } from "../src/games/reversi/explain";
+import * as hx from "../src/games/hex/engine";
+import { NO_SWAP } from "../src/games/hex/options";
+import { insightFacts as hexFacts } from "../src/games/hex/explain";
+import { chains } from "../src/games/dots/explain";
+import * as dt from "../src/games/dots/engine";
+import { SMALL as DOTS } from "../src/games/dots/options";
+
+describe("line game insight facts", () => {
+  it("Reversi: corner discs and the edge run they anchor can never flip; a centre disc can", () => {
+    const s = rv.customState(RV, { a1: "d", b1: "d", c1: "d", d4: "d", e5: "l" }, 1);
+    const st = stableDiscs(s.board, s.n);
+    for (const sq of ["a1", "b1", "c1"]) expect(st[rv.parseSquare(s.n, sq)], sq).toBe(true);
+    expect(st[rv.parseSquare(s.n, "d4")]).toBe(false);
+  });
+  it("Hex: a stone in one cell of a bridge names the cell that saves the link", () => {
+    const s0 = hx.initialState(NO_SWAP);
+    const a = 5 * s0.n + 5;
+    const { to, via } = hx.bridges(s0.n)[a][0];
+    const s = { ...s0, cells: s0.cells.slice(), toMove: 0 as const, ply: 3 };
+    s.cells[a] = 2;
+    s.cells[to] = 2;
+    const ins = hexFacts(s, { cell: via[0], swap: false }).insight;
+    expect(ins.intrusions).toHaveLength(1);
+    expect(ins.intrusions[0].reply).toBe(hx.cellName(s.n, via[1]));
+    expect([...ins.intrusions[0].stones].sort()).toEqual([hx.cellName(s.n, a), hx.cellName(s.n, to)].sort());
+  });
+  it("Dots: no chains on an empty board, and every stored chain list fits the boxes", () => {
+    expect(chains(dt.initialState(DOTS))).toEqual([]);
+    const bundle = JSON.parse(readFileSync("site/public/replays/dots/small.json", "utf8")) as { replays: Array<{ moves: Array<{ packet: { insight: { chainsAfter: number[]; boxesLeft: number } } }> }> };
+    for (const r of bundle.replays) for (const m of r.moves) expect(m.packet.insight.chainsAfter.reduce((x, y) => x + y, 0)).toBeLessThanOrEqual(m.packet.insight.boxesLeft);
+  });
+});

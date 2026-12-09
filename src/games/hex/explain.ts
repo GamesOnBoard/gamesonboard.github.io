@@ -1,5 +1,6 @@
 import type { PlayerId } from "../../core/game";
 import type { SearchResult } from "../../bots/mcts";
+import { insightText } from "../../core/insight";
 import { basePacketNumbers, checkNumbers, list, smartLines, type BasePacket, type MoveText, type StrategyTag } from "../../core/packet";
 import {
   applyMove,
@@ -41,6 +42,34 @@ export interface HexPacket extends BasePacket {
   winCells: string[];
   /** Cells where the opponent could connect next turn. */
   foeWinCells: string[];
+  /** What the move changed (see insightFacts). */
+  insight?: HexInsight;
+}
+
+export interface HexInsight {
+  /** Opponent bridges this stone cut into: the two stones, and the cell that still saves the link. */
+  intrusions: Array<{ stones: [string, string]; reply: string }>;
+}
+
+/** Engine facts: which of the opponent's bridges this stone cuts into. */
+export function insightFacts(before: HexState, move: HexMove): { insight: HexInsight } {
+  const intrusions: HexInsight["intrusions"] = [];
+  if (!move.swap) {
+    const foeMark = mark((1 - before.toMove) as PlayerId);
+    const name = (x: number) => cellName(before.n, x);
+    const br = bridges(before.n);
+    for (let a = 0; a < before.cells.length; a++) {
+      if (before.cells[a] !== foeMark) continue;
+      for (const { to, via } of br[a]) {
+        if (to < a || before.cells[to] !== foeMark) continue;
+        if (before.cells[via[0]] !== 0 || before.cells[via[1]] !== 0) continue;
+        const i = via.indexOf(move.cell);
+        if (i < 0) continue;
+        intrusions.push({ stones: [name(a), name(to)], reply: name(via[1 - i]) });
+      }
+    }
+  }
+  return { insight: { intrusions } };
 }
 
 const INF = 1 << 20;
@@ -85,6 +114,7 @@ export function buildFactPacket(before: HexState, move: HexMove, search: SearchR
     touching: move.swap ? 0 : neighbors(before.n)[move.cell].filter((x) => after.cells[x] === mark(p)).length,
     winCells: !chain && myAfter === 1 ? keyCells(after, p).map(name) : [],
     foeWinCells: !chain && foeAfter === 1 ? keyCells(after, foe).map(name) : [],
+    ...insightFacts(before, move)
   };
 }
 
@@ -103,7 +133,24 @@ export function explainMove(p: HexPacket): MoveText {
   if (p.chain.length) why.push(`A chain of touching stones between your own two edges wins. ${who}'s edges are ${edges(p.player)}.`);
   if (p.legalMoveCount === 1) why.push(`This was ${who}'s only legal move.`);
   const smart = smartLines(p, PLAYER_NAMES);
-  return { what, why: why.join(" "), smart: smart.length ? smart.join(" ") : null };
+  return { what, insight: insightLine(p), why: why.join(" "), smart: smart.length ? smart.join(" ") : null };
+}
+
+/** Layer 1b: bridge cuts, and the race to connect in plain words. */
+function insightLine(p: HexPacket): string | null {
+  if (p.chain.length || p.offer || p.swap) return null;
+  const who = PLAYER_NAMES[p.player];
+  const foe = PLAYER_NAMES[1 - p.player];
+  const parts: string[] = [];
+  const cut = p.insight?.intrusions[0];
+  if (cut) parts.push(`It cuts into ${foe}'s bridge between ${cut.stones[0]} and ${cut.stones[1]}; ${foe} keeps the link only by playing ${cut.reply}.`);
+  if (p.myAfter < 99 && p.foeAfter < 99) {
+    const race = `${who} needs at least ${p.myAfter} more stone${p.myAfter === 1 ? "" : "s"} to connect, ${foe} ${p.foeAfter}`;
+    // The opponent moves next, so a tie favours them.
+    const lead = p.myAfter < p.foeAfter ? `, so ${who} is closer to connecting` : p.myAfter > p.foeAfter ? `, so ${foe} is closer to connecting` : `, and ${foe} moves next`;
+    parts.push(`${race}${lead}.`);
+  }
+  return insightText(parts);
 }
 
 export function checkTextAgainstPacket(text: string, p: HexPacket): string[] {
@@ -115,6 +162,7 @@ export function checkTextAgainstPacket(text: string, p: HexPacket): string[] {
     ...p.bridgedTo,
     ...p.winCells,
     ...p.foeWinCells,
+    ...(p.insight?.intrusions.flatMap((x) => [...x.stones, x.reply]) ?? []),
     ...p.candidates.map((c) => c.notation),
   ]);
   for (const sq of text.match(/\b[a-k](?:10|11|[1-9])\b/g) ?? []) if (!allowed.has(sq)) problems.push(`cell ${sq} is not in the facts`);

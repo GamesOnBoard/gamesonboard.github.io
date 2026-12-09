@@ -4,7 +4,7 @@ import { mulberry32 } from "../../core/rng";
 import { attachReactions, type MoveText, type ReplayOf } from "../../core/packet";
 import type { GameResult } from "../../core/game";
 import { applyMove, hexEngine, initialState, PLAYER_NAMES, type HexMove, moveNotation, type HexState } from "./engine";
-import { buildFactPacket, checkTextAgainstPacket, explainMove, type HexPacket } from "./explain";
+import { buildFactPacket, checkTextAgainstPacket, explainMove, insightFacts, type HexPacket } from "./explain";
 import type { HexOptions } from "./options";
 
 /** Hex bots score leaves with the shortest-path estimate instead of random playouts. */
@@ -66,6 +66,7 @@ export function simulateGame(args: SimulateArgs): HexReplay {
       return { move, packet, before: state };
     },
     react: (ps) => attachReactions(ps),
+    enrich: (s, m) => insightFacts(s, m),
     record: (move, packet) => {
       const text = explainMove(packet);
       const problems = [text.what, text.insight ?? "", text.why, text.smart ?? ""].flatMap((t) => checkTextAgainstPacket(t, packet));

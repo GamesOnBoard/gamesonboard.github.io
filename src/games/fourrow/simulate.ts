@@ -4,7 +4,7 @@ import { mulberry32 } from "../../core/rng";
 import { attachReactions, type MoveText, type ReplayOf } from "../../core/packet";
 import type { GameResult } from "../../core/game";
 import { applyMove, initialState, fourRowEngine, PLAYER_NAMES, type FourRowMove, moveNotation, type FourRowState } from "./engine";
-import { buildFactPacket, checkTextAgainstPacket, explainMove, type FourRowPacket } from "./explain";
+import { buildFactPacket, checkTextAgainstPacket, explainMove, insightFacts, type FourRowPacket } from "./explain";
 import type { FourRowOptions } from "./options";
 
 export interface FourRowReplayMove extends FourRowMove {
@@ -60,6 +60,7 @@ export function simulateGame(args: SimulateArgs): FourRowReplay {
       return { move, packet, before: state };
     },
     react: (ps) => attachReactions(ps),
+    enrich: (s, m) => insightFacts(s, m),
     record: (move, packet) => {
       const text = explainMove(packet);
       const problems = [text.what, text.insight ?? "", text.why, text.smart ?? ""].flatMap((t) => checkTextAgainstPacket(t, packet));

@@ -1,5 +1,6 @@
 import type { PlayerId } from "../../core/game";
 import type { SearchResult } from "../../bots/mcts";
+import { insightText } from "../../core/insight";
 import { basePacketNumbers, checkNumbers, list, smartLines, type BasePacket, type MoveText, type StrategyTag } from "../../core/packet";
 import {
   applyMove,
@@ -30,6 +31,49 @@ export interface GomokuPacket extends BasePacket {
   cappedThrees: string[][];
   /** Opponent's winning points after the move. */
   foeWins: string[];
+  /** What the move changed (see insightFacts). */
+  insight?: GomokuInsight;
+}
+
+export interface GomokuInsight {
+  /** Opponent's open threes still open after the move. */
+  foeThrees: string[][];
+  /** Open threes on the board before and after the move: [mover, opponent]. */
+  threesBefore: [number, number];
+  threesAfter: [number, number];
+}
+
+/** Engine facts: the opponent's open threes left standing, and the count on each side. */
+export function insightFacts(before: GomokuState, move: GomokuMove): { insight: GomokuInsight } {
+  const p = before.toMove;
+  const me = mark(p);
+  const them = mark((1 - p) as PlayerId);
+  const after = applyMove(before, move);
+  const foeThrees = openThrees(after, them);
+  return {
+    insight: {
+      foeThrees: foeThrees.map((t) => t.map((x) => pointName(before.n, x))),
+      threesBefore: [openThrees(before, me).length, openThrees(before, them).length],
+      threesAfter: [openThrees(after, me).length, foeThrees.length],
+    },
+  };
+}
+
+/** Layer 1b: open threes left alone, and the count on each side. */
+function insightLine(p: GomokuPacket): string | null {
+  const ins = p.insight;
+  if (!ins || p.won.length) return null;
+  const who = PLAYER_NAMES[p.player];
+  const foe = PLAYER_NAMES[1 - p.player];
+  const parts: string[] = [];
+  const t = ins.foeThrees[0];
+  // A four of our own forces the reply, so an open three of theirs can wait.
+  if (t && p.fours.length === 0 && p.foeWins.length === 0) parts.push(`${foe}'s open three on ${list(t)} is left uncapped, so ${foe} can make an open four next.`);
+  const [a, b] = ins.threesAfter;
+  if ((a !== ins.threesBefore[0] || b !== ins.threesBefore[1]) && !t && p.fours.length === 0) {
+    parts.push(a === 0 && b === 0 ? "No open threes are left on the board." : `Open threes on the board: ${who} ${a}, ${foe} ${b}.`);
+  }
+  return insightText(parts);
 }
 
 export function buildFactPacket(
@@ -72,6 +116,7 @@ export function buildFactPacket(
     threes: openThrees(after, me).filter((t) => t.includes(move.pt)).map((t) => t.map(nm)),
     cappedThrees: foeThreesBefore.filter((k) => !foeThreesAfter.has(k)).map((k) => k.split(",").map((x) => nm(Number(x)))),
     foeWins: line ? [] : winningPoints(after, them).map(nm),
+    ...insightFacts(before, move)
   };
 }
 
@@ -83,12 +128,12 @@ export function explainMove(p: GomokuPacket): MoveText {
   if (p.won.length) why.push("An unbroken line of five wins.");
   if (p.legalMoveCount === 1 && p.blocked.length) why.push(`Any other move would have let the opponent win at ${p.point}.`);
   const smart = smartLines(p, PLAYER_NAMES);
-  return { what, why: why.join(" "), smart: smart.length ? smart.join(" ") : null };
+  return { what, insight: insightLine(p), why: why.join(" "), smart: smart.length ? smart.join(" ") : null };
 }
 
 export function checkTextAgainstPacket(text: string, p: GomokuPacket): string[] {
   const problems = checkNumbers(text, basePacketNumbers(p));
-  const allowed = new Set<string>([p.point, ...p.won, ...p.blocked, ...p.fours, ...p.threes.flat(), ...p.cappedThrees.flat(), ...p.foeWins, ...p.candidates.map((c) => c.notation)]);
+  const allowed = new Set<string>([p.point, ...p.won, ...p.blocked, ...p.fours, ...p.threes.flat(), ...p.cappedThrees.flat(), ...p.foeWins, ...(p.insight?.foeThrees.flat() ?? []), ...p.candidates.map((c) => c.notation)]);
   for (const x of text.match(/\b[a-s]1?[0-9]\b/g) ?? []) if (!allowed.has(x)) problems.push(`point ${x} is not in the facts`);
   return problems;
 }
