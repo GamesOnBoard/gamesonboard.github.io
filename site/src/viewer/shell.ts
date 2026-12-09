@@ -55,6 +55,7 @@ export function mountShell(title: string): void {
               <div id="ai-panel" class="ai-panel" hidden></div>
               <p id="what" class="what"></p>
               <p id="ai-note" class="ai-note" hidden></p>
+              <p id="ai-std" class="ai-std" hidden></p>
               <div class="part" id="part-strategy">
                 <h2>Strategy</h2>
                 <div id="tags" class="tags"></div>
