@@ -1,5 +1,6 @@
 import type { SearchResult } from "../../bots/mcts";
-import { insightText } from "../../core/insight";
+import { measure, numWord, whyNotWith, type Fact, type WhyRules } from "../../core/why-not";
+import { insightText, count } from "../../core/insight";
 import { basePacketNumbers, checkNumbers, list, smartLines, type BasePacket, type MoveText, type StrategyTag } from "../../core/packet";
 import {
   applyMove,
@@ -16,7 +17,7 @@ import {
   TILES,
   tileName,
   type DominoMove,
-  type DominoState,
+  type DominoState, gameResult
 } from "./engine";
 
 export interface DominoPacket extends BasePacket {
@@ -48,6 +49,29 @@ export interface DominoPacket extends BasePacket {
 export interface DominoInsight {
   /** For each open end after the move: its number, and how many tiles with that number are not on the line yet. */
   ends: Array<{ n: number; out: number }>;
+}
+
+const WHY_RULES: WhyRules<DominoState, DominoMove> = {
+  turn: (s) => s.toMove,
+  moves: legalMoves,
+  apply: applyMove,
+  result: gameResult,
+  notation: (_s, m) => moveNotation(m),
+  names: PLAYER_NAMES,
+  repliesKnown: false,
+};
+
+/** Facts to compare moves by: drawing instead of playing, and how many pips a play sheds from the hand. */
+function moveFacts(before: DominoState, move: DominoMove): Fact[] {
+  void before;
+  if (move.kind === "draw") return [{ key: "draw", rank: 60, bad: "It would draw instead of playing a tile." }];
+  if (move.kind !== "play") return [];
+  return [measure("pips", 30, pipsOf(move.tile), "high", (a, p, pn) => `It sheds ${a === 0 ? "the blank tile" : `a tile of ${count(a, "pip", "pips")}`}, against ${p} for ${pn}; pips left in hand can score for the other player.`, 3)];
+}
+
+/** Why the bot passed over `alt`: the first engine fact that tells it apart from the move played. */
+export function whyNot(before: Parameters<typeof WHY_RULES.apply>[0], played: Parameters<typeof WHY_RULES.apply>[1], alt: string): string | null {
+  return whyNotWith(WHY_RULES, before, played, alt, moveFacts);
 }
 
 /** Engine facts: how many tiles that match each open end are still unplayed (public: 7 per number, minus the line). */

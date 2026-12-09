@@ -653,6 +653,15 @@ function renderOptions(r: Replay, at: number, box: HTMLElement) {
     const outcome = outcomes[i];
     const ending = explored && outcome ? outcome.result.winner : undefined;
     const said = ending === undefined ? "" : `${ending === null ? "Draw" : sideWins(r.players[ending].side)} after ${plural(outcome!.moves.length, "move")}`;
+    // Why the bot passed this move over: an engine fact, not a guess (see src/core/why-not.ts).
+    // On a what-if line the visitor's pick keeps the reason the bot passed it over.
+    if (c.why && (!played || pick)) {
+      const why = document.createElement("span");
+      why.className = "opt-why";
+      const above = p.candidates.slice(0, i).reverse().find((x) => x.notation !== p.notation);
+      why.textContent = above?.why === c.why ? "Same reason." : c.why;
+      row.appendChild(why);
+    }
     if (said || (pick && note)) {
       const out = document.createElement("span");
       out.className = "opt-out";

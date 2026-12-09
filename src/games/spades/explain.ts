@@ -1,4 +1,5 @@
-import { insightText } from "../../core/insight";
+import { insightText, possessive } from "../../core/insight";
+import { measure, numWord, whyNotWith, type Fact, type WhyRules } from "../../core/why-not";
 import type { SearchResult } from "../../bots/mcts";
 import { smartLines, type BasePacket, type MoveText, type StrategyTag } from "../../core/packet";
 import { handCount, type SpadesCandidate } from "./bot";
@@ -18,7 +19,7 @@ import {
   teamOf,
   trickWinner,
   type SpadesMove,
-  type SpadesState,
+  type SpadesState, legalMoves, gameResult
 } from "./engine";
 
 export interface SpadesPacket extends BasePacket {
@@ -54,6 +55,34 @@ export interface SpadesInsight {
   tricksLeft: number;
   /** Nil bidders who have now taken a trick. */
   nilsBroken: number[];
+}
+
+const WHY_RULES: WhyRules<SpadesState, SpadesMove> = {
+  turn: (s) => s.toMove,
+  moves: legalMoves,
+  apply: applyMove,
+  result: gameResult,
+  notation: (_s, m) => (m.kind === "play" ? cardName(m.card) : moveNotation(m)),
+  names: PLAYER_NAMES,
+  repliesKnown: false,
+};
+
+/** Facts to compare plays by, for the last card of a trick only: a nil broken, or a trick the team still needs given away. */
+function moveFacts(before: SpadesState, move: SpadesMove): Fact[] {
+  if (move.kind !== "play" || before.trick.length !== 3) return [];
+  const seat = before.toMove;
+  const w = trickWinner([...before.trick, { seat, card: move.card }]);
+  const facts: Fact[] = [];
+  if (before.bids[seat] === 0 && before.won[seat] === 0 && w === seat) facts.push({ key: "nil", rank: 80, bad: `It would win the trick and break ${possessive(PLAYER_NAMES[seat])} nil bid.` });
+  const t = teamOf(seat);
+  const need = (before.bids[t] ?? 0) + (before.bids[t + 2] ?? 0) - (before.won[t] + before.won[t + 2]);
+  if (need > 0 && teamOf(w) === t && before.bids[w] !== 0) facts.push({ key: "trick", rank: 60, miss: `It would lose the trick; ${cardName(move.card)} wins it, and ${TEAM_NAMES[t]} still need ${numWord(need)} for their contract.` });
+  return facts;
+}
+
+/** Why the bot passed over `alt`: the first engine fact that tells it apart from the move played. */
+export function whyNot(before: Parameters<typeof WHY_RULES.apply>[0], played: Parameters<typeof WHY_RULES.apply>[1], alt: string): string | null {
+  return whyNotWith(WHY_RULES, before, played, alt, moveFacts);
 }
 
 /** Engine facts after a trick ends mid-hand: both teams against their bids, and broken nils. */

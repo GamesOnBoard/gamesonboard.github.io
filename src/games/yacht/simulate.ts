@@ -5,7 +5,7 @@ import type { GameResult } from "../../core/game";
 import type { BotLevel } from "../../bots/mcts";
 import { YACHT_LEVELS, yachtSearch, type YachtLevel } from "./bot";
 import { applyMove, gameResult, initialState, PLAYER_NAMES, rollDice, type YachtMove, moveNotation, type YachtState } from "./engine";
-import { buildFactPacket, checkTextAgainstPacket, explainMove, insightFacts, type YachtPacket } from "./explain";
+import { buildFactPacket, checkTextAgainstPacket, explainMove, whyNot, insightFacts, type YachtPacket } from "./explain";
 import type { YachtOptions } from "./options";
 
 export interface YachtReplayMove {
@@ -64,6 +64,7 @@ export function simulateGame(args: SimulateArgs): YachtReplay {
     },
     react: (ps) => attachReactions(ps, undefined, (p) => (p as YachtPacket).kind !== "roll" && p.legalMoveCount <= 1),
     enrich: (s, m) => insightFacts(s, m),
+    whyNot: (s, m, alt) => whyNot(s, m, alt),
     record: (move, packet) => {
       const text = explainMove(packet);
       const problems = [text.what, text.insight ?? "", text.why, text.smart ?? ""].flatMap((t) => checkTextAgainstPacket(t, packet));

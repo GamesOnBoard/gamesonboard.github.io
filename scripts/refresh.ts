@@ -47,7 +47,9 @@ const KEEP = ["ply", "player", "notation", "legalMoveCount", "candidates", "winP
 
 function strip(m: Record<string, unknown>): string {
   const { packet, text: _t, ...rest } = m as { packet: Record<string, unknown>; text: unknown };
-  return JSON.stringify([rest, KEEP.map((k) => packet[k])]);
+  // A candidate's `why` is engine text, refreshed like the rest; its move and estimate must not change.
+  const keep = KEEP.map((k) => (k === "candidates" ? (packet[k] as Array<Record<string, unknown>>).map(({ why: _w, ...c }) => c) : packet[k]));
+  return JSON.stringify([rest, keep]);
 }
 
 const only = process.argv.slice(2);
@@ -67,7 +69,8 @@ for (const [id, simulate] of Object.entries(GAMES)) {
       out.moves.forEach((m, i) => {
         if (strip(m) !== strip(r.moves[i])) throw new Error(`${id} ${r.id} move ${i}: the move or its estimates changed`);
         total++;
-        if (JSON.stringify(m.text) !== JSON.stringify(r.moves[i].text)) changed++;
+        const reasons = (x: unknown) => JSON.stringify(((x as { packet: { candidates: unknown } }).packet.candidates as Array<{ why?: string }>).map((c) => c.why ?? null));
+        if (JSON.stringify(m.text) !== JSON.stringify(r.moves[i].text) || reasons(m) !== reasons(r.moves[i])) changed++;
       });
       return out;
     });

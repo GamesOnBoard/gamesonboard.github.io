@@ -4,7 +4,7 @@ import { mulberry32 } from "../../core/rng";
 import { attachReactions, type MoveText, type ReplayOf } from "../../core/packet";
 import type { GameResult } from "../../core/game";
 import { applyMove, initialState, halmaEngine, PLAYER_NAMES, type HalmaMove, moveNotation, type HalmaState } from "./engine";
-import { buildFactPacket, checkTextAgainstPacket, explainMove, insightFacts, type HalmaPacket } from "./explain";
+import { buildFactPacket, checkTextAgainstPacket, explainMove, whyNot, insightFacts, type HalmaPacket } from "./explain";
 import type { HalmaOptions } from "./options";
 
 export interface HalmaReplayMove extends HalmaMove {
@@ -61,6 +61,7 @@ export function simulateGame(args: SimulateArgs): HalmaReplay {
     },
     react: (ps) => attachReactions(ps),
     enrich: (s, m) => insightFacts(s, m),
+    whyNot: (s, m, alt) => whyNot(s, m, alt),
     record: (move, packet) => {
       const text = explainMove(packet);
       const problems = [text.what, text.insight ?? "", text.why, text.smart ?? ""].flatMap((t) => checkTextAgainstPacket(t, packet));

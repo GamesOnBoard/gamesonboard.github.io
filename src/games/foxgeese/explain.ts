@@ -1,5 +1,6 @@
 import type { SearchResult } from "../../bots/mcts";
-import { insightText } from "../../core/insight";
+import { measure, numWord, whyNotWith, type Fact, type WhyRules } from "../../core/why-not";
+import { insightText, count } from "../../core/insight";
 import { basePacketNumbers, checkNumbers, list, smartLines, type BasePacket, type MoveText, type StrategyTag } from "../../core/packet";
 import {
   applyMove,
@@ -15,7 +16,7 @@ import {
   moveRuleIds,
   PLAYER_NAMES,
   type FoxGeeseMove,
-  type FoxGeeseState,
+  type FoxGeeseState, foxGeeseEngine
 } from "./engine";
 
 export interface FoxGeesePacket extends BasePacket {
@@ -40,6 +41,32 @@ export interface FoxGeeseInsight {
   covered: string[];
   /** Fox's legal moves before the move. */
   foxRoomBefore: number;
+}
+
+const WHY_RULES: WhyRules<FoxGeeseState, FoxGeeseMove> = {
+  turn: (s) => s.toMove,
+  moves: legalMoves,
+  apply: applyMove,
+  result: (s) => foxGeeseEngine.result(s),
+  notation: moveNotation,
+  names: PLAYER_NAMES,
+};
+
+/** Facts to compare moves by: geese taken (fox), geese left open and the fox's room (geese). */
+function moveFacts(before: FoxGeeseState, move: FoxGeeseMove): Fact[] {
+  const after = applyMove(before, move);
+  if (before.toMove === 1) {
+    return [measure("takes", 80, captured(before, move).length, "high", (a, p, pn) => (a === 0 ? `It takes no goose; ${pn} takes ${count(p, "goose", "geese")}.` : `It takes ${count(a, "goose", "geese")}, against ${numWord(p)} for ${pn}.`))];
+  }
+  return [
+    ...hangingGeese(after).map((c) => ({ key: `open:${c}`, rank: 70, bad: `It would leave the goose on ${cellName(c)} open to the fox.` })),
+    measure("fox-room", 40, foxMobility(after), "low", (a, p, pn) => `It would leave the fox ${count(a, "move", "moves")}, against ${numWord(p)} after ${pn}.`),
+  ];
+}
+
+/** Why the bot passed over `alt`: the first engine fact that tells it apart from the move played. */
+export function whyNot(before: Parameters<typeof WHY_RULES.apply>[0], played: Parameters<typeof WHY_RULES.apply>[1], alt: string): string | null {
+  return whyNotWith(WHY_RULES, before, played, alt, moveFacts);
 }
 
 /** Engine facts: geese a goose move covered, and the fox's room before it. */

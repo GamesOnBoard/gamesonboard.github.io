@@ -1,6 +1,7 @@
 import type { PlayerId } from "../../core/game";
+import { measure, numWord, whyNotWith, type Fact, type WhyRules } from "../../core/why-not";
 import type { SearchResult } from "../../bots/mcts";
-import { insightText } from "../../core/insight";
+import { insightText, count, possessive } from "../../core/insight";
 import { basePacketNumbers, checkNumbers, list, smartLines, type BasePacket, type MoveText, type StrategyTag } from "../../core/packet";
 import {
   applyMove,
@@ -17,7 +18,7 @@ import {
   sow,
   STORE,
   type MancalaMove,
-  type MancalaState,
+  type MancalaState, mancalaEngine
 } from "./engine";
 
 export interface MancalaPacket extends BasePacket {
@@ -47,6 +48,44 @@ export interface MancalaInsight {
   stopped: { pit: string; seeds: number } | null;
   /** Seeds a store needs to hold to win outright: more than half of all seeds. */
   winAt: number;
+}
+
+const WHY_RULES: WhyRules<MancalaState, MancalaMove> = {
+  turn: (s) => s.toMove,
+  moves: legalMoves,
+  apply: applyMove,
+  result: (s) => mancalaEngine.result(s),
+  notation: (_s, m) => moveNotation(m),
+  names: PLAYER_NAMES,
+};
+
+/** Facts to compare moves by: seeds banked, an extra turn, and the best capture left to the opponent. */
+function moveFacts(before: MancalaState, move: MancalaMove): Fact[] {
+  const n = moveNotation(move);
+  const me = before.toMove;
+  const foe = (1 - me) as PlayerId;
+  const info = sow(before, move.pit);
+  const after = applyMove(before, move);
+  const seeds = (k: number) => count(k, "seed", "seeds");
+  const facts: Fact[] = [
+    measure("banked", 70, after.pits[STORE[me]] - before.pits[STORE[me]], "high", (a, p, pn) => `It puts ${seeds(a)} in ${possessive(PLAYER_NAMES[me])} store, against ${numWord(p)} for ${pn}.`),
+  ];
+  if (info.extraTurn) facts.push({ key: "extra", rank: 65, miss: `It does not earn another turn; ${n} does.` });
+  // Only when the opponent moves next: after an extra turn their next chance is not this position.
+  if (after.toMove === foe) {
+    const shot = captureShots(after, foe)[0];
+    facts.push(
+      measure("foe-capture", 72, shot?.seeds ?? 0, "low", (a, p, pn) =>
+        p === 0 ? `It would let ${PLAYER_NAMES[foe]} capture ${seeds(a)} next turn by sowing ${pitName(shot!.pit)}; ${pn} allows no capture.` : `It would let ${PLAYER_NAMES[foe]} capture ${seeds(a)} next turn by sowing ${pitName(shot!.pit)}, against ${numWord(p)} after ${pn}.`,
+      ),
+    );
+  }
+  return facts;
+}
+
+/** Why the bot passed over `alt`: the first engine fact that tells it apart from the move played. */
+export function whyNot(before: Parameters<typeof WHY_RULES.apply>[0], played: Parameters<typeof WHY_RULES.apply>[1], alt: string): string | null {
+  return whyNotWith(WHY_RULES, before, played, alt, moveFacts);
 }
 
 /** Engine facts: a capture the move took away, and the winning line. */

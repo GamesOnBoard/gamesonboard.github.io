@@ -1,4 +1,5 @@
 import type { SearchResult } from "../../bots/mcts";
+import { measure, numWord, whyNotWith, type Fact, type WhyRules } from "../../core/why-not";
 import { insightText } from "../../core/insight";
 import { basePacketNumbers, checkNumbers, list, smartLines, type BasePacket, type MoveText, type StrategyTag } from "../../core/packet";
 import {
@@ -19,7 +20,7 @@ import {
   winChances,
   YARD,
   type LudoMove,
-  type LudoState,
+  type LudoState, gameResult
 } from "./engine";
 
 export interface LudoPacket extends BasePacket {
@@ -56,6 +57,41 @@ export interface LudoInsight {
   escaped: number[];
   /** Squares each seat in play still has to travel, all tokens together (a token in the yard counts as the whole way). */
   distance: Array<{ seat: number; squares: number }>;
+}
+
+const WHY_RULES: WhyRules<LudoState, LudoMove> = {
+  turn: (s) => s.toMove,
+  moves: (s) => legalMovesInfo(s).moves,
+  apply: applyMove,
+  result: gameResult,
+  notation: (s, m) => moveNotation(m, s),
+  names: PLAYER_NAMES,
+  repliesKnown: false,
+};
+
+/** Facts to compare moves by: a capture, a token brought out or home, and tokens left within reach. */
+function moveFacts(before: LudoState, move: LudoMove): Fact[] {
+  const n = moveNotation(move, before);
+  const seat = before.toMove;
+  const step = move.token >= 0 ? tryMove(before, seat, move.token, move.die) : null;
+  if (!step) return [];
+  const after = applyMove(before, move);
+  const facts: Fact[] = [];
+  if (step.captures.length) facts.push({ key: "capture", rank: 80, miss: `It does not capture; ${n} sends a ${list([...new Set(step.captures)].map((q) => PLAYER_NAMES[q]))} token back.` });
+  if (step.to === HOME) facts.push({ key: "home", rank: 65, miss: `It does not bring a token home; ${n} does.` });
+  if (step.from === YARD) facts.push({ key: "out", rank: 60, miss: `It does not bring a token out of the yard; ${n} does.` });
+  if (step.to <= LAST_TRACK) {
+    const hunters = [...new Set(attackers(after, seat, trackIndex(seat, step.to)).map((a) => PLAYER_NAMES[a.seat]))];
+    if (hunters.length) facts.push({ key: "reach", rank: 70, bad: `It would leave the moved token within one throw of ${list(hunters)}.` });
+  }
+  const escaped = insightFacts(before, move).insight.escaped.map((q) => PLAYER_NAMES[q]);
+  if (escaped.length) facts.push({ key: "escape", rank: 68, miss: `It leaves a token within one throw of ${list(escaped)}; ${n} moves it away.` });
+  return facts;
+}
+
+/** Why the bot passed over `alt`: the first engine fact that tells it apart from the move played. */
+export function whyNot(before: Parameters<typeof WHY_RULES.apply>[0], played: Parameters<typeof WHY_RULES.apply>[1], alt: string): string | null {
+  return whyNotWith(WHY_RULES, before, played, alt, moveFacts);
 }
 
 /** Engine facts: hunters the moved token got away from, and the race in squares. */

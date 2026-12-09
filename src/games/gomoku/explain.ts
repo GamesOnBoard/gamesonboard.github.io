@@ -1,6 +1,7 @@
 import type { PlayerId } from "../../core/game";
+import { measure, numWord, whyNotWith, type Fact, type WhyRules } from "../../core/why-not";
 import type { SearchResult } from "../../bots/mcts";
-import { insightText } from "../../core/insight";
+import { insightText, count } from "../../core/insight";
 import { basePacketNumbers, checkNumbers, list, smartLines, type BasePacket, type MoveText, type StrategyTag } from "../../core/packet";
 import {
   applyMove,
@@ -14,7 +15,7 @@ import {
   winLine,
   winningPoints,
   type GomokuMove,
-  type GomokuState,
+  type GomokuState, gomokuEngine
 } from "./engine";
 
 export interface GomokuPacket extends BasePacket {
@@ -41,6 +42,34 @@ export interface GomokuInsight {
   /** Open threes on the board before and after the move: [mover, opponent]. */
   threesBefore: [number, number];
   threesAfter: [number, number];
+}
+
+const WHY_RULES: WhyRules<GomokuState, GomokuMove> = {
+  turn: (s) => s.toMove,
+  moves: legalMoves,
+  apply: applyMove,
+  result: (s) => gomokuEngine.result(s),
+  notation: moveNotation,
+  names: PLAYER_NAMES,
+};
+
+/** Facts to compare moves by: fours and open threes on each side. */
+function moveFacts(before: GomokuState, move: GomokuMove): Fact[] {
+  const me = before.toMove;
+  const foe = (1 - me) as PlayerId;
+  const after = applyMove(before, move);
+  const pts = (k: number) => count(k, "point", "points");
+  const threes = (k: number) => count(k, "open three", "open threes");
+  return [
+    measure("my-fives", 70, winningPoints(after, mark(me)).length, "high", (a, p, pn) => `After it, ${PLAYER_NAMES[me]} would have ${pts(a)} that complete five, against ${numWord(p)} after ${pn}.`),
+    measure("foe-threes", 60, openThrees(after, mark(foe)).length, "low", (a, p, pn) => `After it, ${PLAYER_NAMES[foe]} would still have ${threes(a)}, against ${numWord(p)} after ${pn}.`),
+    measure("my-threes", 50, openThrees(after, mark(me)).length, "high", (a, p, pn) => `After it, ${PLAYER_NAMES[me]} would have ${threes(a)}, against ${numWord(p)} after ${pn}.`),
+  ];
+}
+
+/** Why the bot passed over `alt`: the first engine fact that tells it apart from the move played. */
+export function whyNot(before: Parameters<typeof WHY_RULES.apply>[0], played: Parameters<typeof WHY_RULES.apply>[1], alt: string): string | null {
+  return whyNotWith(WHY_RULES, before, played, alt, moveFacts);
 }
 
 /** Engine facts: the opponent's open threes left standing, and the count on each side. */

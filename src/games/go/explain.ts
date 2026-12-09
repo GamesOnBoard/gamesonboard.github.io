@@ -1,6 +1,7 @@
 import type { PlayerId } from "../../core/game";
+import { measure, numWord, whyNotWith, type Fact, type WhyRules } from "../../core/why-not";
 import type { SearchResult } from "../../bots/mcts";
-import { insightText } from "../../core/insight";
+import { insightText, count } from "../../core/insight";
 import { basePacketNumbers, checkNumbers, list, smartLines, type BasePacket, type MoveText, type StrategyTag } from "../../core/packet";
 import {
   applyMove,
@@ -15,7 +16,7 @@ import {
   pointName,
   scores,
   type GoMove,
-  type GoState,
+  type GoState, goEngine
 } from "./engine";
 
 export interface GoPacket extends BasePacket {
@@ -44,6 +45,43 @@ export interface GoInsight {
   libs: number;
   /** Opponent groups next to the stone that went down to two liberties. */
   squeezed: string[];
+}
+
+const WHY_RULES: WhyRules<GoState, GoMove> = {
+  turn: (s) => s.toMove,
+  moves: legalMoves,
+  apply: applyMove,
+  result: (s) => goEngine.result(s),
+  notation: moveNotation,
+  names: PLAYER_NAMES,
+  winsText: (n) => (n === "pass" ? "It does not end the game; passing now ends it with a win on the count." : `It does not win at once; ${n} does.`),
+  givesWinText: (foe, reply) => (reply === "pass" ? `It would let ${foe} pass to end the game and win on the count.` : `It would let ${foe} win at once with ${reply}.`),
+};
+
+/** Facts to compare moves by: stones captured, and own groups left in atari. */
+function moveFacts(before: GoState, move: GoMove): Fact[] {
+  if (move.pt < 0) return [];
+  const me = before.toMove;
+  const foe = (1 - me) as PlayerId;
+  const after = applyMove(before, move);
+  const stonesOf = (s: GoState, m: number) => s.board.filter((x) => x === m).length;
+  const took = stonesOf(before, mark(foe)) - stonesOf(after, mark(foe));
+  const facts: Fact[] = [measure("captures", 80, took, "high", (a, p, pn) => (a === 0 ? `It captures nothing; ${pn} captures ${count(p, "stone", "stones")}.` : `It captures ${count(a, "stone", "stones")}, against ${numWord(p)} for ${pn}.`))];
+  const seen = new Set<number>();
+  for (let pt = 0; pt < after.board.length; pt++) {
+    if (after.board[pt] !== mark(me) || seen.has(pt)) continue;
+    const g = group(after.board, after.n, pt);
+    g.stones.forEach((x) => seen.add(x));
+    if (g.libs.length !== 1) continue;
+    const at = pointName(after.n, Math.min(...g.stones));
+    facts.push({ key: `atari:${at}`, rank: g.stones.includes(move.pt) ? 72 : 70, bad: `It would leave the ${PLAYER_NAMES[me]} group at ${at} in atari, one liberty from capture.` });
+  }
+  return facts;
+}
+
+/** Why the bot passed over `alt`: the first engine fact that tells it apart from the move played. */
+export function whyNot(before: Parameters<typeof WHY_RULES.apply>[0], played: Parameters<typeof WHY_RULES.apply>[1], alt: string): string | null {
+  return whyNotWith(WHY_RULES, before, played, alt, moveFacts);
 }
 
 /** Engine facts: groups left in atari, the new group's liberties, and opponent groups squeezed to two. */

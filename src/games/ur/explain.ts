@@ -1,5 +1,6 @@
 import type { SearchResult } from "../../bots/mcts";
-import { insightText } from "../../core/insight";
+import { measure, numWord, whyNotWith, type Fact, type WhyRules } from "../../core/why-not";
+import { insightText, possessive } from "../../core/insight";
 import { basePacketNumbers, checkNumbers, list, smartLines, type BasePacket, type MoveText, type StrategyTag } from "../../core/packet";
 import {
   applyMove,
@@ -17,7 +18,7 @@ import {
   target,
   winChance,
   type UrMove,
-  type UrState,
+  type UrState, gameResult
 } from "./engine";
 
 export interface UrPacket extends BasePacket {
@@ -50,6 +51,40 @@ export interface UrPacket extends BasePacket {
 export interface UrInsight {
   /** Squares each side still has to move, all pieces together, after the move: [Dark, Light]. */
   pips: number[];
+}
+
+const WHY_RULES: WhyRules<UrState, UrMove> = {
+  turn: (s) => s.toMove,
+  moves: legalMoves,
+  apply: applyMove,
+  result: gameResult,
+  notation: (s, m) => moveNotation(m, s),
+  names: PLAYER_NAMES,
+  repliesKnown: false,
+};
+
+/** Facts to compare moves by: a capture, a rosette, and the worst chance of being hit next throw. */
+function moveFacts(before: UrState, move: UrMove): Fact[] {
+  if (move.from < 0) return [];
+  const n = moveNotation(move, before);
+  const me = before.toMove;
+  const foe = (1 - me) as 0 | 1;
+  const to = target(before, me, move.from, move.roll);
+  if (to === null) return [];
+  const after = applyMove(before, move);
+  const facts: Fact[] = [];
+  if (isShared(to) && before.pieces[foe].includes(to)) facts.push({ key: "capture", rank: 80, miss: `It does not capture; ${n} does.` });
+  if (isRosette(to)) facts.push({ key: "rosette", rank: 65, miss: `It does not land on a rosette for another throw; ${n} does.` });
+  // Only when the opponent throws next: after a rosette the mover throws again first.
+  if (after.toMove !== foe) return facts;
+  const risk = Math.round(100 * Math.max(0, ...after.pieces[me].filter((x) => x !== OFF).map((x) => hitChance(after, me, x))));
+  facts.push(measure("risk", 70, risk, "low", (a, p, pn) => `It would leave a piece with a ${a}% chance of being hit on ${possessive(PLAYER_NAMES[foe])} next throw, against ${p}% after ${pn}.`, 10));
+  return facts;
+}
+
+/** Why the bot passed over `alt`: the first engine fact that tells it apart from the move played. */
+export function whyNot(before: Parameters<typeof WHY_RULES.apply>[0], played: Parameters<typeof WHY_RULES.apply>[1], alt: string): string | null {
+  return whyNotWith(WHY_RULES, before, played, alt, moveFacts);
 }
 
 /** Engine facts: the race in squares. */

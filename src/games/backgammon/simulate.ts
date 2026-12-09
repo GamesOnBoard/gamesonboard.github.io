@@ -4,7 +4,7 @@ import { mulberry32 } from "../../core/rng";
 import { attachReactions, type MoveText, type ReplayOf } from "../../core/packet";
 import type { GameResult } from "../../core/game";
 import { applyMove, backgammonEngine, initialState, openingRoll, PLAYER_NAMES, rollDice, type BackgammonMove, type BackgammonStep, moveNotation, type BackgammonState } from "./engine";
-import { buildFactPacket, checkTextAgainstPacket, explainMove, insightFacts, type BackgammonPacket } from "./explain";
+import { buildFactPacket, checkTextAgainstPacket, explainMove, whyNot, insightFacts, type BackgammonPacket } from "./explain";
 import type { BackgammonOptions } from "./options";
 
 /**
@@ -75,6 +75,7 @@ export function simulateGame(args: SimulateArgs): BackgammonReplay {
     },
     react: (ps) => attachReactions(ps),
     enrich: (s, m) => insightFacts(s, m),
+    whyNot: (s, m, alt) => whyNot(s, m, alt),
     record: (move, packet) => {
       const text = explainMove(packet);
       const problems = [text.what, text.insight ?? "", text.why, text.smart ?? ""].flatMap((t) => checkTextAgainstPacket(t, packet));

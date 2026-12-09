@@ -12,7 +12,7 @@ import {
   type CheckersMove,
   type CheckersState,
 } from "./engine";
-import { attachReactions, buildFactPacket, checkTextAgainstPacket, explainMove, insightFacts, type FactPacket, type MoveText } from "./explain";
+import { attachReactions, buildFactPacket, checkTextAgainstPacket, explainMove, insightFacts, whyNot, type FactPacket, type MoveText } from "./explain";
 import type { CheckersOptions } from "./options";
 
 export interface ReplayMove {
@@ -78,6 +78,7 @@ export function simulateGame(args: SimulateArgs): Replay {
     },
     react: (ps) => attachReactions(ps),
     enrich: (s, m) => insightFacts(s, m),
+    whyNot: (s, m, alt) => whyNot(s, m, alt),
     record: (move, packet) => {
       const text = explainMove(packet);
       const problems = [text.what, text.insight ?? "", text.why, text.smart ?? ""].flatMap((t) => checkTextAgainstPacket(t, packet));

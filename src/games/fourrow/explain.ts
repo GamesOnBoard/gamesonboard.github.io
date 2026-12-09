@@ -1,6 +1,7 @@
 import type { PlayerId } from "../../core/game";
+import { measure, numWord, whyNotWith, type Fact, type WhyRules } from "../../core/why-not";
 import type { SearchResult } from "../../bots/mcts";
-import { insightText } from "../../core/insight";
+import { insightText, count } from "../../core/insight";
 import { basePacketNumbers, checkNumbers, list, smartLines, type BasePacket, type MoveText, type StrategyTag } from "../../core/packet";
 import {
   applyMove,
@@ -15,7 +16,7 @@ import {
   PLAYER_NAMES,
   winningCells,
   type FourRowMove,
-  type FourRowState,
+  type FourRowState, fourRowEngine
 } from "./engine";
 
 export interface FourRowPacket extends BasePacket {
@@ -45,6 +46,35 @@ export interface FourRowInsight {
   /** Empty cells that would complete a four, before and after the move: [mover, opponent]. */
   spacesBefore: [number, number];
   spacesAfter: [number, number];
+}
+
+const WHY_RULES: WhyRules<FourRowState, FourRowMove> = {
+  turn: (s) => s.toMove,
+  moves: legalMoves,
+  apply: applyMove,
+  result: (s) => fourRowEngine.result(s),
+  notation: (s, m) => moveNotation(s, m, s),
+  names: PLAYER_NAMES,
+};
+
+/** Facts to compare moves by: future winning cells taken from the opponent, and winning spaces on each side. */
+function moveFacts(before: FourRowState, move: FourRowMove): Fact[] {
+  const n = moveNotation(before, move, before);
+  const me = before.toMove;
+  const foe = (1 - me) as PlayerId;
+  const ins = insightFacts(before, move).insight;
+  const after = applyMove(before, move);
+  const spaces = (k: number) => count(k, "space", "spaces");
+  return [
+    ...ins.spoiled.map((c) => ({ key: `spoil:${c}`, rank: 60, miss: `It leaves ${c} free, a space that would complete a ${PLAYER_NAMES[foe]} four later; ${n} fills it.` })),
+    measure("foe-spaces", 55, winningCells(after, mark(foe)).length, "low", (a, p, pn) => `After it, ${PLAYER_NAMES[foe]} would have ${spaces(a)} that would complete a four, against ${numWord(p)} after ${pn}.`),
+    measure("my-spaces", 50, winningCells(after, mark(me)).length, "high", (a, p, pn) => `After it, ${PLAYER_NAMES[me]} would have ${spaces(a)} that would complete a four, against ${numWord(p)} after ${pn}.`),
+  ];
+}
+
+/** Why the bot passed over `alt`: the first engine fact that tells it apart from the move played. */
+export function whyNot(before: Parameters<typeof WHY_RULES.apply>[0], played: Parameters<typeof WHY_RULES.apply>[1], alt: string): string | null {
+  return whyNotWith(WHY_RULES, before, played, alt, moveFacts);
 }
 
 /** Engine facts: future winning cells this disc took away, and how many each side has. */

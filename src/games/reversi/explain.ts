@@ -1,6 +1,7 @@
 import type { PlayerId } from "../../core/game";
+import { measure, numWord, whyNotWith, type Fact, type WhyRules } from "../../core/why-not";
 import type { SearchResult } from "../../bots/mcts";
-import { insightText } from "../../core/insight";
+import { insightText, count as words } from "../../core/insight";
 import { basePacketNumbers, checkNumbers, list, smartLines, type BasePacket, type MoveText, type StrategyTag } from "../../core/packet";
 import {
   applyMove,
@@ -18,7 +19,7 @@ import {
   squareName,
   xSquareCorner,
   type ReversiMove,
-  type ReversiState,
+  type ReversiState, reversiEngine
 } from "./engine";
 
 export interface ReversiPacket extends BasePacket {
@@ -96,6 +97,37 @@ function stableCount(board: ArrayLike<number>, n: number, m: number): number {
   let k = 0;
   for (let i = 0; i < n * n; i++) if (st[i] && board[i] === m) k++;
   return k;
+}
+
+const WHY_RULES: WhyRules<ReversiState, ReversiMove> = {
+  turn: (s) => s.toMove,
+  moves: legalMoves,
+  apply: applyMove,
+  result: (s) => reversiEngine.result(s),
+  notation: moveNotation,
+  names: PLAYER_NAMES,
+};
+
+/** Facts to compare moves by: corners taken or handed over, mobility and stable discs. */
+function moveFacts(before: ReversiState, move: ReversiMove): Fact[] {
+  const n = moveNotation(before, move);
+  const me = before.toMove;
+  const foe = (1 - me) as PlayerId;
+  const after = applyMove(before, move);
+  const cs = corners(before.n);
+  const facts: Fact[] = [];
+  if (cs.includes(move.sq)) facts.push({ key: "corner", rank: 75, miss: `It does not take a corner; ${n} does.` });
+  for (const c of placements(after, foe).filter((x) => cs.includes(x) && !placements({ ...before, toMove: foe }, foe).includes(x)))
+    facts.push({ key: `gives:${c}`, rank: 70, bad: `It would let ${PLAYER_NAMES[foe]} take the corner ${squareName(before.n, c)}.` });
+  const sq = (k: number) => words(k, "square", "squares");
+  facts.push(measure("foe-moves", 50, placements(after, foe).length, "low", (a, p, pn) => `It would give ${PLAYER_NAMES[foe]} ${sq(a)} to choose from next turn, against ${numWord(p)} after ${pn}.`, 2));
+  facts.push(measure("stable", 45, stableCount(after.board, after.n, mark(me)), "high", (a, p, pn) => `It would leave ${PLAYER_NAMES[me]} ${words(a, "disc", "discs")} that can never be flipped, against ${numWord(p)} after ${pn}.`));
+  return facts;
+}
+
+/** Why the bot passed over `alt`: the first engine fact that tells it apart from the move played. */
+export function whyNot(before: Parameters<typeof WHY_RULES.apply>[0], played: Parameters<typeof WHY_RULES.apply>[1], alt: string): string | null {
+  return whyNotWith(WHY_RULES, before, played, alt, moveFacts);
 }
 
 /** Engine facts: mobility on both sides, and discs that can no longer flip. */

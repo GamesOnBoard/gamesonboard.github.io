@@ -47,6 +47,8 @@ export interface RunArgs<S, M, P extends BasePacket, RM> {
   record(m: M, p: P): RM;
   /** Engine facts for the packet, recomputed when a recorded game is refreshed (see BranchPlan.refresh). */
   enrich?(before: S, m: M): Partial<P>;
+  /** For a candidate the bot passed over: an engine fact on why it was worse than the move played, or null. */
+  whyNot?(before: S, played: M, alt: string): string | null;
   branch?: BranchPlan<RM>;
   /** After each move is played (progress for custom games). */
   onPly?(after: S): void;
@@ -74,6 +76,7 @@ export function runTurns<S, M, P extends BasePacket, RM>(a: RunArgs<S, M, P, RM>
       const before = t.before ?? state;
       if (b.refresh) {
         if (a.enrich) Object.assign(t.packet, a.enrich(before, t.move));
+        explainOthers(a, before, t);
         moves.push(a.record(t.move, t.packet));
       } else moves.push(rec);
       state = a.apply(before, t.move);
@@ -86,6 +89,7 @@ export function runTurns<S, M, P extends BasePacket, RM>(a: RunArgs<S, M, P, RM>
     const t = a.turn(state, null, pick);
     // Show the candidates the visitor picked from, not the bot's fresh search.
     if (pick) t.packet.candidates = pick.candidates;
+    explainOthers(a, t.before ?? state, t, !!pick);
     state = a.apply(t.before ?? state, t.move);
     a.onPly?.(state);
     if (pending) {
@@ -98,6 +102,21 @@ export function runTurns<S, M, P extends BasePacket, RM>(a: RunArgs<S, M, P, RM>
   if (pending) finish(pending);
   if (b && !b.refresh && b.at >= moves.length) throw new Error(`No move ${b.at} to branch from`);
   return { moves, result };
+}
+
+/** Fills each passed-over candidate's `why` from the game's engine facts. */
+function explainOthers<S, M, P extends BasePacket, RM>(a: RunArgs<S, M, P, RM>, before: S, t: { move: M; packet: P }, picked = false) {
+  // A visitor's pick keeps the list they picked from, with the reasons the bot's own choice gave.
+  if (!a.whyNot || picked) return;
+  const p = t.packet;
+  const rate = p.candidates.find((c) => c.notation === p.notation)?.winRate ?? p.winPct;
+  p.candidates = p.candidates.map(({ why: _old, ...c }) => {
+    void _old;
+    // A move rated as high as the one played lost only to chance: there is no reason to give.
+    if (c.notation === p.notation || c.winRate >= rate) return c;
+    const why = a.whyNot!(before, t.move, c.notation);
+    return why ? { ...c, why } : c;
+  });
 }
 
 interface Searched<M> {

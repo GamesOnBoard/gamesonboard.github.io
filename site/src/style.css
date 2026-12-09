@@ -911,6 +911,7 @@ button.opt-try:not(:disabled):hover, button.opt-try:not(:disabled):focus-visible
 button.opt-try:not(:disabled) .opt-move { text-decoration: underline; text-decoration-color: #c9bda5; text-underline-offset: 3px; }
 button.opt:disabled { opacity: 1; cursor: default; }
 .opt.real .opt-bar i { background: #9aa39f; }
+.opt-why { grid-column: 1 / -1; margin-top: -4px; font-size: 0.8rem; line-height: 1.35; color: var(--muted-ink); font-weight: 400; }
 .opt-out { grid-column: 1 / -1; margin-top: -4px; font-size: 0.78rem; color: var(--muted-ink); font-weight: 500; }
 .whatif-jump { display: block; margin: 8px 0 0; text-align: left; }
 .movelist li.mv-whatif { color: #e6b54a; }

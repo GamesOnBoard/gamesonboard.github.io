@@ -1,6 +1,7 @@
 import type { PlayerId } from "../../core/game";
+import { measure, numWord, whyNotWith, type Fact, type WhyRules } from "../../core/why-not";
 import type { SearchResult } from "../../bots/mcts";
-import { insightText } from "../../core/insight";
+import { insightText, count } from "../../core/insight";
 import { basePacketNumbers, checkNumbers, list, smartLines, type BasePacket, type MoveText, type StrategyTag } from "../../core/packet";
 import {
   applyMove,
@@ -16,7 +17,7 @@ import {
   PLAYER_NAMES,
   winningChain,
   type HexMove,
-  type HexState,
+  type HexState, hexEngine
 } from "./engine";
 
 export interface HexPacket extends BasePacket {
@@ -49,6 +50,34 @@ export interface HexPacket extends BasePacket {
 export interface HexInsight {
   /** Opponent bridges this stone cut into: the two stones, and the cell that still saves the link. */
   intrusions: Array<{ stones: [string, string]; reply: string }>;
+}
+
+const WHY_RULES: WhyRules<HexState, HexMove> = {
+  turn: (s) => s.toMove,
+  moves: legalMoves,
+  apply: applyMove,
+  result: (s) => hexEngine.result(s),
+  notation: moveNotation,
+  names: PLAYER_NAMES,
+};
+
+/** Facts to compare moves by: the fewest empty cells each side still needs to connect. */
+function moveFacts(before: HexState, move: HexMove): Fact[] {
+  if (move.swap) return [];
+  const me = before.toMove;
+  const foe = (1 - me) as PlayerId;
+  const after = applyMove(before, move);
+  const need = (p: PlayerId) => Math.min(99, distances(after, p).dist);
+  const stones = (k: number) => count(k, "more stone", "more stones");
+  return [
+    measure("my-need", 60, need(me), "low", (a, p, pn) => `After it, ${PLAYER_NAMES[me]} would need at least ${stones(a)} to connect, against ${numWord(p)} after ${pn}.`),
+    measure("foe-need", 55, need(foe), "high", (a, p, pn) => `After it, ${PLAYER_NAMES[foe]} would need only ${stones(a)} to connect, against ${numWord(p)} after ${pn}.`),
+  ];
+}
+
+/** Why the bot passed over `alt`: the first engine fact that tells it apart from the move played. */
+export function whyNot(before: Parameters<typeof WHY_RULES.apply>[0], played: Parameters<typeof WHY_RULES.apply>[1], alt: string): string | null {
+  return whyNotWith(WHY_RULES, before, played, alt, moveFacts);
 }
 
 /** Engine facts: which of the opponent's bridges this stone cuts into. */

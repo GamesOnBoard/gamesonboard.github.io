@@ -5,7 +5,7 @@ import type { GameResult } from "../../core/game";
 import type { BotLevel } from "../../bots/mcts";
 import { DOMINO_LEVELS, dominoSearch, type DominoLevel } from "./bot";
 import { applyMove, gameResult, initialState, PLAYER_NAMES, type DominoMove, moveNotation, type DominoState } from "./engine";
-import { buildFactPacket, checkTextAgainstPacket, explainMove, insightFacts, type DominoPacket } from "./explain";
+import { buildFactPacket, checkTextAgainstPacket, explainMove, whyNot, insightFacts, type DominoPacket } from "./explain";
 import type { DominoOptions } from "./options";
 
 export interface DominoReplayMove {
@@ -62,6 +62,7 @@ export function simulateGame(args: SimulateArgs): DominoReplay {
     },
     react: (ps) => attachReactions(ps),
     enrich: (s, m) => insightFacts(s, m),
+    whyNot: (s, m, alt) => whyNot(s, m, alt),
     record: (move, packet) => {
       const text = explainMove(packet);
       const problems = [text.what, text.insight ?? "", text.why, text.smart ?? ""].flatMap((t) => checkTextAgainstPacket(t, packet));

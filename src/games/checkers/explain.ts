@@ -1,8 +1,10 @@
 import type { PlayerId } from "../../core/game";
 import type { SearchResult } from "../../bots/mcts";
 import { insightText, standingLine } from "../../core/insight";
+import { whyNotWith, type Fact, type WhyRules } from "../../core/why-not";
 import {
   applyMove,
+  checkersEngine,
   countPieces,
   isKing,
   legalMovesInfo,
@@ -125,6 +127,32 @@ export function insightFacts(before: CheckersState, move: CheckersMove): { insig
       piecesBefore: [pieces(before, 0), pieces(before, 1)],
     },
   };
+}
+
+const WHY_RULES: WhyRules<CheckersState, CheckersMove> = {
+  turn: (s) => s.toMove,
+  moves: (s) => legalMovesInfo(s).moves,
+  apply: applyMove,
+  result: (s) => checkersEngine.result(s),
+  notation: (s, m) => moveNotation(m, s.options.boardSize),
+  names: PLAYER_NAMES,
+};
+
+/** Facts to compare moves by: pieces taken, a crowning, pieces left open and new threats. */
+function moveFacts(before: CheckersState, move: CheckersMove): Fact[] {
+  const n = moveNotation(move, before.options.boardSize);
+  const ins = insightFacts(before, move).insight;
+  const facts: Fact[] = [];
+  for (let k = 1; k <= move.captures.length; k++) facts.push({ key: `took${k}`, rank: 80, miss: k === 1 ? `It does not capture; ${n} does.` : `It takes fewer pieces than ${n}.` });
+  if (move.promotes) facts.push({ key: "crowns", rank: 75, miss: `It does not crown a king as ${n} does.` });
+  for (const t of ins.openTo) facts.push({ key: `open:${t.square}:${t.kind}`, rank: t.kind === "king" ? 72 : 70, bad: `It would leave the ${t.kind} on ${t.square} open to capture from ${list(t.by)}.` });
+  for (const t of ins.newThreats) facts.push({ key: `threat:${t.square}`, rank: 40, miss: `It does not threaten the ${t.kind} on ${t.square} as ${n} does.` });
+  return facts;
+}
+
+/** Why the bot passed over `alt`: the first engine fact that tells it apart from the move played. */
+export function whyNot(before: CheckersState, played: CheckersMove, alt: string): string | null {
+  return whyNotWith(WHY_RULES, before, played, alt, moveFacts);
 }
 
 function parseName(name: string, n: number): number {
