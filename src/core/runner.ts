@@ -9,6 +9,11 @@ export interface BranchPlan<RM> {
   notation: string;
   /** Seed for the bots (and dice) after the pick. */
   seed: number;
+  /**
+   * Re-record every move (at = moves.length): recompute each packet's
+   * engine facts with `enrich` and its text with `record`, without searching.
+   */
+  refresh?: boolean;
 }
 
 /** The visitor's pick, with the candidate list they saw. */
@@ -40,6 +45,8 @@ export interface RunArgs<S, M, P extends BasePacket, RM> {
   react(packets: P[]): void;
   /** Explanation, fact check and the recorded shape of a move. */
   record(m: M, p: P): RM;
+  /** Engine facts for the packet, recomputed when a recorded game is refreshed (see BranchPlan.refresh). */
+  enrich?(before: S, m: M): Partial<P>;
   branch?: BranchPlan<RM>;
   /** After each move is played (progress for custom games). */
   onPly?(after: S): void;
@@ -64,11 +71,16 @@ export function runTurns<S, M, P extends BasePacket, RM>(a: RunArgs<S, M, P, RM>
     if (b && i < b.at) {
       const rec = b.moves[i];
       const t = a.turn(state, rec, null);
-      state = a.apply(t.before ?? state, t.move);
-      moves.push(rec);
+      const before = t.before ?? state;
+      if (b.refresh) {
+        if (a.enrich) Object.assign(t.packet, a.enrich(before, t.move));
+        moves.push(a.record(t.move, t.packet));
+      } else moves.push(rec);
+      state = a.apply(before, t.move);
       i++;
       continue;
     }
+    if (b?.refresh) throw new Error(`The recorded game is not over after ${i} moves`);
     const pick: Pick<RM> | null =
       b && i === b.at ? { notation: b.notation, candidates: (b.moves[b.at] as { packet: P }).packet.candidates, original: b.moves[b.at] } : null;
     const t = a.turn(state, null, pick);
@@ -84,7 +96,7 @@ export function runTurns<S, M, P extends BasePacket, RM>(a: RunArgs<S, M, P, RM>
     i++;
   }
   if (pending) finish(pending);
-  if (b && b.at >= moves.length) throw new Error(`No move ${b.at} to branch from`);
+  if (b && !b.refresh && b.at >= moves.length) throw new Error(`No move ${b.at} to branch from`);
   return { moves, result };
 }
 
@@ -176,4 +188,25 @@ export function playLine<R extends RecordedGame>(
     onRecord: onMove,
   });
   return asLine(from, plan, out);
+}
+
+/**
+ * Re-records a stored game move by move with the current code: same moves,
+ * same bot estimates, fresh engine facts (enrich) and text. Nothing is searched.
+ */
+export function refreshGame<R extends RecordedGame>(
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  simulate: (args: any) => R,
+  from: R,
+): R {
+  const out = simulate({
+    presetId: from.presetId,
+    options: from.options,
+    dark: from.players[0]?.bot,
+    light: from.players[1]?.bot,
+    bots: from.players.map((p) => p.bot),
+    seed: from.seed,
+    branch: { moves: from.moves, at: from.moves.length, notation: "", seed: from.seed, refresh: true },
+  });
+  return { ...from, moves: out.moves };
 }

@@ -65,7 +65,7 @@ export function simulateGame(args: SimulateArgs): YachtReplay {
     react: (ps) => attachReactions(ps, undefined, (p) => (p as YachtPacket).kind !== "roll" && p.legalMoveCount <= 1),
     record: (move, packet) => {
       const text = explainMove(packet);
-      const problems = [text.what, text.why, text.smart ?? ""].flatMap((t) => checkTextAgainstPacket(t, packet));
+      const problems = [text.what, text.insight ?? "", text.why, text.smart ?? ""].flatMap((t) => checkTextAgainstPacket(t, packet));
       if (problems.length) throw new Error(`Explanation failed the fact check: ${problems.join("; ")}`);
       return { move, packet, text };
     },

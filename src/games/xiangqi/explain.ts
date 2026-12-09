@@ -1,5 +1,6 @@
 import type { PlayerId } from "../../core/game";
 import type { SearchResult } from "../../bots/mcts";
+import { captureInsight, captureInsightAllowed, captureInsightLine, checkMaterialNumbers, type CaptureInsight, type CaptureRules } from "../../core/capture-insight";
 import { basePacketNumbers, checkNumbers, list, smartLines, type BasePacket, type MoveText, type StrategyTag } from "../../core/packet";
 import {
 
@@ -48,9 +49,33 @@ export interface XiangqiPacket extends BasePacket {
   threatens: { sq: string; piece: string }[];
   /** Material for Red and Black after the move, by our rough table. */
   material: number[];
+  /** What the move changed, read off the positions before and after it (see insightFacts). */
+  insight?: CaptureInsight;
 }
 
 const valueOf = (v: number, cell: number) => (kindOf(v) === S && (sideOf(v) === 0 ? rowOf(cell) <= 4 : rowOf(cell) >= 5) ? 2 : VALUES[kindOf(v)]);
+
+const RULES: CaptureRules<XiangqiState, XiangqiMove> = {
+  turn: (s) => s.toMove,
+  passTo: (s, side) => ({ ...s, toMove: side }),
+  moves: legalMoves,
+  apply: applyMove,
+  from: (m) => m.from,
+  to: (m) => m.to,
+  at: (s, c) => s.board[c],
+  value: (s, c) => (kindOf(s.board[c]) === G ? 0 : valueOf(s.board[c], c)),
+  pieceName: (s, c) => PIECE_NAMES[kindOf(s.board[c])],
+  defended: (s, c, by) => attacked(s.board, c, by),
+  inCheck: (s, side) => inCheck(s.board, side),
+  cellName,
+  notation: moveNotation,
+  material: (s) => [material(s.board, 0), material(s.board, 1)].map((m) => Math.round(m)),
+};
+
+/** Engine facts on what a move changes: pieces it saves, leaves open or attacks, and mate threats. */
+export function insightFacts(before: XiangqiState, move: XiangqiMove): { insight: CaptureInsight } {
+  return { insight: captureInsight(RULES, before, move) };
+}
 
 export function buildFactPacket(before: XiangqiState, move: XiangqiMove, search: SearchResult<XiangqiMove>, prevMoverWinPct: number): XiangqiPacket {
   const p = before.toMove;
@@ -105,6 +130,7 @@ export function buildFactPacket(before: XiangqiState, move: XiangqiMove, search:
     exposed,
     threatens,
     material: [material(after.board, 0), material(after.board, 1)].map((m) => Math.round(m * 10) / 10),
+    ...insightFacts(before, move),
   };
 }
 
@@ -121,7 +147,7 @@ const WHY: Record<string, string> = {
 export function explainMove(p: XiangqiPacket): MoveText {
   const who = PLAYER_NAMES[p.player];
   let what = `${who} moves a ${p.piece} from ${p.from} to ${p.to}`;
-  what += p.captured ? `, capturing a ${p.captured}.` : ".";
+  what += p.captured ? `, capturing ${/^[ae]/.test(p.captured) ? "an" : "a"} ${p.captured}.` : ".";
   if (p.mate) what += " Checkmate.";
   else if (p.check) what += ` The ${PLAYER_NAMES[1 - p.player].toLowerCase()} general on ${p.generalSq} is in check.`;
   if (p.crossed) what += " The soldier has crossed the river.";
@@ -130,12 +156,13 @@ export function explainMove(p: XiangqiPacket): MoveText {
   if (p.mate) why.push("The general is attacked and no move can save it, so the game is over.");
   if (p.legalMoveCount === 1) why.push(`This was ${who}'s only legal move.`);
   const smart = smartLines(p, PLAYER_NAMES);
-  return { what, why: why.join(" "), smart: smart.length ? smart.join(" ") : null };
+  return { what, insight: captureInsightLine(p, PLAYER_NAMES), why: why.join(" "), smart: smart.length ? smart.join(" ") : null };
 }
 
 export function checkTextAgainstPacket(text: string, p: XiangqiPacket): string[] {
-  const problems = checkNumbers(text, basePacketNumbers(p));
-  const allowed = new Set<string>([p.from, p.to, p.generalSq ?? "", ...p.threatens.map((t) => t.sq), ...p.candidates.flatMap((c) => c.notation.slice(1).split(/[-x]/))]);
+  const ins = captureInsightAllowed(p.insight, /[a-i](?:10|[1-9])/g);
+  const problems = [...checkNumbers(text, basePacketNumbers(p)), ...checkMaterialNumbers(text, ins.numbers)];
+  const allowed = new Set<string>([p.from, p.to, p.generalSq ?? "", ...p.threatens.map((t) => t.sq), ...ins.squares, ...p.candidates.flatMap((c) => c.notation.slice(1).split(/[-x]/))]);
   for (const sq of text.match(/\b[a-i](?:10|[1-9])\b/g) ?? []) if (!allowed.has(sq)) problems.push(`square ${sq} is not in the facts`);
   return problems;
 }
@@ -154,6 +181,9 @@ export function strategyTags(p: XiangqiPacket): StrategyTag[] {
   else if (early && (p.piece === "horse" || p.piece === "chariot" || p.piece === "cannon") && !p.captured && !p.check) tags.push({ id: "safe", label: "Develop", detail: `Brings the ${p.piece} into play.` });
   if ((p.piece === "advisor" || p.piece === "elephant") && !p.captured) tags.push({ id: "safe", label: "Guard the palace", detail: `The ${p.piece} closes a gap near the general.` });
   if (p.exposed) tags.push({ id: "risk", label: "Exposed", detail: `The ${p.piece} on ${p.to} can be taken at a loss next move.` });
+  if (p.insight?.mateThreat) tags.push({ id: "threat", label: "Threaten mate", detail: `${p.insight.mateThreat} would be mate next move.` });
+  if (p.insight?.stopsMate) tags.push({ id: "safe", label: "Stop a mate", detail: `Takes away ${p.insight.stopsMate}, which was mate.` });
+  else if (p.insight?.saved.length && !p.captured && !p.insight.hanging.length) tags.push({ id: "safe", label: "Defend", detail: "Ends a threat to one of its own pieces." });
   if (tags.length === 0 || (tags.length === 1 && tags[0].id === "only")) tags.push({ id: "quiet", label: "Improve a piece", detail: "A quiet move that gives a piece more scope." });
   return tags;
 }

@@ -26,7 +26,7 @@ export const chessGuide: StrategyGuide = {
         "Before each move, ask which of your pieces are attacked and which are defended. A piece with more attackers than defenders is in danger.",
         "Two bishops together are often worth a little more than bishop and knight in open positions.",
       ],
-      tags: ["Capture", "Exposed"],
+      tags: ["Capture", "Exposed", "Defend"],
     },
     {
       id: "tactics",
@@ -58,7 +58,7 @@ export const chessGuide: StrategyGuide = {
         "Back-rank mates happen when the king hides behind its own pawns and a rook or queen reaches the last rank. Give your king a little air.",
         "When winning, check that you are not giving stalemate: if the enemy has no legal move but is not in check, the game is a draw.",
       ],
-      tags: ["Checkmate", "Only move"],
+      tags: ["Checkmate", "Only move", "Threaten mate", "Stop a mate"],
     },
     {
       id: "plans",

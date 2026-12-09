@@ -62,7 +62,7 @@ export function simulateGame(args: SimulateArgs): HalmaReplay {
     react: (ps) => attachReactions(ps),
     record: (move, packet) => {
       const text = explainMove(packet);
-      const problems = [text.what, text.why, text.smart ?? ""].flatMap((t) => checkTextAgainstPacket(t, packet));
+      const problems = [text.what, text.insight ?? "", text.why, text.smart ?? ""].flatMap((t) => checkTextAgainstPacket(t, packet));
       if (problems.length) throw new Error(`Explanation failed the fact check: ${problems.join("; ")}`);
       return { from: move.from, to: move.to, path: move.path, packet, text };
     },
