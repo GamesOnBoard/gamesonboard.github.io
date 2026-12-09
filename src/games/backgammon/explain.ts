@@ -1,6 +1,7 @@
 import type { PlayerId } from "../../core/game";
+import { measure, numWord, whyNotWith, type Fact, type WhyRules } from "../../core/why-not";
 import type { SearchResult } from "../../bots/mcts";
-import { insightText } from "../../core/insight";
+import { insightText, count, possessive } from "../../core/insight";
 import {
   basePacketNumbers,
   checkNumbers,
@@ -24,7 +25,7 @@ import {
   pipCount,
   PLAYER_NAMES,
   type BackgammonMove,
-  type BackgammonState,
+  type BackgammonState, gameResult
 } from "./engine";
 
 export interface BackgammonPacket extends BasePacket {
@@ -67,6 +68,34 @@ export interface BackgammonInsight {
   foeOnBar: number;
   /** Points 1-6 in the mover's home board held by two or more of their checkers, after the move. */
   homeClosed: number;
+}
+
+const WHY_RULES: WhyRules<BackgammonState, BackgammonMove> = {
+  turn: (s) => s.toMove,
+  moves: (s) => legalMovesInfo(s).moves,
+  apply: applyMove,
+  result: gameResult,
+  notation: (_s, m) => moveNotation(m),
+  names: PLAYER_NAMES,
+  repliesKnown: false,
+};
+
+/** Facts to compare moves by: a hit, rolls that hit back, and points closed in the home board. */
+function moveFacts(before: BackgammonState, move: BackgammonMove): Fact[] {
+  const n = moveNotation(move);
+  const me = before.toMove;
+  const foe = (1 - me) as PlayerId;
+  const after = applyMove(before, move);
+  const facts: Fact[] = [];
+  if (move.steps.some((x) => x.hit)) facts.push({ key: "hit", rank: 80, miss: `It does not hit; ${n} does.` });
+  if (!gameResult(after)) facts.push(measure("shots", 70, shotsAgainst(after, foe), "low", (a, p, pn) => `It would give ${PLAYER_NAMES[foe]} ${a} of 36 rolls that hit a blot, against ${p} after ${pn}.`, 2));
+  facts.push(measure("home", 50, insightFacts(before, move).insight.homeClosed, "high", (a, p, pn) => `It would hold ${count(a, "point", "points")} in ${possessive(PLAYER_NAMES[me])} home board, against ${numWord(p)} after ${pn}.`));
+  return facts;
+}
+
+/** Why the bot passed over `alt`: the first engine fact that tells it apart from the move played. */
+export function whyNot(before: Parameters<typeof WHY_RULES.apply>[0], played: Parameters<typeof WHY_RULES.apply>[1], alt: string): string | null {
+  return whyNotWith(WHY_RULES, before, played, alt, moveFacts);
 }
 
 /** Engine facts: the race before the move, and what a checker on the bar is up against. */

@@ -4,7 +4,7 @@ import { attachReactions, type MoveText, type ReplayOf } from "../../core/packet
 import type { GameResult } from "../../core/game";
 import { HEARTS_LEVELS, heartsSearch, type HeartsLevel } from "./bot";
 import { applyMove, gameResult, initialState, PLAYER_NAMES, type HeartsMove, cardName, type HeartsState } from "./engine";
-import { buildFactPacket, checkTextAgainstPacket, explainMove, insightFacts, type HeartsPacket } from "./explain";
+import { buildFactPacket, checkTextAgainstPacket, explainMove, whyNot, insightFacts, type HeartsPacket } from "./explain";
 import type { HeartsOptions } from "./options";
 
 export interface HeartsReplayMove {
@@ -61,6 +61,7 @@ export function simulateGame(args: SimulateArgs): HeartsReplay {
     },
     react: (ps) => attachReactions(ps, 10),
     enrich: (s, m) => insightFacts(s, m),
+    whyNot: (s, m, alt) => whyNot(s, m, alt),
     record: (move, packet) => {
       const text = explainMove(packet);
       const problems = [text.what, text.insight ?? "", text.why, text.smart ?? ""].flatMap((t) => checkTextAgainstPacket(t, packet));

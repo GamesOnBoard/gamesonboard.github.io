@@ -1,5 +1,6 @@
 import type { SearchResult } from "../../bots/mcts";
-import { insightText } from "../../core/insight";
+import { measure, numWord, whyNotWith, type Fact, type WhyRules } from "../../core/why-not";
+import { insightText, count } from "../../core/insight";
 import { list, smartLines, type BasePacket, type MoveText, type StrategyTag } from "../../core/packet";
 import type { HeartsCandidate } from "./bot";
 import {
@@ -21,7 +22,7 @@ import {
   suitOf,
   trickWinner,
   type HeartsMove,
-  type HeartsState,
+  type HeartsState, legalMoves, gameResult
 } from "./engine";
 
 export interface HeartsPacket extends BasePacket {
@@ -58,6 +59,31 @@ export interface HeartsInsight {
   taken: number[];
   /** The Q♠ has not been taken yet. */
   queenOut: boolean;
+}
+
+const WHY_RULES: WhyRules<HeartsState, HeartsMove> = {
+  turn: (s) => s.toMove,
+  moves: legalMoves,
+  apply: applyMove,
+  result: gameResult,
+  notation: (s, m) => (m.kind === "play" ? cardName(m.card) : moveNotation(s, m)),
+  names: PLAYER_NAMES,
+  repliesKnown: false,
+};
+
+/** Facts to compare plays by, for the last card of a trick only (every card in it is then known): penalty points taken. */
+function moveFacts(before: HeartsState, move: HeartsMove): Fact[] {
+  if (move.kind !== "play" || before.trick.length !== 3) return [];
+  const trick = [...before.trick, { seat: before.toMove, card: move.card }];
+  // The J♦ variant takes 10 points off; those tricks are left out rather than compared in negative points.
+  if (before.options.jackDiamonds && trick.some((t) => t.card === JD)) return [];
+  const pts = trickWinner(trick) === before.toMove ? trick.reduce((a, t) => a + cardPoints(t.card), 0) : 0;
+  return [measure("takes", 60, pts, "low", (a, p, pn) => `It would win the trick and take ${count(a, "point", "points")}${p === 0 ? `; ${pn} takes none` : `, against ${numWord(p)} for ${pn}`}.`)];
+}
+
+/** Why the bot passed over `alt`: the first engine fact that tells it apart from the move played. */
+export function whyNot(before: Parameters<typeof WHY_RULES.apply>[0], played: Parameters<typeof WHY_RULES.apply>[1], alt: string): string | null {
+  return whyNotWith(WHY_RULES, before, played, alt, moveFacts);
 }
 
 /** Engine facts after a trick ends mid-hand: points taken so far, and whether the Q♠ is still out. */

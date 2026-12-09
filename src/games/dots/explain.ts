@@ -1,6 +1,7 @@
 import type { PlayerId } from "../../core/game";
+import { measure, numWord, whyNotWith, type Fact, type WhyRules } from "../../core/why-not";
 import type { SearchResult } from "../../bots/mcts";
-import { insightText } from "../../core/insight";
+import { insightText, count } from "../../core/insight";
 import { basePacketNumbers, checkNumbers, list, smartLines, type BasePacket, type MoveText, type StrategyTag } from "../../core/packet";
 import {
   applyMove,
@@ -16,7 +17,7 @@ import {
   PLAYER_NAMES,
   safeLines,
   type DotsMove,
-  type DotsState,
+  type DotsState, dotsEngine
 } from "./engine";
 
 export interface DotsPacket extends BasePacket {
@@ -69,6 +70,34 @@ export function chains(s: DotsState): number[] {
     sizes.push(size);
   }
   return sizes.sort((a, b) => b - a);
+}
+
+const WHY_RULES: WhyRules<DotsState, DotsMove> = {
+  turn: (s) => s.toMove,
+  moves: legalMoves,
+  apply: applyMove,
+  result: (s) => dotsEngine.result(s),
+  notation: (s, m) => lineName(s.n, m.line),
+  names: PLAYER_NAMES,
+};
+
+/** Facts to compare moves by: boxes claimed, and boxes handed to the opponent. */
+function moveFacts(before: DotsState, move: DotsMove): Fact[] {
+  const me = before.toMove;
+  const after = applyMove(before, move);
+  const boxes = (k: number) => count(k, "box", "boxes");
+  const claimed = completes(before, move.line).length;
+  const facts: Fact[] = [measure("claims", 80, claimed, "high", (a, p, pn) => (a === 0 ? `It claims no box; ${pn} claims ${boxes(p)}.` : `It claims ${boxes(a)}, against ${numWord(p)} for ${pn}.`))];
+  if (after.toMove !== me) {
+    const open = boxSides(after.n).filter((_, b) => sidesDrawn(after, b) === 3).length;
+    facts.push(measure("gives", 75, open, "low", (a, p, pn) => `It would hand ${PLAYER_NAMES[after.toMove]} ${boxes(a)} to take, against ${numWord(p)} after ${pn}.`));
+  } else facts.push(measure("gives", 75, 0, "low", () => ""));
+  return facts;
+}
+
+/** Why the bot passed over `alt`: the first engine fact that tells it apart from the move played. */
+export function whyNot(before: Parameters<typeof WHY_RULES.apply>[0], played: Parameters<typeof WHY_RULES.apply>[1], alt: string): string | null {
+  return whyNotWith(WHY_RULES, before, played, alt, moveFacts);
 }
 
 /** Engine facts: the chains on the board before and after, and boxes still open. */

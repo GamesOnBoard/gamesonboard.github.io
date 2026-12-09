@@ -1,7 +1,8 @@
-import { insightText } from "../../core/insight";
+import { insightText, count } from "../../core/insight";
+import { measure, numWord, whyNotWith, type Fact, type WhyRules } from "../../core/why-not";
 import { basePacketNumbers, checkNumbers, smartLines, type BasePacket, type MoveText, type StrategyTag } from "../../core/packet";
 import { BOX_AVG, type YachtSearch } from "./bot";
-import { BONUS, BONUS_AT, BOX_NAMES, boxScore, moveNotation, moveRuleIds, openBoxes, PLAYER_NAMES, total, UPPER, upperTotal, type Box, type YachtMove, type YachtState } from "./engine";
+import { BONUS, BONUS_AT, BOX_NAMES, boxScore, moveNotation, moveRuleIds, openBoxes, PLAYER_NAMES, total, UPPER, upperTotal, type Box, type YachtMove, type YachtState, legalChoices, gameResult, applyMove } from "./engine";
 
 export interface YachtPacket extends BasePacket {
   kind: "roll" | "score";
@@ -35,6 +36,28 @@ export interface YachtInsight {
   upperMax: number;
   /** The number-box bonus is in play. */
   bonusOn: boolean;
+}
+
+const WHY_RULES: WhyRules<YachtState, YachtMove> = {
+  turn: (s) => s.toMove,
+  moves: (s) => legalChoices(s) as YachtMove[],
+  // A re-roll's dice are not known in advance, so only scoring moves are played out here.
+  apply: (s, m) => (m.kind === "score" ? applyMove(s, m) : s),
+  result: gameResult,
+  notation: (s, m) => moveNotation(m, s.dice === null),
+  names: PLAYER_NAMES,
+  repliesKnown: false,
+};
+
+/** Facts to compare moves by: points scored now, when both moves score. */
+function moveFacts(before: YachtState, move: YachtMove): Fact[] {
+  if (move.kind !== "score" || !before.dice) return [];
+  return [measure("points", 50, boxScore(move.box, before.dice), "high", (a, p, pn) => `It scores ${count(a, "point", "points")} in ${BOX_NAMES[move.box]}, against ${numWord(p)} for ${pn}.`)];
+}
+
+/** Why the bot passed over `alt`: the first engine fact that tells it apart from the move played. */
+export function whyNot(before: Parameters<typeof WHY_RULES.apply>[0], played: Parameters<typeof WHY_RULES.apply>[1], alt: string): string | null {
+  return whyNotWith(WHY_RULES, before, played, alt, moveFacts);
 }
 
 /** Engine facts after a scoring move: boxes left on both sheets, and what the number boxes can still add. */

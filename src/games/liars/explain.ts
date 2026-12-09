@@ -1,7 +1,8 @@
 import { basePacketNumbers, checkNumbers, smartLines, type BasePacket, type MoveText, type StrategyTag } from "../../core/packet";
-import { insightText } from "../../core/insight";
+import { measure, whyNotWith, type Fact, type WhyRules } from "../../core/why-not";
+import { insightText, count, possessive } from "../../core/insight";
 import { ownCount, type LiarsSearch } from "./bot";
-import { bidText, challengeLoser, countFor, moveNotation, moveRuleIds, numWord, PLAYER_NAMES, type LiarsMove, type LiarsState } from "./engine";
+import { bidText, challengeLoser, countFor, moveNotation, moveRuleIds, numWord, PLAYER_NAMES, type LiarsMove, type LiarsState, legalMoves, gameResult, applyMove } from "./engine";
 
 export interface LiarsPacket extends BasePacket {
   kind: "bid" | "liar" | "spot";
@@ -21,6 +22,30 @@ export interface LiarsPacket extends BasePacket {
   bluff: boolean;
   wild: boolean;
   round: number;
+}
+
+const WHY_RULES: WhyRules<LiarsState, LiarsMove> = {
+  turn: (s) => s.toMove,
+  moves: legalMoves,
+  // A challenge's next roll is not known in advance, so only bids are played out here.
+  apply: (s, m) => (m.kind === "bid" ? applyMove(s, m) : s),
+  result: gameResult,
+  notation: (_s, m) => moveNotation(m),
+  names: PLAYER_NAMES,
+  repliesKnown: false,
+};
+
+/** Facts to compare bids by: how many matching dice must come from the other cup (only the mover's own dice are used). */
+function moveFacts(before: LiarsState, move: LiarsMove): Fact[] {
+  if (move.kind !== "bid") return [];
+  const foe = PLAYER_NAMES[1 - before.toMove];
+  const need = Math.max(0, move.q - ownCount(before, before.toMove, move.f));
+  return [measure("need", 50, need, "low", (a, p, pn) => `It would need ${count(a, "matching die", "matching dice")} from ${possessive(foe)} cup, against ${p === 0 ? "none" : numWord(p)} for ${pn}.`)];
+}
+
+/** Why the bot passed over `alt`: the first engine fact that tells it apart from the move played. */
+export function whyNot(before: Parameters<typeof WHY_RULES.apply>[0], played: Parameters<typeof WHY_RULES.apply>[1], alt: string): string | null {
+  return whyNotWith(WHY_RULES, before, played, alt, moveFacts);
 }
 
 export function buildFactPacket(before: LiarsState, move: LiarsMove, search: LiarsSearch, prevMoverWinPct: number): LiarsPacket {

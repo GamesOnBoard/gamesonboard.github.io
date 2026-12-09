@@ -1,6 +1,7 @@
 import type { PlayerId } from "../../core/game";
+import { measure, numWord, whyNotWith, type Fact, type WhyRules } from "../../core/why-not";
 import type { SearchResult } from "../../bots/mcts";
-import { insightText } from "../../core/insight";
+import { insightText, count } from "../../core/insight";
 import { basePacketNumbers, checkNumbers, list, smartLines, type BasePacket, type MoveText, type StrategyTag } from "../../core/packet";
 import {
   applyMove,
@@ -16,7 +17,7 @@ import {
   pointName,
   type MorrisMove,
   type MorrisState,
-  type Phase,
+  type Phase, morrisEngine
 } from "./engine";
 
 export interface MorrisPacket extends BasePacket {
@@ -49,6 +50,34 @@ export interface MorrisInsight {
   /** Opponent's legal moves after the move, and before it (as if it were their turn); null while they still place or fly. */
   foeMoves: number | null;
   foeMovesBefore: number | null;
+}
+
+const WHY_RULES: WhyRules<MorrisState, MorrisMove> = {
+  turn: (s) => s.toMove,
+  moves: (s) => legalMovesInfo(s).moves,
+  apply: applyMove,
+  result: (s) => morrisEngine.result(s),
+  notation: (_s, m) => moveNotation(m),
+  names: PLAYER_NAMES,
+};
+
+/** Facts to compare moves by: a mill closed, mills the opponent can close next, and the opponent's room. */
+function moveFacts(before: MorrisState, move: MorrisMove): Fact[] {
+  const n = moveNotation(move);
+  const foe = (1 - before.toMove) as PlayerId;
+  const after = applyMove(before, move);
+  const facts: Fact[] = [];
+  if (move.remove >= 0) facts.push({ key: "mill", rank: 80, miss: `It does not close a mill; ${n} does.` });
+  const threats = millThreats(after, foe);
+  facts.push(measure("foe-mills", 70, threats.length, "low", (a, p, pn) => (p === 0 ? `It would let ${PLAYER_NAMES[foe]} close a mill at ${list(threats.slice(0, 2).map(pointName))} next move; ${pn} leaves none.` : `It would give ${PLAYER_NAMES[foe]} ${count(a, "point", "points")} to close a mill on, against ${numWord(p)} after ${pn}.`)));
+  const info = legalMovesInfo(after);
+  if (info.phase === "move") facts.push(measure("foe-room", 40, info.moves.length, "low", (a, p, pn) => `It would leave ${PLAYER_NAMES[foe]} ${count(a, "move", "moves")}, against ${numWord(p)} after ${pn}.`, 2));
+  return facts;
+}
+
+/** Why the bot passed over `alt`: the first engine fact that tells it apart from the move played. */
+export function whyNot(before: Parameters<typeof WHY_RULES.apply>[0], played: Parameters<typeof WHY_RULES.apply>[1], alt: string): string | null {
+  return whyNotWith(WHY_RULES, before, played, alt, moveFacts);
 }
 
 /** Engine facts: how boxed in the opponent is, once they slide. */

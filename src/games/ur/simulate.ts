@@ -5,7 +5,7 @@ import type { GameResult } from "../../core/game";
 import type { BotLevel } from "../../bots/mcts";
 import { UR_LEVELS, urSearch, type UrLevel } from "./bot";
 import { applyMove, gameResult, initialState, PLAYER_NAMES, rollDice, moveNotation, type UrState, type UrMove } from "./engine";
-import { buildFactPacket, checkTextAgainstPacket, explainMove, insightFacts, type UrPacket } from "./explain";
+import { buildFactPacket, checkTextAgainstPacket, explainMove, whyNot, insightFacts, type UrPacket } from "./explain";
 import type { UrOptions } from "./options";
 
 export interface UrReplayMove {
@@ -65,6 +65,7 @@ export function simulateGame(args: SimulateArgs): UrReplay {
     },
     react: (ps) => attachReactions(ps),
     enrich: (s, m) => insightFacts(s, m),
+    whyNot: (s, m, alt) => whyNot(s, m, alt),
     record: (move, packet) => {
       const { roll, from } = move;
       const text = explainMove(packet);

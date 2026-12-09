@@ -5,7 +5,7 @@ import type { GameResult } from "../../core/game";
 import type { BotLevel } from "../../bots/mcts";
 import { LIARS_LEVELS, liarsSearch, type LiarsLevel } from "./bot";
 import { applyMove, challengeLoser, gameResult, initialState, PLAYER_NAMES, rollDice, startDice, type LiarsMove, moveNotation, type LiarsState } from "./engine";
-import { buildFactPacket, checkTextAgainstPacket, explainMove, type LiarsPacket } from "./explain";
+import { buildFactPacket, checkTextAgainstPacket, explainMove, whyNot, type LiarsPacket } from "./explain";
 import type { LiarsOptions } from "./options";
 
 export interface LiarsReplayMove {
@@ -72,6 +72,7 @@ export function simulateGame(args: SimulateArgs): LiarsReplay {
       return { move, packet, before: state };
     },
     react: (ps) => attachReactions(ps),
+    whyNot: (s, m, alt) => whyNot(s, m, alt),
     record: (move, packet) => {
       const text = explainMove(packet);
       const problems = [text.what, text.insight ?? "", text.why, text.smart ?? ""].flatMap((t) => checkTextAgainstPacket(t, packet));

@@ -4,7 +4,7 @@ import { attachReactions, type MoveText, type ReplayOf } from "../../core/packet
 import type { GameResult } from "../../core/game";
 import { SPADES_LEVELS, spadesSearch, type SpadesLevel } from "./bot";
 import { applyMove, gameResult, initialState, TEAM_NAMES, type SpadesMove, cardName, type SpadesState } from "./engine";
-import { buildFactPacket, checkTextAgainstPacket, explainMove, insightFacts, type SpadesPacket } from "./explain";
+import { buildFactPacket, checkTextAgainstPacket, explainMove, whyNot, insightFacts, type SpadesPacket } from "./explain";
 import type { SpadesOptions } from "./options";
 
 export interface SpadesReplayMove {
@@ -61,6 +61,7 @@ export function simulateGame(args: SimulateArgs): SpadesReplay {
     },
     react: (ps) => attachReactions(ps, 10),
     enrich: (s, m) => insightFacts(s, m),
+    whyNot: (s, m, alt) => whyNot(s, m, alt),
     record: (move, packet) => {
       const text = explainMove(packet);
       const problems = [text.what, text.insight ?? "", text.why, text.smart ?? ""].flatMap((t) => checkTextAgainstPacket(t, packet));

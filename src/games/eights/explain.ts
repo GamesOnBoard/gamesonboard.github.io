@@ -1,4 +1,5 @@
 import type { SearchResult } from "../../bots/mcts";
+import { measure, numWord, whyNotWith, type Fact, type WhyRules } from "../../core/why-not";
 import { insightText } from "../../core/insight";
 import { basePacketNumbers, checkNumbers, smartLines, type BasePacket, type MoveText, type StrategyTag } from "../../core/packet";
 import {
@@ -16,7 +17,7 @@ import {
   target,
   top,
   type EightsMove,
-  type EightsState,
+  type EightsState, gameResult
 } from "./engine";
 
 export interface EightsPacket extends BasePacket {
@@ -44,6 +45,28 @@ export interface EightsPacket extends BasePacket {
 export interface EightsInsight {
   /** Cards of the suit now to follow that are not yet on the discard pile (eights excluded). */
   suitUnseen: number;
+}
+
+const WHY_RULES: WhyRules<EightsState, EightsMove> = {
+  turn: (s) => s.toMove,
+  moves: legalMoves,
+  apply: applyMove,
+  result: gameResult,
+  notation: (_s, m) => moveNotation(m),
+  names: PLAYER_NAMES,
+  repliesKnown: false,
+};
+
+/** Facts to compare moves by, from the mover's own hand: drawing instead of playing, and spending an eight. */
+function moveFacts(before: EightsState, move: EightsMove): Fact[] {
+  void before;
+  if (move.kind === "draw") return [{ key: "draw", rank: 60, bad: "It would draw instead of playing a card." }];
+  return [measure("eight", 50, move.kind === "play" && isEight(move.card) ? 1 : 0, "low", (_a, _p, pn) => `It would spend an eight, the wild card; ${pn} keeps it.`)];
+}
+
+/** Why the bot passed over `alt`: the first engine fact that tells it apart from the move played. */
+export function whyNot(before: Parameters<typeof WHY_RULES.apply>[0], played: Parameters<typeof WHY_RULES.apply>[1], alt: string): string | null {
+  return whyNotWith(WHY_RULES, before, played, alt, moveFacts);
 }
 
 /** Engine facts after a play: how many cards of the suit to follow have not been played yet. */

@@ -5,7 +5,7 @@ import { mulberry32 } from "../../core/rng";
 import { attachReactions, type MoveText, type ReplayOf } from "../../core/packet";
 import type { GameResult } from "../../core/game";
 import { applyMove, capturesBy, initialState, taflEngine, PLAYER_NAMES, type TaflMove, type TaflState, moveNotation } from "./engine";
-import { buildFactPacket, checkTextAgainstPacket, explainMove, insightFacts, type TaflPacket } from "./explain";
+import { buildFactPacket, checkTextAgainstPacket, explainMove, whyNot, insightFacts, type TaflPacket } from "./explain";
 import type { TaflOptions } from "./options";
 
 /** Tafl bots look a few moves ahead with alpha-beta search and judge the leaves by the position estimate. */
@@ -74,6 +74,7 @@ export function simulateGame(args: SimulateArgs): TaflReplay {
     },
     react: (ps) => attachReactions(ps),
     enrich: (s, m) => insightFacts(s, m),
+    whyNot: (s, m, alt) => whyNot(s, m, alt),
     record: (move, packet) => {
       const text = explainMove(packet);
       const problems = [text.what, text.insight ?? "", text.why, text.smart ?? ""].flatMap((t) => checkTextAgainstPacket(t, packet));

@@ -1,8 +1,9 @@
 import type { PlayerId } from "../../core/game";
+import { measure, numWord, whyNotWith, type Fact, type WhyRules } from "../../core/why-not";
 import type { SearchResult } from "../../bots/mcts";
 import { insightText } from "../../core/insight";
 import { basePacketNumbers, checkNumbers, smartLines, type BasePacket, type MoveText, type StrategyTag } from "../../core/packet";
-import { applyMove, distance, gain, inTarget, legalMoves, moveNotation, moveRuleIds, movesFor, NAMES, PLAYER_NAMES, rowsLeft, target, type HalmaMove, type HalmaState } from "./engine";
+import { applyMove, distance, gain, inTarget, legalMoves, moveNotation, moveRuleIds, movesFor, NAMES, PLAYER_NAMES, rowsLeft, target, type HalmaMove, type HalmaState, halmaEngine } from "./engine";
 
 export interface HalmaPacket extends BasePacket {
   from: string;
@@ -26,6 +27,27 @@ export interface HalmaPacket extends BasePacket {
 export interface HalmaInsight {
   /** Race count before the move: rows each side still needs. */
   raceBefore: { mine: number; theirs: number };
+}
+
+const WHY_RULES: WhyRules<HalmaState, HalmaMove> = {
+  turn: (s) => s.toMove,
+  moves: legalMoves,
+  apply: applyMove,
+  result: (s) => halmaEngine.result(s),
+  notation: (_s, m) => moveNotation(m),
+  names: PLAYER_NAMES,
+};
+
+/** Facts to compare moves by: how far the mover's pegs still have to go. */
+function moveFacts(before: HalmaState, move: HalmaMove): Fact[] {
+  const me = before.toMove;
+  const after = applyMove(before, move);
+  return [measure("race", 50, distance(after, me), "low", (a, p, pn) => `It would leave ${PLAYER_NAMES[me]} ${a} rows to go, against ${p} after ${pn}.`)];
+}
+
+/** Why the bot passed over `alt`: the first engine fact that tells it apart from the move played. */
+export function whyNot(before: Parameters<typeof WHY_RULES.apply>[0], played: Parameters<typeof WHY_RULES.apply>[1], alt: string): string | null {
+  return whyNotWith(WHY_RULES, before, played, alt, moveFacts);
 }
 
 /** Engine facts: the race before the move, to tell when the lead changes hands. */

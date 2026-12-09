@@ -1,6 +1,7 @@
 import type { PlayerId } from "../../core/game";
+import { measure, numWord, whyNotWith, type Fact, type WhyRules } from "../../core/why-not";
 import type { SearchResult } from "../../bots/mcts";
-import { insightText, possessive } from "../../core/insight";
+import { insightText, possessive, count } from "../../core/insight";
 import { basePacketNumbers, checkNumbers, list, smartLines, type BasePacket, type MoveText, type StrategyTag } from "../../core/packet";
 import {
   applyMove,
@@ -16,7 +17,7 @@ import {
   moveRuleIds,
   PLAYER_NAMES,
   type TaflMove,
-  type TaflState,
+  type TaflState, taflEngine, ATT
 } from "./engine";
 
 export interface TaflPacket extends BasePacket {
@@ -49,6 +50,37 @@ export interface TaflInsight {
   saved: string[];
   /** Mover's pieces (other than the moved one) the other side can capture now and could not before. */
   opened: string[];
+}
+
+const WHY_RULES: WhyRules<TaflState, TaflMove> = {
+  turn: (s) => s.toMove,
+  moves: legalMoves,
+  apply: applyMove,
+  result: (s) => taflEngine.result(s),
+  notation: moveNotation,
+  names: PLAYER_NAMES,
+};
+
+/** Facts to compare moves by: pieces captured, and own pieces left open to capture. */
+function moveFacts(before: TaflState, move: TaflMove): Fact[] {
+  const me = before.toMove;
+  const after = applyMove(before, move);
+  const pieces = (s: TaflState, side: PlayerId) => s.cells.filter((x) => x !== 0 && (x === ATT ? 0 : 1) === side).length;
+  const took = pieces(before, (1 - me) as PlayerId) - pieces(after, (1 - me) as PlayerId);
+  const facts: Fact[] = [measure("captures", 80, took, "high", (a, p, pn) => (a === 0 ? `It captures nothing; ${pn} captures ${count(p, "piece", "pieces")}.` : `It captures ${count(a, "piece", "pieces")}, against ${numWord(p)} for ${pn}.`))];
+  if (!taflEngine.result(after)) {
+    for (const c of captureMap(after).keys()) {
+      // The king is not taken like other pieces; a reply that takes it is a win, said above.
+      if (after.cells[c] === 0 || after.cells[c] === KING || (after.cells[c] === ATT ? 0 : 1) !== me) continue;
+      facts.push({ key: `open:${c}`, rank: 70, bad: `It would leave the piece on ${cellName(after.n, c)} open to capture.` });
+    }
+  }
+  return facts;
+}
+
+/** Why the bot passed over `alt`: the first engine fact that tells it apart from the move played. */
+export function whyNot(before: Parameters<typeof WHY_RULES.apply>[0], played: Parameters<typeof WHY_RULES.apply>[1], alt: string): string | null {
+  return whyNotWith(WHY_RULES, before, played, alt, moveFacts);
 }
 
 /** Engine facts: own pieces this move takes out of danger, or newly leaves open. */
