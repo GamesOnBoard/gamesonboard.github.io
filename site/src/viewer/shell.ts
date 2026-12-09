@@ -43,7 +43,7 @@ export function mountShell(title: string): void {
             <button id="btn-play" type="button" class="primary" title="Play / pause (space)">▶ Play</button>
             <button id="btn-next" type="button" title="Next move (→)" aria-label="Next move">▶</button>
             <button id="btn-last" type="button" title="End" aria-label="End">⏭</button>
-            <button id="btn-key" type="button" class="key" title="Jump to the next key moment">Next key moment</button>
+            <button id="btn-key" type="button" class="key" title="Jump to the next key moment, where you can try other moves">Next key moment</button>
           </div>
           <input id="scrub" type="range" min="0" max="0" value="0" aria-label="Move" />
         </div>

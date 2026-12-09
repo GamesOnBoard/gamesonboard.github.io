@@ -1,6 +1,6 @@
 # OnBoard
 
-Learn a board game by watching bots play it, one explained move at a time. Then go play real people.
+Learn a board game by watching bots play it, one explained move at a time. At any key moment, pick a different move and the same bots play it out, so you can see where each choice leads. Then go play real people.
 
 Live at https://gamesonboard.github.io/
 
@@ -48,6 +48,7 @@ Every game is a package in `src/games/<game>/` with the same parts: `engine.ts`,
    - **Live AI coach (switched off)**: on a real laptop (2026-12-09), Qwen3 1.7B ran at about 1.5 s per move, but it mostly repeated the template text and got about 1 line in 10 subtly wrong, so no game page turns it on. Richer facts come first. How it works: an opt-in button on the commentary card runs a small language model (Qwen3 1.7B, Apache-2.0) in the visitor's own browser with [WebLLM](https://github.com/mlc-ai/web-llm) and WebGPU. Nothing downloads until the visitor opts in (about 1 GB once, then cached by the browser). The model sees only the move's facts (`src/games/checkers/ai.ts`, prompt in `src/core/ai.ts`) and rewrites them as a coach would; its text replaces the template sentence only if it passes the game's guardrail (no squares, numbers, kings, captures or threats that the facts do not have). Otherwise, or without WebGPU, the template text stays. The model runs in a worker (`site/src/ai/`) and writes the next two moves ahead so Play does not wait. To add another game, give its adapter an `ai` field with `facts` and `check`.
 4. **Rule text** (`rules-text.ts`) is our own paraphrase, keyed by rule id, so official wording can replace it later.
 5. **Simulation** (`scripts/simulate.ts`) plays bot-vs-bot games and writes replay bundles to `site/public/replays/<game>/`.
+   - **What-if lines**: every game's `simulateGame` runs on the shared turn loop in `src/core/runner.ts`. Given a recorded game, a move index and one of the moves its bot considered there, it replays the recorded moves (same deal and dice), plays the visitor's pick, and lets the same bots play on to the end. The game page's worker (`site/src/workers/what-if.ts`) streams each move to the viewer as it is ready. A pick always plays out the same way, so links like `#preset=english&game=2&move=30&try=22:d2-e3` show the same line.
 6. **Site** (`site/`): `index.html` is the library; each game page (`checkers.html`, `backgammon.html`, `morris.html`, `ludo.html`, `reversi.html`, `fourrow.html`, `mancala.html`, `dots.html`, `gomoku.html`, `go.html`, `halma.html`, `hearts.html`, `dominoes.html`, `ur.html`, `hex.html`, `tafl.html`, `yacht.html`, `liars.html`, `eights.html`, `xiangqi.html`, `foxgeese.html`, `chess.html`, `shogi.html`, `spades.html`, `gin.html`) runs the shared viewer (`site/src/viewer/`) with a small per-game adapter (`site/src/games/`) that draws the board.
 
 ## Commands
