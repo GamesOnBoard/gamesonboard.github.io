@@ -1,6 +1,7 @@
 import type { PlayerId } from "../../core/game";
 import type { SearchResult } from "../../bots/mcts";
-import { captureInsight, captureInsightAllowed, captureInsightLine, checkMaterialNumbers, type CaptureInsight, type CaptureRules } from "../../core/capture-insight";
+import { captureFacts, captureInsight, captureInsightAllowed, captureInsightLine, checkMaterialNumbers, type CaptureInsight, type CaptureRules } from "../../core/capture-insight";
+import { whyNotWith, type WhyRules } from "../../core/why-not";
 import { basePacketNumbers, checkNumbers, list, smartLines, type BasePacket, type MoveText, type StrategyTag } from "../../core/packet";
 import {
   applyMove,
@@ -21,7 +22,7 @@ import {
   targets,
   VALUES,
   type ShogiMove,
-  type ShogiState,
+  type ShogiState, shogiEngine
 } from "./engine";
 
 export interface ShogiPacket extends BasePacket {
@@ -61,6 +62,20 @@ const RULES: CaptureRules<ShogiState, ShogiMove> = {
 };
 
 /** Engine facts on what a move changes: pieces it saves, leaves open or attacks, and mate threats. */
+const WHY_RULES: WhyRules<Parameters<typeof applyMove>[0], Parameters<typeof applyMove>[1]> = {
+  turn: (s) => s.toMove,
+  moves: legalMoves,
+  apply: applyMove,
+  result: (s) => shogiEngine.result(s),
+  notation: moveNotation,
+  names: PLAYER_NAMES,
+};
+
+/** Why the bot passed over `alt`: the first engine fact that tells it apart from the move played. */
+export function whyNot(before: Parameters<typeof applyMove>[0], played: Parameters<typeof applyMove>[1], alt: string): string | null {
+  return whyNotWith(WHY_RULES, before, played, alt, (s, m) => captureFacts(RULES, s, m));
+}
+
 export function insightFacts(before: ShogiState, move: ShogiMove): { insight: CaptureInsight } {
   return { insight: captureInsight(RULES, before, move) };
 }

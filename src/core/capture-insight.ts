@@ -1,6 +1,7 @@
 import type { PlayerId } from "./game";
 import { insightText } from "./insight";
 import { list } from "./packet";
+import type { Fact } from "./why-not";
 
 /**
  * Insight facts for capture games with a royal piece (Chess, Xiangqi, Shogi):
@@ -194,4 +195,30 @@ export function captureInsightAllowed(ins: CaptureInsight | undefined, squareRe:
 export function checkMaterialNumbers(text: string, allowed: number[]): string[] {
   const ok = new Set(allowed.map(String));
   return (text.match(/\b\d+(?= each| to \d)|(?<=\d to )\d+/g) ?? []).filter((n) => !ok.has(n)).map((n) => `number ${n} is not in the facts`);
+}
+
+/**
+ * Facts for "why not this move" in capture games: material won, pieces left
+ * open, mate threats and new attacks, each keyed so the move played and an
+ * alternative can be compared (see src/core/why-not.ts).
+ */
+export function captureFacts<S, M>(g: CaptureRules<S, M>, before: S, move: M): Fact[] {
+  const me = g.turn(before);
+  const n = g.notation(before, move);
+  const ins = captureInsight(g, before, move);
+  const gain = (m: number[]) => m[me] - m[1 - me];
+  const won = gain(ins.materialAfter) - gain(ins.materialBefore);
+  const facts: Fact[] = [];
+  const to = g.to(move);
+  const capture = g.from(move) >= 0 && g.at(before, to) !== 0;
+  // Material: one fact per point won, so a move that wins more tells itself apart from one that wins less.
+  // Only captures count; a promotion is its own fact, and a Shogi drop only moves value from hand to board.
+  if (capture) {
+    const taken = `the ${g.pieceName(before, to)} on ${g.cellName(to)}`;
+    for (let k = 1; k <= Math.min(won, 20); k++) facts.push({ key: `won${k}`, rank: 80, miss: k === 1 ? `It does not take ${taken} as ${n} does.` : `It takes less material than ${n}.` });
+  } else if (g.from(move) >= 0 && won > 0) facts.push({ key: "promotes", rank: 75, miss: `It does not promote as ${n} does.` });
+  for (const t of ins.hanging) facts.push({ key: `open:${t.sq}:${t.piece}`, rank: 70, bad: `It would leave the ${t.piece} on ${t.sq} open to capture from ${list(t.by)}.` });
+  if (ins.mateThreat) facts.push({ key: "mate-threat", rank: 60, miss: `It makes no mate threat; ${n} threatens ${ins.mateThreat}.` });
+  for (const t of ins.newTargets) facts.push({ key: `target:${t.sq}:${t.piece}`, rank: 40, miss: `It does not attack the ${t.piece} on ${t.sq} as ${n} does.` });
+  return facts;
 }

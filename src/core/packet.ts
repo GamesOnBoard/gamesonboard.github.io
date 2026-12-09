@@ -14,7 +14,13 @@ export interface BasePacket {
   ruleIds: string[];
   legalMoveCount: number;
   /** Top candidates the bot considered, best first. */
-  candidates: Array<{ notation: string; winRate: number; visits: number }>;
+  candidates: Array<{
+    notation: string;
+    winRate: number;
+    visits: number;
+    /** For a move not played: an engine fact on why it was worse than the move played (see src/core/why-not.ts). */
+    why?: string;
+  }>;
   /** Mover's estimated chance to win after this move, 0..100. */
   winPct: number;
   /** Player 0's estimated chance to win after this move, 0..100 (two-player games). */

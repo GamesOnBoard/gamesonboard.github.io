@@ -1,6 +1,7 @@
 import type { PlayerId } from "../../core/game";
 import type { SearchResult } from "../../bots/mcts";
-import { captureInsight, captureInsightAllowed, captureInsightLine, checkMaterialNumbers, type CaptureInsight, type CaptureRules } from "../../core/capture-insight";
+import { captureFacts, captureInsight, captureInsightAllowed, captureInsightLine, checkMaterialNumbers, type CaptureInsight, type CaptureRules } from "../../core/capture-insight";
+import { whyNotWith, type WhyRules } from "../../core/why-not";
 import { basePacketNumbers, checkNumbers, list, smartLines, type BasePacket, type MoveText, type StrategyTag } from "../../core/packet";
 import {
 
@@ -28,7 +29,7 @@ import {
   sideOf,
   VALUES,
   type XiangqiMove,
-  type XiangqiState,
+  type XiangqiState, xiangqiEngine
 } from "./engine";
 
 export interface XiangqiPacket extends BasePacket {
@@ -73,6 +74,20 @@ const RULES: CaptureRules<XiangqiState, XiangqiMove> = {
 };
 
 /** Engine facts on what a move changes: pieces it saves, leaves open or attacks, and mate threats. */
+const WHY_RULES: WhyRules<Parameters<typeof applyMove>[0], Parameters<typeof applyMove>[1]> = {
+  turn: (s) => s.toMove,
+  moves: legalMoves,
+  apply: applyMove,
+  result: (s) => xiangqiEngine.result(s),
+  notation: moveNotation,
+  names: PLAYER_NAMES,
+};
+
+/** Why the bot passed over `alt`: the first engine fact that tells it apart from the move played. */
+export function whyNot(before: Parameters<typeof applyMove>[0], played: Parameters<typeof applyMove>[1], alt: string): string | null {
+  return whyNotWith(WHY_RULES, before, played, alt, (s, m) => captureFacts(RULES, s, m));
+}
+
 export function insightFacts(before: XiangqiState, move: XiangqiMove): { insight: CaptureInsight } {
   return { insight: captureInsight(RULES, before, move) };
 }
