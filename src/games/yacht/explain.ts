@@ -1,3 +1,4 @@
+import { insightText } from "../../core/insight";
 import { basePacketNumbers, checkNumbers, smartLines, type BasePacket, type MoveText, type StrategyTag } from "../../core/packet";
 import { BOX_AVG, type YachtSearch } from "./bot";
 import { BONUS, BONUS_AT, BOX_NAMES, boxScore, moveNotation, moveRuleIds, openBoxes, PLAYER_NAMES, total, UPPER, upperTotal, type Box, type YachtMove, type YachtState } from "./engine";
@@ -22,6 +23,58 @@ export interface YachtPacket extends BasePacket {
   upper: number;
   bonusReached: boolean;
   boxesLeft: number;
+  /** What the move changed (see insightFacts). */
+  insight?: YachtInsight;
+}
+
+export interface YachtInsight {
+  /** Empty boxes after the move: [mover, opponent]. */
+  boxesLeft: number[];
+  /** Number boxes (ones to sixes) still empty for the mover, and the most they could still add. */
+  upperLeft: number;
+  upperMax: number;
+  /** The number-box bonus is in play. */
+  bonusOn: boolean;
+}
+
+/** Engine facts after a scoring move: boxes left on both sheets, and what the number boxes can still add. */
+export function insightFacts(before: YachtState, move: YachtMove): { insight?: YachtInsight } {
+  if (move.kind !== "score") return {};
+  const seat = before.toMove;
+  const sheet = { ...before.sheets[seat], [move.box]: boxScore(move.box, before.dice!) };
+  const after = { ...before, sheets: before.sheets.map((x, i) => (i === seat ? sheet : x)) };
+  const open = UPPER.filter((b) => sheet[b] === undefined || sheet[b] === null);
+  return {
+    insight: {
+      boxesLeft: [openBoxes(after, seat).length, openBoxes(after, 1 - seat).length],
+      upperLeft: open.length,
+      upperMax: open.reduce((a, b) => a + 5 * (UPPER.indexOf(b) + 1), 0),
+      bonusOn: before.options.upperBonus,
+    },
+  };
+}
+
+/** Layer 1b: the scoreboard in plain words, and the number-box bonus. */
+function insightLine(p: YachtPacket): string | null {
+  const ins = p.insight;
+  if (!ins || p.kind !== "score") return null;
+  const who = PLAYER_NAMES[p.player];
+  const foe = PLAYER_NAMES[1 - p.player];
+  const parts: string[] = [];
+  const a = p.totals[p.player];
+  const b = p.totals[1 - p.player];
+  const left = ins.boxesLeft[0] === ins.boxesLeft[1] ? `${ins.boxesLeft[0]} boxes left each` : `${ins.boxesLeft[0]} boxes left to ${foe}'s ${ins.boxesLeft[1]}`;
+  if (ins.boxesLeft[0] > 0 || ins.boxesLeft[1] > 0) parts.push(a === b ? `The scores are level at ${a}, with ${left}.` : `${a > b ? who : foe} leads ${Math.max(a, b)} to ${Math.min(a, b)}, with ${left}.`);
+  if (ins.bonusOn && UPPER.includes(p.box!) && !p.bonusReached) {
+    const need = BONUS_AT - p.upper;
+    const face = UPPER.indexOf(p.box!) + 1;
+    const reachableBefore = ins.upperMax + 5 * face >= BONUS_AT - (p.upper - p.points);
+    if (ins.upperMax < need) {
+      if (reachableBefore) parts.push(`That puts the number-box bonus out of reach for ${who}.`);
+    }
+    else if (ins.upperLeft > 0) parts.push(`${who} needs ${need} more in the number boxes for the bonus, with ${ins.upperLeft} of them left.`);
+  }
+  return insightText(parts);
 }
 
 export function buildFactPacket(before: YachtState, move: YachtMove, search: YachtSearch, prevMoverWinPct: number): YachtPacket {
@@ -68,6 +121,7 @@ export function buildFactPacket(before: YachtState, move: YachtMove, search: Yac
     upper: upperTotal(sheet),
     bonusReached: before.options.upperBonus && upperTotal(sheet) >= BONUS_AT,
     boxesLeft: openBoxes(after, seat).length,
+    ...insightFacts(before, move)
   };
 }
 
@@ -78,7 +132,7 @@ export function explainMove(p: YachtPacket): MoveText {
   let what: string;
   if (p.kind === "roll" && p.rollNo === 1) what = `${who} rolls: ${showDice(p.diceAfter!)}.`;
   else if (p.kind === "roll") what = p.keep.length ? `${who} keeps ${showDice(p.keep)} and rolls the rest: ${showDice(p.diceAfter!)}.` : `${who} rolls all five dice again: ${showDice(p.diceAfter!)}.`;
-  else what = `${who} scores ${p.points} points in ${BOX_NAMES[p.box!]} with ${showDice(p.diceBefore!)}.`;
+  else what = `${who} scores ${p.points} point${p.points === 1 ? "" : "s"} in ${BOX_NAMES[p.box!]} with ${showDice(p.diceBefore!)}.`;
   if (p.kind === "score" && p.bonusReached && UPPER.includes(p.box!) && p.upper - p.points < BONUS_AT) what += ` That reaches ${BONUS_AT} in the number boxes, worth a ${BONUS} point bonus.`;
   const why: string[] = [];
   if (p.kind === "roll" && p.rollNo === 1) why.push("Each turn starts by rolling all five dice.");
@@ -86,7 +140,7 @@ export function explainMove(p: YachtPacket): MoveText {
   else why.push("After the last roll, or earlier if you like, you must score the dice in one empty box, even if it scores nothing.");
   const smart = smartLines(p, PLAYER_NAMES, true);
   if (p.kind === "score" && p.bestNow && p.bestNow.box !== p.box && p.bestNow.points > p.points) smart.push(`It could have taken ${p.bestNow.points} points in ${BOX_NAMES[p.bestNow.box]}, but that box usually earns more later.`);
-  return { what, why: why.join(" "), smart: smart.length ? smart.join(" ") : null };
+  return { what, insight: insightLine(p), why: why.join(" "), smart: smart.length ? smart.join(" ") : null };
 }
 
 export function checkTextAgainstPacket(text: string, p: YachtPacket): string[] {

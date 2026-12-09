@@ -5,7 +5,7 @@ import type { GameResult } from "../../core/game";
 import type { BotLevel } from "../../bots/mcts";
 import { EIGHTS_LEVELS, eightsSearch, type EightsLevel } from "./bot";
 import { applyMove, gameResult, initialState, PLAYER_NAMES, type EightsMove, moveNotation, type EightsState } from "./engine";
-import { buildFactPacket, checkTextAgainstPacket, explainMove, type EightsPacket } from "./explain";
+import { buildFactPacket, checkTextAgainstPacket, explainMove, insightFacts, type EightsPacket } from "./explain";
 import type { EightsOptions } from "./options";
 
 export interface EightsReplayMove {
@@ -61,6 +61,7 @@ export function simulateGame(args: SimulateArgs): EightsReplay {
       return { move, packet, before: state };
     },
     react: (ps) => attachReactions(ps),
+    enrich: (s, m) => insightFacts(s, m),
     record: (move, packet) => {
       const text = explainMove(packet);
       const problems = [text.what, text.insight ?? "", text.why, text.smart ?? ""].flatMap((t) => checkTextAgainstPacket(t, packet));

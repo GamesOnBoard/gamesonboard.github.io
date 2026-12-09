@@ -1,7 +1,9 @@
 import type { SearchResult } from "../../bots/mcts";
+import { insightText } from "../../core/insight";
 import { basePacketNumbers, checkNumbers, list, smartLines, type BasePacket, type MoveText, type StrategyTag } from "../../core/packet";
 import {
   applyMove,
+  pipsLeft,
   hitChance,
   isRosette,
   isShared,
@@ -41,6 +43,30 @@ export interface UrPacket extends BasePacket {
   offCounts: number[];
   /** Why there was no move: rolled 0, or every move blocked. */
   stuck: "zero" | "blocked" | null;
+  /** What the move changed (see insightFacts). */
+  insight?: UrInsight;
+}
+
+export interface UrInsight {
+  /** Squares each side still has to move, all pieces together, after the move: [Dark, Light]. */
+  pips: number[];
+}
+
+/** Engine facts: the race in squares. */
+export function insightFacts(before: UrState, move: UrMove): { insight: UrInsight } {
+  const after = applyMove(before, move);
+  return { insight: { pips: [pipsLeft(after, 0), pipsLeft(after, 1)] } };
+}
+
+/** Layer 1b: the race in plain words after a capture. */
+function insightLine(p: UrPacket): string | null {
+  const ins = p.insight;
+  if (!ins || !p.captured) return null;
+  const who = PLAYER_NAMES[p.player];
+  const foe = PLAYER_NAMES[1 - p.player];
+  const a = ins.pips[p.player];
+  const b = ins.pips[1 - p.player];
+  return insightText([a === b ? `The race is level: both sides have ${a} squares to go.` : `${a < b ? who : foe} leads the race: ${Math.min(a, b)} squares to go against ${Math.max(a, b)}.`]);
 }
 
 export function buildFactPacket(before: UrState, move: UrMove, search: SearchResult<UrMove>, prevMoverWinPct: number): UrPacket {
@@ -83,6 +109,7 @@ export function buildFactPacket(before: UrState, move: UrMove, search: SearchRes
     targets,
     offCounts: after.pieces.map((p) => p.filter((x) => x === OFF).length),
     stuck: move.from >= 0 ? null : move.roll === 0 ? "zero" : "blocked",
+    ...insightFacts(before, move)
   };
 }
 
@@ -111,7 +138,7 @@ export function explainMove(p: UrPacket): MoveText {
   if (p.legalMoveCount === 1 && !p.stuck) why.push(`This was ${who}'s only legal move.`);
   const smart = smartLines(p, PLAYER_NAMES, true);
   if (p.danger > 0 && !p.stuck) smart.push(`${foe} hits that piece next turn with ${p.danger}% of rolls.`);
-  return { what, why: why.join(" "), smart: smart.length ? smart.join(" ") : null };
+  return { what, insight: insightLine(p), why: why.join(" "), smart: smart.length ? smart.join(" ") : null };
 }
 
 export function checkTextAgainstPacket(text: string, p: UrPacket): string[] {

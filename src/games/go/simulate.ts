@@ -4,7 +4,7 @@ import { mulberry32 } from "../../core/rng";
 import { attachReactions, type MoveText, type ReplayOf } from "../../core/packet";
 import type { GameResult } from "../../core/game";
 import { applyMove, initialState, goEngine, PLAYER_NAMES, type GoMove, moveNotation, type GoState } from "./engine";
-import { buildFactPacket, checkTextAgainstPacket, explainMove, type GoPacket } from "./explain";
+import { buildFactPacket, checkTextAgainstPacket, explainMove, insightFacts, type GoPacket } from "./explain";
 import type { GoOptions } from "./options";
 
 export interface GoReplayMove extends GoMove {
@@ -60,6 +60,7 @@ export function simulateGame(args: SimulateArgs): GoReplay {
       return { move, packet, before: state };
     },
     react: (ps) => attachReactions(ps),
+    enrich: (s, m) => insightFacts(s, m),
     record: (move, packet) => {
       const text = explainMove(packet);
       const problems = [text.what, text.insight ?? "", text.why, text.smart ?? ""].flatMap((t) => checkTextAgainstPacket(t, packet));

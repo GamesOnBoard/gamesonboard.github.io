@@ -1,4 +1,5 @@
 import type { SearchResult } from "../../bots/mcts";
+import { insightText } from "../../core/insight";
 import { basePacketNumbers, checkNumbers, list, smartLines, type BasePacket, type MoveText, type StrategyTag } from "../../core/packet";
 import {
   applyMove,
@@ -30,6 +31,37 @@ export interface FoxGeesePacket extends BasePacket {
   hanging: string[];
   trapped: boolean;
   slipped: boolean;
+  /** What the move changed (see insightFacts). */
+  insight?: FoxGeeseInsight;
+}
+
+export interface FoxGeeseInsight {
+  /** Geese the fox could jump before this move (as if it were the fox's turn) and can no longer. */
+  covered: string[];
+  /** Fox's legal moves before the move. */
+  foxRoomBefore: number;
+}
+
+/** Engine facts: geese a goose move covered, and the fox's room before it. */
+export function insightFacts(before: FoxGeeseState, move: FoxGeeseMove): { insight: FoxGeeseInsight } {
+  const after = applyMove(before, move);
+  const covered = before.toMove === 0 ? hangingGeese(before).filter((c) => !hangingGeese(after).includes(c) && after.cells[c] !== 0).map(cellName) : [];
+  return { insight: { covered, foxRoomBefore: foxMobility(before) } };
+}
+
+/** Layer 1b: geese covered, the fox running out of room, and the count after a capture. */
+function insightLine(p: FoxGeesePacket): string | null {
+  const ins = p.insight;
+  if (!ins || p.trapped || p.slipped) return null;
+  const parts: string[] = [];
+  if (p.player === 1 && p.taken.length) {
+    if (p.foxNeeds > 0) parts.push(`The fox wins after ${p.foxNeeds} more capture${p.foxNeeds === 1 ? "" : "s"}, unless the geese trap it first.`);
+  }
+  if (p.player === 0) {
+    if (ins.covered.length && p.hanging.length === 0) parts.push(`It covers ${ins.covered.length === 1 ? `the goose on ${ins.covered[0]}` : `the geese on ${list(ins.covered)}`}, so the fox has nothing to jump.`);
+    if (p.foxRoom > 0 && p.foxRoom <= 3 && p.foxRoom < ins.foxRoomBefore) parts.push(`The fox is down to ${p.foxRoom} move${p.foxRoom === 1 ? "" : "s"}, from ${ins.foxRoomBefore}.`);
+  }
+  return insightText(parts);
 }
 
 export function buildFactPacket(before: FoxGeeseState, move: FoxGeeseMove, search: SearchResult<FoxGeeseMove>, prevMoverWinPct: number): FoxGeesePacket {
@@ -61,6 +93,7 @@ export function buildFactPacket(before: FoxGeeseState, move: FoxGeeseMove, searc
     hanging: p === 0 && left >= GEESE_NEEDED ? hangingGeese(after).map(cellName) : [],
     trapped: p === 0 && room === 0,
     slipped: p === 1 && foxBehind(after),
+    ...insightFacts(before, move)
   };
 }
 
@@ -80,12 +113,12 @@ export function explainMove(p: FoxGeesePacket): MoveText {
   if (p.slipped) why.push("Geese never move backward, so once the fox is behind them all they can never trap it.");
   if (p.legalMoveCount === 1) why.push(`This was the ${PLAYER_NAMES[p.player].toLowerCase()}'s only legal move.`);
   const smart = smartLines(p, PLAYER_NAMES);
-  return { what, why: why.join(" "), smart: smart.length ? smart.join(" ") : null };
+  return { what, insight: insightLine(p), why: why.join(" "), smart: smart.length ? smart.join(" ") : null };
 }
 
 export function checkTextAgainstPacket(text: string, p: FoxGeesePacket): string[] {
   const problems = checkNumbers(text, [...basePacketNumbers(p), p.geeseLeft, p.taken.length]);
-  const allowed = new Set<string>([...p.path, ...p.taken, ...p.hanging, ...p.candidates.flatMap((c) => c.notation.split(/[-x]/))]);
+  const allowed = new Set<string>([...p.path, ...p.taken, ...p.hanging, ...(p.insight?.covered ?? []), ...p.candidates.flatMap((c) => c.notation.split(/[-x]/))]);
   for (const sq of text.match(/\b[a-g][1-7]\b/g) ?? []) if (!allowed.has(sq)) problems.push(`point ${sq} is not in the facts`);
   return problems;
 }

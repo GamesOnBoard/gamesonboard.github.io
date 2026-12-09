@@ -1,9 +1,13 @@
 import type { PlayerId } from "../../core/game";
 import type { SearchResult } from "../../bots/mcts";
+import { insightText } from "../../core/insight";
 import { basePacketNumbers, checkNumbers, list, smartLines, type BasePacket, type MoveText, type StrategyTag } from "../../core/packet";
 import {
   applyMove,
   boxName,
+  boxSides,
+  boxesOfLine,
+  sidesDrawn,
   completes,
   greedyTake,
   legalMoves,
@@ -28,6 +32,65 @@ export interface DotsPacket extends BasePacket {
   /** This line used up the last safe line. */
   lastSafe: boolean;
   score: { mine: number; theirs: number };
+  /** What the move changed (see insightFacts). */
+  insight?: DotsInsight;
+}
+
+export interface DotsInsight {
+  /** Sizes of the chains (boxes with two or three sides drawn, joined by undrawn lines), largest first, before and after. */
+  chainsBefore: number[];
+  chainsAfter: number[];
+  /** Boxes nobody has claimed yet, after the move. */
+  boxesLeft: number;
+}
+
+/** Sizes of the chains on the board: unclaimed boxes with 2 or 3 sides drawn, joined through undrawn shared lines. */
+export function chains(s: DotsState): number[] {
+  const sides = boxSides(s.n);
+  const inChain = (b: number) => {
+    const k = sidesDrawn(s, b);
+    return k === 2 || k === 3;
+  };
+  const seen = new Set<number>();
+  const sizes: number[] = [];
+  for (let b = 0; b < sides.length; b++) {
+    if (seen.has(b) || !inChain(b)) continue;
+    let size = 0;
+    const stack = [b];
+    seen.add(b);
+    while (stack.length) {
+      const x = stack.pop()!;
+      size++;
+      for (const l of sides[x]) {
+        if (s.lines[l]) continue;
+        for (const y of boxesOfLine(s.n)[l]) if (y !== x && !seen.has(y) && inChain(y)) { seen.add(y); stack.push(y); }
+      }
+    }
+    sizes.push(size);
+  }
+  return sizes.sort((a, b) => b - a);
+}
+
+/** Engine facts: the chains on the board before and after, and boxes still open. */
+export function insightFacts(before: DotsState, move: DotsMove): { insight: DotsInsight } {
+  const after = applyMove(before, move);
+  const total = boxSides(before.n).length;
+  return { insight: { chainsBefore: chains(before), chainsAfter: chains(after), boxesLeft: total - after.score[0] - after.score[1] } };
+}
+
+/** Layer 1b: the chains when they matter (no safe lines left, or nearly), and boxes left. */
+function insightLine(p: DotsPacket): string | null {
+  const ins = p.insight;
+  if (!ins || ins.boxesLeft === 0) return null;
+  const parts: string[] = [];
+  const changed = ins.chainsAfter.join() !== ins.chainsBefore.join();
+  if (changed && !p.claimed.length && p.safeLeft <= 1 && ins.chainsAfter.length) {
+    const long = ins.chainsAfter.filter((x) => x >= 3).length;
+    const words = ["None", "One", "Two", "Three", "Four", "Five", "Six"];
+    parts.push(`Chain lengths now: ${ins.chainsAfter.join(", ")}. ${words[long] ?? long} ${long === 1 ? "is" : "are"} long (three boxes or more).`);
+  }
+  if (p.claimed.length && !p.again) parts.push(`${ins.boxesLeft} box${ins.boxesLeft === 1 ? "" : "es"} left to play for.`);
+  return insightText(parts);
 }
 
 export function buildFactPacket(
@@ -65,6 +128,7 @@ export function buildFactPacket(
     safeLeft: safeAfter,
     lastSafe: claimed.length === 0 && safeBefore > 0 && safeAfter === 0,
     score: { mine: after.score[p], theirs: after.score[foe] },
+    ...insightFacts(before, move)
   };
 }
 
@@ -85,7 +149,7 @@ export function explainMove(p: DotsPacket): MoveText {
   else why.push(`The line closed no box, so the turn passes to ${foe}.`);
   if (p.legalMoveCount === 1) why.push("It was the last line left.");
   const smart = smartLines(p, PLAYER_NAMES);
-  return { what, why: why.join(" "), smart: smart.length ? smart.join(" ") : null };
+  return { what, insight: insightLine(p), why: why.join(" "), smart: smart.length ? smart.join(" ") : null };
 }
 
 export function checkTextAgainstPacket(text: string, p: DotsPacket): string[] {

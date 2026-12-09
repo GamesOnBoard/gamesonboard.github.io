@@ -1,8 +1,10 @@
 import type { SearchResult } from "../../bots/mcts";
+import { insightText } from "../../core/insight";
 import { basePacketNumbers, checkNumbers, list, smartLines, type BasePacket, type MoveText, type StrategyTag } from "../../core/packet";
 import {
   applyMove,
   attackers,
+  seatsOf,
   extraRoll,
   HOME,
   isSafe,
@@ -45,6 +47,44 @@ export interface LudoPacket extends BasePacket {
   ruleSixesCapped: boolean;
   /** When no token could move: what held each kind of token back. */
   stuck: { yard: boolean; column: boolean; blocked: boolean } | null;
+  /** What the move changed (see insightFacts). */
+  insight?: LudoInsight;
+}
+
+export interface LudoInsight {
+  /** Seats that could have hit the moved token where it stood, and can no longer. */
+  escaped: number[];
+  /** Squares each seat in play still has to travel, all tokens together (a token in the yard counts as the whole way). */
+  distance: Array<{ seat: number; squares: number }>;
+}
+
+/** Engine facts: hunters the moved token got away from, and the race in squares. */
+export function insightFacts(before: LudoState, move: LudoMove): { insight: LudoInsight } {
+  const seat = before.toMove;
+  const after = applyMove(before, move);
+  const step = move.token >= 0 ? tryMove(before, seat, move.token, move.die) : null;
+  let escaped: number[] = [];
+  if (step && step.from >= 0 && step.from <= LAST_TRACK) {
+    const was = new Set(attackers(before, seat, trackIndex(seat, step.from)).map((a) => a.seat));
+    const onTrack = step.to >= 0 && step.to <= LAST_TRACK;
+    const now = new Set(onTrack ? attackers(after, seat, trackIndex(seat, step.to)).map((a) => a.seat) : []);
+    escaped = [...was].filter((q) => !now.has(q) && !step.captures.includes(q)).sort();
+  }
+  const distance = seatsOf(before.options).map((q) => ({ seat: q, squares: after.tokens[q].reduce((a, t) => a + toGo(t), 0) }));
+  return { insight: { escaped, distance } };
+}
+
+/** Layer 1b: getting away from a hunter, and the race after a capture. */
+function insightLine(p: LudoPacket): string | null {
+  const ins = p.insight;
+  if (!ins || p.token < 0) return null;
+  const parts: string[] = [];
+  if (ins.escaped.length) parts.push(`The token gets away from ${list(ins.escaped.map((q) => PLAYER_NAMES[q]))}, who could have landed on it.`);
+  if (p.captured.length) {
+    const order = [...ins.distance].sort((a, b) => a.squares - b.squares);
+    parts.push(`Squares still to travel: ${order.map((d) => `${PLAYER_NAMES[d.seat]} ${d.squares}`).join(", ")}.`);
+  }
+  return insightText(parts);
 }
 
 export function buildFactPacket(before: LudoState, move: LudoMove, search: SearchResult<LudoMove>, prevMoverWinPct: number): LudoPacket {
@@ -122,6 +162,7 @@ export function buildFactPacket(before: LudoState, move: LudoMove, search: Searc
     homeCounts: [0, 1, 2, 3].map((q) => after.tokens[q].filter((p) => p === HOME).length),
     ruleSixesCapped: move.die === 6 && before.sixes >= 2,
     stuck,
+    ...insightFacts(before, move)
   };
 }
 
@@ -141,7 +182,7 @@ export function explainMove(p: LudoPacket): MoveText {
   } else if (p.reachedHome) {
     what = `${who} rolls a ${p.die} and brings token ${p.token + 1} home.`;
   } else {
-    what = `${who} rolls a ${p.die} and moves token ${p.token + 1} forward ${p.die} squares${p.intoHomeColumn ? " into the home column" : ""}.`;
+    what = `${who} rolls a ${p.die} and moves token ${p.token + 1} forward ${p.die} square${p.die === 1 ? "" : "s"}${p.intoHomeColumn ? " into the home column" : ""}.`;
     if (p.captured.length) what += ` It lands on ${list(p.captured.map((q) => PLAYER_NAMES[q]))}'s token and sends it back to the yard.`;
   }
   if (p.again) what += ` ${AGAIN[p.again]}`;
@@ -161,11 +202,17 @@ export function explainMove(p: LudoPacket): MoveText {
   if (p.legalMoveCount === 1 && p.token >= 0) why.push(`This was ${who}'s only legal move.`);
 
   const smart = smartLines(p, PLAYER_NAMES, true);
-  return { what, why: why.join(" "), smart: smart.length ? smart.join(" ") : null };
+  return { what, insight: insightLine(p), why: why.join(" "), smart: smart.length ? smart.join(" ") : null };
 }
 
 export function checkTextAgainstPacket(text: string, p: LudoPacket): string[] {
-  return checkNumbers(text, [...basePacketNumbers(p), p.toGo]);
+  const problems = checkNumbers(text, [...basePacketNumbers(p), p.toGo]);
+  const race = text.match(/Squares still to travel: ([^.]*)\./);
+  if (race) {
+    const ok = new Set((p.insight?.distance ?? []).map((d) => `${PLAYER_NAMES[d.seat]} ${d.squares}`));
+    for (const part of race[1].split(", ")) if (!ok.has(part)) problems.push(`"${part}" is not in the facts`);
+  }
+  return problems;
 }
 
 export function strategyTags(p: LudoPacket): StrategyTag[] {

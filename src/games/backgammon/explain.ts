@@ -1,5 +1,6 @@
 import type { PlayerId } from "../../core/game";
 import type { SearchResult } from "../../bots/mcts";
+import { insightText } from "../../core/insight";
 import {
   basePacketNumbers,
   checkNumbers,
@@ -55,6 +56,50 @@ export interface BackgammonPacket extends BasePacket {
   bothDiceRule: boolean;
   largerDieRule: boolean;
   allHome: boolean;
+  /** What the move changed (see insightFacts). */
+  insight?: BackgammonInsight;
+}
+
+export interface BackgammonInsight {
+  /** Pip counts before the move. */
+  pipsBefore: { mover: number; foe: number };
+  /** Opponent checkers on the bar after the move. */
+  foeOnBar: number;
+  /** Points 1-6 in the mover's home board held by two or more of their checkers, after the move. */
+  homeClosed: number;
+}
+
+/** Engine facts: the race before the move, and what a checker on the bar is up against. */
+export function insightFacts(before: BackgammonState, move: BackgammonMove): { insight: BackgammonInsight } {
+  const p = before.toMove;
+  const foe = (1 - p) as PlayerId;
+  const after = applyMove(before, move);
+  let homeClosed = 0;
+  for (let k = 1; k <= 6; k++) if (ownAt(after, p, k) >= 2) homeClosed++;
+  return { insight: { pipsBefore: { mover: pipCount(before, p), foe: pipCount(before, foe) }, foeOnBar: after.bar[foe], homeClosed } };
+}
+
+/** Layer 1b: a checker on the bar against the home board, and the race when it swings. */
+function insightLine(p: BackgammonPacket): string | null {
+  const ins = p.insight;
+  if (!ins || p.diceUsed === 0) return null;
+  const who = PLAYER_NAMES[p.player];
+  const foe = PLAYER_NAMES[1 - p.player];
+  const parts: string[] = [];
+  if (ins.foeOnBar > 0 && ins.homeClosed > 0 && (p.hits > 0 || p.madePoints.some((k) => k <= 6))) {
+    const c = ins.homeClosed;
+    const on = ins.foeOnBar === 1 ? "a checker" : `${NUM[ins.foeOnBar] ?? ins.foeOnBar} checkers`;
+    if (c === 6) parts.push(`${foe} has ${on} on the bar and ${who}'s home board is closed, so ${foe} cannot come in until a point opens.`);
+    else parts.push(`${foe} has ${on} on the bar facing ${c === 1 ? "one closed point" : `${NUM[c] ?? c} closed points`}: ${36 - c * c} of 36 rolls bring one in.`);
+  }
+  const lead = p.pipsAfter.foe - p.pipsAfter.mover;
+  const leadBefore = ins.pipsBefore.foe - ins.pipsBefore.mover;
+  // The race in plain words when a hit swings it.
+  if (p.hits > 0) {
+    if (lead === 0) parts.push(`The race is level at ${p.pipsAfter.mover} pips each.`);
+    else parts.push(`${lead > 0 ? who : foe} ${Math.sign(lead) !== Math.sign(leadBefore) ? "now leads" : "leads"} the race by ${Math.abs(lead)} pips, ${Math.min(p.pipsAfter.mover, p.pipsAfter.foe)} to ${Math.max(p.pipsAfter.mover, p.pipsAfter.foe)}.`);
+  }
+  return insightText(parts);
 }
 
 function madeSet(s: BackgammonState, p: PlayerId): Set<number> {
@@ -153,6 +198,7 @@ export function buildFactPacket(
     bothDiceRule: info.bothDiceRuleApplied,
     largerDieRule: info.largerDieRuleApplied,
     allHome,
+    ...insightFacts(before, move)
   };
 }
 
@@ -200,11 +246,13 @@ export function explainMove(p: BackgammonPacket): MoveText {
   if (p.legalMoveCount === 1 && p.diceUsed > 0) why.push(`This was ${who}'s only legal play.`);
 
   const smart = smartLines(p, PLAYER_NAMES, true);
-  return { what, why: why.filter(Boolean).join(" "), smart: smart.length ? smart.join(" ") : null };
+  return { what, insight: insightLine(p), why: why.filter(Boolean).join(" "), smart: smart.length ? smart.join(" ") : null };
 }
 
 export function checkTextAgainstPacket(text: string, p: BackgammonPacket): string[] {
-  return checkNumbers(text, [...basePacketNumbers(p), p.shots, p.shotPct, ...p.madePoints]);
+  const ins = p.insight;
+  const entry = ins ? [36 - ins.homeClosed * ins.homeClosed] : [];
+  return checkNumbers(text, [...basePacketNumbers(p), p.shots, p.shotPct, ...p.madePoints, ...entry]);
 }
 
 /** Plain strategy labels read straight off the packet. */

@@ -5,7 +5,7 @@ import { attachReactions, type MoveText, type ReplayOf } from "../../core/packet
 import type { GameResult } from "../../core/game";
 import { GIN_LEVELS, ginSearch, type GinLevel } from "./bot";
 import { applyMove, gameResult, initialState, PLAYER_NAMES, type GinMove, moveNotation, type GinState } from "./engine";
-import { buildFactPacket, checkTextAgainstPacket, explainMove, type GinPacket } from "./explain";
+import { buildFactPacket, checkTextAgainstPacket, explainMove, insightFacts, type GinPacket } from "./explain";
 import type { GinOptions } from "./options";
 
 export interface GinReplayMove {
@@ -72,6 +72,7 @@ export function simulateGame(args: SimulateArgs): GinReplay {
       return { move, packet, before: state };
     },
     react: (ps) => attachReactions(ps, 15),
+    enrich: (s, m) => insightFacts(s, m),
     record: (move, packet) => {
       const text = explainMove(packet);
       const problems = [text.what, text.insight ?? "", text.why, text.smart ?? ""].flatMap((t) => checkTextAgainstPacket(t, packet));

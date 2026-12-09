@@ -1,6 +1,7 @@
 import type { PlayerId } from "../../core/game";
 import type { SearchResult } from "../../bots/mcts";
-import { basePacketNumbers, checkNumbers, smartLines, type BasePacket, type MoveText, type StrategyTag } from "../../core/packet";
+import { insightText } from "../../core/insight";
+import { basePacketNumbers, checkNumbers, list, smartLines, type BasePacket, type MoveText, type StrategyTag } from "../../core/packet";
 import {
   applyMove,
   group,
@@ -32,6 +33,46 @@ export interface GoPacket extends BasePacket {
   selfAtari: boolean;
   /** Mover's and opponent's current count (area or territory, komi included). */
   count: { mine: number; theirs: number };
+  /** What the move changed (see insightFacts). */
+  insight?: GoInsight;
+}
+
+export interface GoInsight {
+  /** Mover's groups (other than the one just played) still in atari after the move, by their first stone. */
+  stillAtari: string[];
+  /** Liberties of the group the new stone joined. */
+  libs: number;
+  /** Opponent groups next to the stone that went down to two liberties. */
+  squeezed: string[];
+}
+
+/** Engine facts: groups left in atari, the new group's liberties, and opponent groups squeezed to two. */
+export function insightFacts(before: GoState, move: GoMove): { insight?: GoInsight } {
+  if (move.pt < 0) return {};
+  const n = before.n;
+  const p = before.toMove;
+  const me = mark(p);
+  const them = mark((1 - p) as PlayerId);
+  const after = applyMove(before, move);
+  const nm = (x: number) => pointName(n, x);
+  const own = group(after.board, n, move.pt);
+  const seen = new Set<number>(own.stones);
+  const stillAtari: string[] = [];
+  for (let x = 0; x < n * n; x++) {
+    if (after.board[x] !== me || seen.has(x)) continue;
+    const g = group(after.board, n, x);
+    g.stones.forEach((y) => seen.add(y));
+    if (g.libs.length === 1) stillAtari.push(nm(Math.min(...g.stones)));
+  }
+  const squeezed: string[] = [];
+  const done = new Set<number>();
+  for (const y of neighbours(n)[move.pt]) {
+    if (after.board[y] !== them || done.has(y)) continue;
+    const g = group(after.board, n, y);
+    g.stones.forEach((z) => done.add(z));
+    if (g.libs.length === 2 && group(before.board, n, y).libs.length > 2) squeezed.push(nm(Math.min(...g.stones)));
+  }
+  return { insight: { stillAtari: stillAtari.sort(), libs: own.libs.length, squeezed: squeezed.sort() } };
 }
 
 export function buildFactPacket(before: GoState, move: GoMove, search: SearchResult<GoMove>, prevMoverWinPct: number): GoPacket {
@@ -77,6 +118,7 @@ export function buildFactPacket(before: GoState, move: GoMove, search: SearchRes
   }
   return {
     ...base,
+    ...insightFacts(before, move),
     pass: false,
     ends: false,
     point: nm(move.pt),
@@ -107,12 +149,28 @@ export function explainMove(p: GoPacket): MoveText {
   if (p.captured.length) why.push("Taking the last liberty of a group captures the whole group.");
   if (p.ko) why.push(`${foe} may not recapture straight back on the next turn (ko).`);
   const smart = smartLines(p, PLAYER_NAMES);
-  return { what, why: why.join(" "), smart: smart.length ? smart.join(" ") : null };
+  return { what, insight: insightLine(p), why: why.join(" "), smart: smart.length ? smart.join(" ") : null };
+}
+
+/** Layer 1b: liberties in plain words, and the count after a capture. */
+function insightLine(p: GoPacket): string | null {
+  const ins = p.insight;
+  if (!ins) return null;
+  const who = PLAYER_NAMES[p.player];
+  const foe = PLAYER_NAMES[1 - p.player];
+  const parts: string[] = [];
+  if (ins.stillAtari.length) parts.push(`${who}'s ${ins.stillAtari.length === 1 ? `group at ${ins.stillAtari[0]} is` : `groups at ${list(ins.stillAtari)} are`} still in atari, so ${foe} can capture next move.`);
+  if (ins.squeezed.length) parts.push(`${foe}'s ${ins.squeezed.length === 1 ? `group at ${ins.squeezed[0]} is` : `groups at ${list(ins.squeezed)} are`} down to two liberties.`);
+  if (p.captured.length) {
+    const { mine, theirs } = p.count;
+    parts.push(mine === theirs ? `The count is now level at ${mine} each.` : `On the count, komi included, ${mine > theirs ? who : foe} now leads ${Math.max(mine, theirs)} to ${Math.min(mine, theirs)}.`);
+  }
+  return insightText(parts);
 }
 
 export function checkTextAgainstPacket(text: string, p: GoPacket): string[] {
   const problems = checkNumbers(text, basePacketNumbers(p));
-  const allowed = new Set<string>([...(p.point ? [p.point] : []), ...p.captured, ...p.atari.flat(), ...p.saved, ...p.candidates.map((c) => c.notation)]);
+  const allowed = new Set<string>([...(p.point ? [p.point] : []), ...p.captured, ...p.atari.flat(), ...p.saved, ...(p.insight ? [...p.insight.stillAtari, ...p.insight.squeezed] : []), ...p.candidates.map((c) => c.notation)]);
   for (const x of text.match(/\b[a-i][1-9]\b/g) ?? []) if (!allowed.has(x)) problems.push(`point ${x} is not in the facts`);
   return problems;
 }

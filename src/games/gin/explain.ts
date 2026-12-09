@@ -1,7 +1,8 @@
 import type { SearchResult } from "../../bots/mcts";
+import { insightText } from "../../core/insight";
 import { list, smartLines, type BasePacket, type MoveText, type StrategyTag } from "../../core/packet";
 import type { GinCandidate } from "./bot";
-import { applyMove, bestMelds, cardName, deadwoodOf, moveNotation, moveRuleIds, PLAYER_NAMES, target, type GinMove, type GinState } from "./engine";
+import { applyMove, KNOCK_LIMIT, bestMelds, cardName, deadwoodOf, moveNotation, moveRuleIds, PLAYER_NAMES, target, type GinMove, type GinState } from "./engine";
 
 export interface GinPacket extends BasePacket {
   hand: number;
@@ -19,6 +20,31 @@ export interface GinPacket extends BasePacket {
   stockLeft: number;
   handEnd: { winner: string | null; points: number; gin: boolean; undercut: boolean; deadwood: number[]; layoffs: string[]; scores: number[]; dead: boolean } | null;
   scores: number[];
+  /** What the move changed (see insightFacts). */
+  insight?: GinInsight;
+}
+
+export interface GinInsight {
+  /** Knocking is allowed under these rules. */
+  knocking: boolean;
+}
+
+/** Engine facts: whether knocking is in play. */
+export function insightFacts(before: GinState, move: GinMove): { insight: GinInsight } {
+  void move;
+  return { insight: { knocking: !before.options.ginOnly } };
+}
+
+/** Layer 1b: how far the hand is from a knock, and a stock running out. */
+function insightLine(p: GinPacket): string | null {
+  const ins = p.insight;
+  if (!ins || p.draw !== null || p.knock || p.gin || p.handEnd) return null;
+  const who = PLAYER_NAMES[p.player];
+  const parts: string[] = [];
+  if (ins.knocking && p.deadwood <= KNOCK_LIMIT) parts.push(`${who} could knock now, with ${p.deadwood} in deadwood, but plays on for a lower count or gin.`);
+  else if (ins.knocking && p.deadwood <= KNOCK_LIMIT + 10) parts.push(`${who} must cut ${p.deadwood - KNOCK_LIMIT} more from the deadwood to be allowed to knock.`);
+  if (p.stockLeft <= 6) parts.push(`${p.stockLeft} cards are left in the stock; at 2 the hand is dead.`);
+  return insightText(parts);
 }
 
 /** Rough match chance from the scores and the deadwood race. Guess, to tune. */
@@ -76,6 +102,7 @@ export function buildFactPacket(before: GinState, move: GinMove, search: SearchR
     stockLeft: before.stock.length - (move.kind === "draw" && move.from === "stock" ? 1 : 0),
     handEnd,
     scores: before.scores.slice(),
+    ...insightFacts(before, move)
   };
 }
 
@@ -106,7 +133,7 @@ export function explainMove(p: GinPacket): MoveText {
   if (p.legalMoveCount === 1) why.push(`This was ${who}'s only option.`);
   const smart = smartLines(p, PLAYER_NAMES);
   if (p.nextDeadwood && p.draw === null && !p.knock) smart.push(`${p.nextDeadwood.notation} would have left ${p.nextDeadwood.deadwood} in deadwood instead.`);
-  return { what, why: why.join(" "), smart: smart.length ? smart.join(" ") : null };
+  return { what, insight: insightLine(p), why: why.join(" "), smart: smart.length ? smart.join(" ") : null };
 }
 
 export function checkTextAgainstPacket(text: string, p: GinPacket): string[] {
