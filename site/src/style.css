@@ -585,6 +585,23 @@ a.box:hover .box-cta, a.box:focus-visible .box-cta { opacity: 1; transform: none
   .board-frame { width: min(100%, calc((100svh - 16px) * var(--aspect, 1))); }
   .seat-row, .transport { width: var(--bw, 100%); max-width: 100%; }
 }
+/* ---------- motion: small, quick, and only where it explains something ---------- */
+.backdrop:not([hidden]) { animation: fade-in 0.2s ease-out; }
+@keyframes fade-in { from { opacity: 0; } }
+.whatif-bar:not([hidden]) { animation: drop-in 0.25s cubic-bezier(0.22, 0.7, 0.2, 1); }
+@keyframes drop-in { from { opacity: 0; transform: translateY(-6px); } }
+#bubble-body.pop .opt-bar i { animation: grow 0.45s cubic-bezier(0.22, 0.7, 0.2, 1) both; transform-origin: left; }
+#bubble-body.pop .opt:nth-child(3) .opt-bar i { animation-delay: 0.05s; }
+#bubble-body.pop .opt:nth-child(4) .opt-bar i { animation-delay: 0.1s; }
+#bubble-body.pop .opt:nth-child(n+5) .opt-bar i { animation-delay: 0.15s; }
+@keyframes grow { from { transform: scaleX(0); } }
+.key-badge:not([hidden]) { animation: badge 0.35s cubic-bezier(0.3, 1.4, 0.5, 1); }
+@keyframes badge { from { transform: scale(0.6); opacity: 0; } }
+.rule-acc[open] > :not(summary), .rules-in-play[open] > :not(summary) { animation: drop-in 0.2s ease-out; }
+.seat { transition: background 0.25s, box-shadow 0.25s; }
+.boxes li.reveal { animation: drop-in 0.25s ease-out both; }
+.presets button, .filter, .controls button, .rules-btn, .drawer-tabs button { transition: background 0.15s, color 0.15s, border-color 0.15s; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }

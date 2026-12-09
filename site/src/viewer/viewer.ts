@@ -1,4 +1,5 @@
 import { botSvg, type Mood } from "../bots";
+import { animateBoard, settleBoard, snapshot } from "./motion";
 import { mountShell } from "./shell";
 import { track } from "../analytics";
 import { formatTries, keyButtonLabel, nextKeyStep, parseDeepLink, plural, sideWins } from "./links";
@@ -425,8 +426,14 @@ $("whatif-back").onclick = () => {
 
 // ---------- the table: board and bots ----------
 
+let shownStep = -1;
 function renderBoard(animate: boolean) {
   const s = view.positions[view.step];
+  // Glide pieces only for a single step forward; jumps and rewinds just redraw.
+  const glide = animate && !reducedMotion && view.step === shownStep + 1;
+  const before = glide ? snapshot($("board")) : null;
+  const jumped = !glide && !reducedMotion && shownStep >= 0 && Math.abs(view.step - shownStep) > 1;
+  shownStep = view.step;
   game.renderBoard($("board"), {
     state: s,
     prev: view.step > 0 ? view.positions[view.step - 1] : null,
@@ -435,6 +442,8 @@ function renderBoard(animate: boolean) {
     animate,
     reducedMotion,
   });
+  if (before) animateBoard($("board"), before);
+  else if (jumped) settleBoard($("board"));
   for (const p of seats) $(`left-${p}`).textContent = game.piecesLabel(s, p);
 }
 
