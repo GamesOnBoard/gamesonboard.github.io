@@ -9,28 +9,29 @@ if (/(^|[#&])preset=/.test(location.hash)) {
 const shelf = document.querySelector<HTMLElement>(".shelf")!;
 const allBoxes = [...document.querySelectorAll<HTMLElement>(".box")];
 let boxes = allBoxes;
-// Center a short last row (e.g. one box under a full row of six).
+const grid = document.querySelector<HTMLElement>(".boxes")!;
+// Center a short last row (e.g. one box under a full row of six, or five dice games on a shelf of six).
+// Layout offsets, not screen rectangles, so boxes that are still fading in do not skew the rows.
 function centerLastRow() {
-  const items = boxes.map((b) => b.closest("li") ?? b);
-  for (const li of items) li.style.translate = "";
-  if (items.length < 2) return;
-  const top0 = items[0].getBoundingClientRect().top;
-  const cols = items.filter((li) => Math.abs(li.getBoundingClientRect().top - top0) < 2).length;
+  const items = boxes.map((b) => (b.closest("li") ?? b) as HTMLElement);
+  for (const li of allBoxes.map((b) => (b.closest("li") ?? b) as HTMLElement)) li.style.translate = "";
+  if (items.length === 0) return;
+  const cols = getComputedStyle(grid).gridTemplateColumns.split(" ").filter(Boolean).length;
   const left = items.length % cols;
   if (cols < 2 || left === 0) return;
-  const step = items[1].getBoundingClientRect().left - items[0].getBoundingClientRect().left;
+  const step = (grid.clientWidth + parseFloat(getComputedStyle(grid).columnGap || "0")) / cols;
   const shift = ((cols - left) / 2) * step;
   for (const li of items.slice(-left)) li.style.translate = `${shift}px 0`;
 }
 function placePlanks() {
   centerLastRow();
   for (const p of shelf.querySelectorAll(".plank")) p.remove();
-  const base = shelf.getBoundingClientRect().top;
   const rows = new Map<number, number>();
   for (const b of boxes) {
-    const r = b.getBoundingClientRect();
-    const key = Math.round(r.top - base);
-    rows.set(key, Math.max(rows.get(key) ?? 0, r.bottom - base));
+    // The li sits in the grid; a translated li becomes its box's offset parent, so measure the li.
+    const li = (b.closest("li") ?? b) as HTMLElement;
+    const top = grid.offsetTop + li.offsetTop;
+    rows.set(top, Math.max(rows.get(top) ?? 0, top + b.offsetHeight));
   }
   for (const bottom of rows.values()) {
     const plank = document.createElement("div");
