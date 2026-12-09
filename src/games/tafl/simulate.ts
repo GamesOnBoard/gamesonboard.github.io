@@ -1,9 +1,10 @@
+import { moveOf, playSeed, runTurns, steer, type BranchPlan } from "../../core/runner";
 import type { BotLevel } from "../../bots/mcts";
 import { alphaBetaSearch, type AlphaBetaLevel } from "../../bots/alphabeta";
 import { mulberry32 } from "../../core/rng";
 import { attachReactions, type MoveText, type ReplayOf } from "../../core/packet";
 import type { GameResult } from "../../core/game";
-import { applyMove, capturesBy, initialState, taflEngine, PLAYER_NAMES, type TaflMove, type TaflState } from "./engine";
+import { applyMove, capturesBy, initialState, taflEngine, PLAYER_NAMES, type TaflMove, type TaflState, moveNotation } from "./engine";
 import { buildFactPacket, checkTextAgainstPacket, explainMove, type TaflPacket } from "./explain";
 import type { TaflOptions } from "./options";
 
@@ -28,6 +29,10 @@ export interface SimulateArgs {
   light: BotLevel;
   seed: number;
   onMove?: (ply: number) => void;
+  /** Play a what-if line: keep the recorded moves before the pick (seed must be the recorded game's). */
+  branch?: BranchPlan<TaflReplayMove>;
+  /** Each move once its text is final. */
+  onRecord?: (move: TaflReplayMove, index: number) => void;
 }
 
 /** Try captures and king moves first, so the search cuts off sooner. */
@@ -37,32 +42,45 @@ function order(s: TaflState, m: TaflMove): number {
 
 export function simulateGame(args: SimulateArgs): TaflReplay {
   const { options, seed } = args;
-  const rng = mulberry32(seed);
-  let state = initialState(options);
-  const played: Array<{ move: TaflMove; packet: TaflPacket }> = [];
+  const rng = mulberry32(playSeed(seed, args.branch));
+  const start = initialState(options);
   const lastWinPct = [50, 50];
   // A bot's first estimate is a starting point, not a swing.
   const seen = [false, false];
-  let result: GameResult | null = null;
-  while (!(result = taflEngine.result(state))) {
-    const level = state.toMove === 0 ? args.dark : args.light;
-    const search = alphaBetaSearch(taflEngine, state, level as AlphaBetaLevel, rng, order);
-    const packet = buildFactPacket(state, search.move, search, lastWinPct[state.toMove]);
-    if (!seen[state.toMove]) {
-      packet.swing = 0;
-      seen[state.toMove] = true;
-    }
-    played.push({ move: search.move, packet });
-    lastWinPct[state.toMove] = packet.winPct;
-    state = applyMove(state, search.move);
-    args.onMove?.(state.ply);
-  }
-  attachReactions(played.map((p) => p.packet));
-  const moves = played.map(({ move, packet }) => {
-    const text = explainMove(packet);
-    const problems = [text.what, text.why, text.smart ?? ""].flatMap((t) => checkTextAgainstPacket(t, packet));
-    if (problems.length) throw new Error(`Explanation failed the fact check: ${problems.join("; ")}`);
-    return { from: move.from, to: move.to, packet, text };
+
+  const { moves, result } = runTurns<TaflState, TaflMove, TaflPacket, TaflReplayMove>({
+    state: start,
+    branch: args.branch,
+    over: (s) => taflEngine.result(s),
+    apply: (s, m) => applyMove(s, m),
+    turn: (state, rec, pick) => {
+      const level = state.toMove === 0 ? args.dark : args.light;
+      let move: TaflMove;
+      let packet: TaflPacket;
+      if (rec) {
+        move = moveOf<TaflMove>(rec);
+        packet = { ...rec.packet };
+      } else {
+        const search = steer(alphaBetaSearch(taflEngine, state, level as AlphaBetaLevel, rng, order), pick, (m) => moveNotation(state, m));
+        move = search.move;
+        packet = buildFactPacket(state, move, search, lastWinPct[state.toMove]);
+      }
+      if (!seen[state.toMove]) {
+        packet.swing = 0;
+        seen[state.toMove] = true;
+      }
+      lastWinPct[state.toMove] = packet.winPct;
+      return { move, packet, before: state };
+    },
+    react: (ps) => attachReactions(ps),
+    record: (move, packet) => {
+      const text = explainMove(packet);
+      const problems = [text.what, text.why, text.smart ?? ""].flatMap((t) => checkTextAgainstPacket(t, packet));
+      if (problems.length) throw new Error(`Explanation failed the fact check: ${problems.join("; ")}`);
+      return { from: move.from, to: move.to, packet, text };
+    },
+    onPly: (s) => args.onMove?.(s.ply),
+    onMove: args.onRecord,
   });
   return {
     id: `${args.presetId}-${seed}`,

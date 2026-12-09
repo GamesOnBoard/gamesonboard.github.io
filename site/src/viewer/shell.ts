@@ -20,6 +20,11 @@ export function mountShell(title: string): void {
       <div class="intro">
         <h1 id="title"></h1>
         <p id="game-meta" class="game-meta"></p>
+        <div id="whatif-bar" class="whatif-bar" hidden>
+          <span class="whatif-label">What-if</span>
+          <span id="whatif-text" class="whatif-text"></span>
+          <button id="whatif-back" type="button" class="whatif-back">Back to the real game</button>
+        </div>
       </div>
 
       <section class="stage">

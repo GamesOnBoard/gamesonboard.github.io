@@ -758,3 +758,30 @@ body[data-game="mancala"] .board { background: #3b2412; border-radius: 40px; }
 .gn-loose rect { opacity: 0.72; }
 .gn-loose text { opacity: 0.75; }
 .box-spades { --c1: #23324a; --c2: #151f30; }
+
+/* What-if lines */
+.whatif-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 6px;
+  padding: 6px 8px 6px 12px; border: 1px solid rgba(217, 165, 49, 0.55); border-radius: 10px;
+  background: rgba(217, 165, 49, 0.1); font-size: 0.88rem; color: var(--on-felt);
+}
+.whatif-label { font-weight: 700; color: #e6b54a; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.72rem; }
+.whatif-text { flex: 1 1 18em; }
+.whatif-back {
+  margin-left: auto; border: 1px solid rgba(233, 228, 216, 0.35); background: transparent; color: var(--on-felt);
+  border-radius: 999px; padding: 4px 12px; font: 600 0.82rem var(--body); cursor: pointer;
+}
+.whatif-back:hover { background: rgba(233, 228, 216, 0.1); }
+button.opt {
+  width: 100%; border: 0; background: transparent; color: inherit; font: inherit; font-size: 0.9rem; text-align: left;
+  border-radius: 6px; padding: 4px 6px; margin: 0 -6px; width: calc(100% + 12px);
+}
+button.opt-try:not(:disabled) { cursor: pointer; }
+button.opt-try:not(:disabled):hover, button.opt-try:not(:disabled):focus-visible { background: #efe6d4; }
+button.opt-try:not(:disabled) .opt-move { text-decoration: underline; text-decoration-color: #c9bda5; text-underline-offset: 3px; }
+button.opt:disabled { opacity: 1; cursor: default; }
+.opt.real .opt-bar i { background: #9aa39f; }
+.opt-out { grid-column: 1 / -1; margin-top: -4px; font-size: 0.78rem; color: var(--muted-ink); font-weight: 500; }
+.whatif-jump { display: block; margin: 8px 0 0; text-align: left; }
+.movelist li.mv-whatif { color: #e6b54a; }
+.movelist li.mv-whatif.current { color: #8a5f08; }
