@@ -1,7 +1,6 @@
 import { checkersGuide } from "../../../src/games/checkers/guide";
 import { applyMove, countPieces, initialState, isKing, ownerOf, PLAYER_NAMES, squareName, type CheckersState } from "../../../src/games/checkers/engine";
 import { strategyTags } from "../../../src/games/checkers/explain";
-import { checkersAi } from "../../../src/games/checkers/ai";
 import { PRESETS, SWITCHES, type CheckersOptions } from "../../../src/games/checkers/options";
 import { checkersRules } from "../../../src/games/checkers/rules-text";
 import type { Replay } from "../../../src/games/checkers/simulate";
@@ -18,7 +17,9 @@ export const checkers: GameAdapter<CheckersOptions, CheckersState, Replay> = {
   id: "checkers",
   title: "Checkers",
   guide: checkersGuide,
-  ai: checkersAi,
+  // The live AI coach (src/games/checkers/ai.ts) is switched off: on a real
+  // laptop it mostly repeated the template text and got about 1 line in 10
+  // subtly wrong (2026-12-09). Add `ai: checkersAi` back to turn it on.
   playerNames: PLAYER_NAMES,
   presets: PRESETS,
   presetLabels: { english: "English", international: "International", casual: "Casual" },
