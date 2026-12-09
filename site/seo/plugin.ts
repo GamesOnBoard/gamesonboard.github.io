@@ -150,7 +150,7 @@ function prerender(p: PageSeo): string {
   out.push(`<p><a href="./index.html">OnBoard</a> › ${esc(p.game)}</p>`);
   out.push(`<h1>How to play ${esc(p.game)}</h1>`);
   out.push(`<p>${esc(p.description)}</p>`);
-  out.push(`<p><strong>Turn on JavaScript to watch the bots play a full game, one explained move at a time.</strong></p>`);
+  out.push(`<p><strong>Turn on JavaScript to watch the bots play a full game, one explained move at a time, and to pick other moves at key moments and see where they lead.</strong></p>`);
   out.push(`<section><h2>${esc(p.game)} rules: ${esc(preset.name)}</h2>`);
   out.push(`<p>${esc(preset.description)}</p>`);
   for (const r of rules) out.push(`<h3>${esc(r.title)}</h3><p>${esc(r.summary)}</p>`);

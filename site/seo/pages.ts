@@ -52,7 +52,7 @@ export const LIBRARY: PageSeo = {
   game: "",
   title: "OnBoard: Learn Board Games by Watching Bots Play",
   description:
-    "Learn the rules and strategy of 25 classic board games by watching bots play full games, with every move explained in plain language. Free, no sign-up.",
+    "Learn 25 classic board games by watching bots play, every move explained. At key moments, pick another move and see where it leads. Free, no sign-up.",
 };
 
 export const GAMES: PageSeo[] = [
