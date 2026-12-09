@@ -89,6 +89,9 @@ function applySearch() {
     if (ok) shown++;
   }
   boxes = entries.filter((e) => !e.li.hidden).map((e) => e.box);
+  // The placeholder counts the games the filter leaves; the count is also read out for screen readers.
+  const inFilter = entries.filter((e) => filter === "all" || e.kinds.includes(filter)).length;
+  input.placeholder = `Search ${inFilter} games`;
   const narrowed = words.length > 0 || filter !== "all";
   status.textContent = narrowed ? `${shown} of ${entries.length} games` : "";
   noMatch.hidden = shown > 0;
