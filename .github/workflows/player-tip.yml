@@ -1,0 +1,62 @@
+# Publishes a player tip when the owner adds the `approved-tip` label to a
+# "Share a strategy tip" issue. Only people with triage access can add labels,
+# so nothing a visitor writes goes live without that step.
+#
+# The issue text is only ever read as data by scripts/add-tip.ts (from the
+# event file); it is never pasted into a shell command.
+name: Publish player tip
+on:
+  issues:
+    types: [labeled]
+permissions:
+  contents: write
+  issues: write
+  actions: write
+concurrency:
+  group: player-tips
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.event.label.name == 'approved-tip'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ISSUE: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - id: add
+        name: Read and check the tip
+        continue-on-error: true
+        run: TIP_RESULT="$RUNNER_TEMP/result.md" npx tsx scripts/add-tip.ts "$GITHUB_EVENT_PATH"
+      - name: Explain what needs fixing
+        if: steps.add.outcome == 'failure'
+        run: |
+          gh issue comment "$ISSUE" --body-file "$RUNNER_TEMP/result.md"
+          gh issue edit "$ISSUE" --remove-label approved-tip
+          exit 1
+      - name: Check the site still builds with it
+        run: |
+          npx vitest run tests/tips.test.ts
+          npm run typecheck
+      - name: Commit and deploy
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/community/tips.json
+          if git diff --cached --quiet; then echo "No change"; else
+            git commit -m "Add player tip from issue #$ISSUE"
+            for i in 1 2 3; do git push origin HEAD:main && break; git pull --rebase origin main; done
+          fi
+          # Pushes made with this token don't start other workflows, so start the deploy here.
+          gh workflow run deploy.yml --ref main
+      - name: Thank the player
+        run: |
+          gh issue comment "$ISSUE" --body-file "$RUNNER_TEMP/result.md"
+          gh issue close "$ISSUE" --reason completed

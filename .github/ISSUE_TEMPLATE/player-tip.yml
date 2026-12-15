@@ -1,0 +1,63 @@
+name: Share a strategy tip
+description: Send OnBoard a tip for one of its games. Tips are read before they go on the site.
+title: "Tip for "
+labels: ["player-tip"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for sharing how you think about the game. Every tip is read before it appears on the game's Strategy tab, with the name you choose below.
+
+        A few things help a tip get on the site: write it in your own words, keep it to one idea, and link the moment on the board where it matters. Links, ads and copied text from books or other sites can't be published.
+  - type: input
+    id: game
+    attributes:
+      label: Game
+      description: The game's name or page id, such as "Checkers" or "checkers". Filled in when you come from a game page.
+    validations:
+      required: true
+  - type: input
+    id: title
+    attributes:
+      label: Tip in one line
+      description: Up to 80 characters, for example "Keep your back row until the endgame".
+    validations:
+      required: true
+  - type: textarea
+    id: body
+    attributes:
+      label: Your tip
+      description: Up to 1,200 characters. Explain the idea and why it works. A blank line starts a new paragraph.
+    validations:
+      required: true
+  - type: input
+    id: moment
+    attributes:
+      label: Moment on the board
+      description: Optional. A link to an OnBoard replay at the move your tip is about (copy the page address). Filled in when you come from a game page.
+  - type: input
+    id: author
+    attributes:
+      label: Show my tip as written by
+      description: A name or handle, up to 30 characters. Letters, digits, spaces and . _ ' - only. It doesn't need to be your GitHub name.
+    validations:
+      required: true
+  - type: dropdown
+    id: experience
+    attributes:
+      label: How well do you know this game?
+      description: Optional. Shown next to your name.
+      options:
+        - Learning
+        - Casual player
+        - Club player
+        - Expert
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Terms
+      options:
+        - label: I wrote this tip myself, and it doesn't copy text from a book, website or anyone else.
+          required: true
+        - label: I give GamesOnBoard a free, permanent, worldwide licence to publish, edit, translate and use this tip on OnBoard and anything that grows out of it, and to pass this licence on to a future owner of OnBoard. I keep my own rights to the idea and can share it anywhere else.
+          required: true
