@@ -220,7 +220,7 @@ export function strategyTags(p: HexPacket): StrategyTag[] {
   if (p.foeWinCells.length) tags.push({ id: "risk", label: "Allows a win", detail: `${foe} can connect at ${list(p.foeWinCells.slice(0, 3))}.` });
   if (tags.length === 0 || (tags.length === 1 && tags[0].id === "only")) {
     if (p.myAfter < p.myBefore) tags.push({ id: "quiet", label: "Advance", detail: `${who} now needs ${p.myAfter} more stones to connect, down from ${p.myBefore}.` });
-    else tags.push({ id: "quiet", label: "Position", detail: "A stone that strengthens a group or prepares a route rather than shortening the path right away." });
+    else tags.push({ id: "quiet", label: "Position", detail: `Does not shorten ${who}'s shortest path right now; such stones usually back up a group or block a route.` });
   }
   return tags;
 }

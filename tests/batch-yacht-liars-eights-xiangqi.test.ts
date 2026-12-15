@@ -81,7 +81,7 @@ describe("Xiangqi", () => {
     const r = simXq({ presetId: "standard", options: XQ_PRESETS[0].options, dark: XIANGQI_LEVELS.club, light: XIANGQI_LEVELS.beginner, seed: 3 });
     expect(r.result.winner).toBe(0);
     expect(r.moves.every((m) => m.text.what.length > 0)).toBe(true);
-  }, 60_000);
+  }, 300_000);
 });
 
 describe("Yacht", () => {

@@ -230,7 +230,7 @@ export function explainMove(p: SpadesPacket): MoveText {
   if (p.trick) why.push("The highest spade wins the trick; with no spades, the highest card of the suit led wins.");
   if (p.handEnd) why.push("A team that makes its bid scores 10 a trick bid plus 1 for each extra trick; a team that falls short loses 10 a trick bid.");
   if (p.legalMoveCount === 1) why.push(`This was ${who}'s only legal card.`);
-  const smart = smartLines(p, PLAYER_NAMES);
+  const smart = smartLines(p, PLAYER_NAMES, false, false);
   if (p.expected !== null && p.nextExpected && p.nextExpected.points !== p.expected) smart.push(`${who}'s bot expects its team to net about ${p.expected} points for the rest of this hand with this card, against ${p.nextExpected.points} with the ${p.nextExpected.card}.`);
   return { what, insight: insightLine(p), why: why.join(" "), smart: smart.length ? smart.join(" ") : null };
 }

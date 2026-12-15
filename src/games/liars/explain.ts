@@ -115,7 +115,7 @@ export function explainMove(p: LiarsPacket): MoveText {
   else if (p.kind === "liar") why.push("Calling a lie ends the round. If the bid holds, the caller loses a die; if it falls short, the bidder does.");
   else why.push("A spot-on call wins only if the count is exactly the bid. Otherwise the caller loses a die.");
   if (p.wild) why.push("Ones are wild: a 1 counts as whatever number is bid.");
-  const smart = smartLines(p, PLAYER_NAMES);
+  const smart = smartLines(p, PLAYER_NAMES, false, false);
   if (p.standingTrue !== null && p.kind !== "bid") smart.unshift(`From its own cup, ${who}'s bot gave the bid a ${p.standingTrue}% chance of being true.`);
   return { what, insight: insightLine(p), why: why.join(" "), smart: smart.length ? smart.join(" ") : null };
 }

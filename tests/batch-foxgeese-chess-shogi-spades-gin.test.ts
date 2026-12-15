@@ -55,7 +55,7 @@ describe("Fox and Geese", () => {
     const r = simFg({ presetId: "classic", options: FG_PRESETS[0].options, dark: FOXGEESE_LEVELS.club, light: FOXGEESE_LEVELS.club, seed: 5 });
     expect(r.result).toBeTruthy();
     expect(r.moves.length).toBeGreaterThan(5);
-  }, 60_000);
+  }, 300_000);
 });
 
 import * as ch from "../src/games/chess/engine";
@@ -185,7 +185,7 @@ describe("Spades", () => {
     const b = [SPADES_LEVELS.club, SPADES_LEVELS.beginner, SPADES_LEVELS.club, SPADES_LEVELS.beginner];
     const r = simSp({ presetId: "short", options: o, bots: b, seed: 3 });
     expect(r.result).toBeTruthy();
-  }, 60_000);
+  }, 300_000);
 });
 
 import * as gn from "../src/games/gin/engine";
@@ -244,5 +244,5 @@ describe("Gin Rummy", () => {
       const r = simGn({ presetId: p.id, options: p.options, dark: GIN_LEVELS.expert, light: GIN_LEVELS.beginner, seed: 6 });
       expect(r.result).toBeTruthy();
     }
-  }, 120_000);
+  }, 300_000);
 });

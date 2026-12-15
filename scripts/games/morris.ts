@@ -1,4 +1,4 @@
-import { BOT_LEVELS } from "../../src/bots/mcts";
+import { BOT_LEVELS } from "../../src/games/morris/simulate";
 import { PRESETS } from "../../src/games/morris/options";
 import { simulateGame, type SimulateArgs } from "../../src/games/morris/simulate";
 import type { GameScript } from "../simulate";

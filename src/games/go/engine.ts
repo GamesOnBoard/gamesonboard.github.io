@@ -4,7 +4,7 @@ import type { GoOptions } from "./options";
 /**
  * Points are numbered row by row from the top-left (index = row * n + col).
  * Names: column letter plus row number from 1 at the bottom (a1 bottom-left).
- * Cells: 0 empty, 1 Dark (black), 2 Light (white). Dark plays first.
+ * Cells: 0 empty, 1 Black (black), 2 White (white). Black plays first.
  * Games are played out: every stone left on the board at the end counts as alive.
  */
 export interface GoState {
@@ -26,11 +26,13 @@ export interface GoMove {
   pt: number;
 }
 
-export const PLAYER_NAMES = ["Dark", "Light"] as const;
-export const LETTERS = "abcdefghi";
+export const PLAYER_NAMES = ["Black", "White"] as const;
+/** Column letters skip "i", as on every Go board (it looks too much like "j"). */
+export const LETTERS = "abcdefghj";
 
 export const sizeOf = (o: GoOptions) => (o.small ? 7 : 9);
-export const komi = (o: GoOptions) => (o.territory ? 6.5 : 7);
+/** Komi: 7.5 under area scoring (as in Chinese rules, so no draws), 6.5 under territory scoring. */
+export const komi = (o: GoOptions) => (o.territory ? 6.5 : 7.5);
 export const maxPlies = (n: number) => n * n * 3;
 export const mark = (p: PlayerId) => (p === 0 ? 1 : 2);
 
@@ -185,9 +187,9 @@ export function gameResult(s: GoState): GameResult | null {
   if (!done) return null;
   const [d, l] = scores(s);
   const ruleId = s.passes >= 2 ? "score" : "limit";
-  if (d === l) return { winner: null, ruleId, reason: `${done}: Dark ${d}, Light ${l} with komi, so the game is drawn` };
+  if (d === l) return { winner: null, ruleId, reason: `${done}: Black ${d}, White ${l} with komi, so the game is drawn` };
   const w: PlayerId = d > l ? 0 : 1;
-  return { winner: w, ruleId, reason: `${done}: Dark ${d}, Light ${l} with komi, so ${PLAYER_NAMES[w]} wins by ${Math.abs(d - l)}` };
+  return { winner: w, ruleId, reason: `${done}: Black ${d}, White ${l} with komi, so ${PLAYER_NAMES[w]} wins by ${Math.abs(d - l)}` };
 }
 
 export function legalMoves(s: GoState): GoMove[] {

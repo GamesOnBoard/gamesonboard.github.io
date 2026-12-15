@@ -64,6 +64,12 @@ export interface GameAdapter<O, S, R extends ViewerReplay<O>> {
   /** Where the meter label comes from: "Bots' estimate" by default. */
   meterLabel?: string;
   makeWorker(): Worker;
+  /**
+   * Games were recorded offline by an engine too big for the browser (Go uses
+   * KataGo). The page then offers no what-if lines or house-rule games, since
+   * the in-browser bot would play far worse than the recorded one.
+   */
+  recordedOnly?: string;
   /** Strategy guide shown in the drawer's Strategy tab. */
   guide?: StrategyGuide;
   /** Opt-in live AI commentary written in the visitor's browser (beta). */

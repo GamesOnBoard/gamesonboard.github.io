@@ -328,6 +328,46 @@ export function materialHeuristic(state: CheckersState, player: PlayerId): numbe
   return 1 / (1 + Math.exp(-0.9 * diff));
 }
 
+/**
+ * Position estimate for search: material first, then the standard positional
+ * ideas of draughts play. Men count more as they advance, men on the back row
+ * guard against enemy kings, the centre is worth more than the edge, and a
+ * side that is ahead gains by trading down (the same lead counts for more with
+ * fewer pieces left). Units are men; kings count more on the long board,
+ * where they fly. Returns a win chance for `player`, 0..1.
+ */
+export function positionalHeuristic(state: CheckersState, player: PlayerId): number {
+  const n = state.options.boardSize;
+  const kingValue = state.options.flyingKings ? 3 : 1.5;
+  const b = state.board;
+  let mine = 0;
+  let theirs = 0;
+  for (let sq = 0; sq < b.length; sq++) {
+    const cell = b[sq];
+    if (cell === 0) continue;
+    const owner = ownerOf(cell)!;
+    const r = Math.floor(sq / n);
+    const c = sq % n;
+    const sign = owner === player ? 1 : -1;
+    let v: number;
+    if (isKing(cell)) {
+      v = kingValue + 0.04 * (n / 2 - Math.max(Math.abs(r - (n - 1) / 2), Math.abs(c - (n - 1) / 2)));
+    } else {
+      const advanced = owner === 0 ? n - 1 - r : r;
+      v = 1 + 0.025 * advanced + (c > 1 && c < n - 2 ? 0.03 : 0);
+      // A man on its own back row keeps enemy men from crowning there.
+      if (advanced === 0) v += 0.06;
+    }
+    if (sign > 0) mine += v;
+    else theirs += v;
+  }
+  const total = mine + theirs;
+  const start = n === 8 ? 24 : 40;
+  // Trading down while ahead: the lead counts for more as the board empties.
+  const diff = (mine - theirs) * (1 + (0.6 * Math.max(0, start - total)) / start);
+  return 1 / (1 + Math.exp(-0.9 * diff));
+}
+
 export const checkersEngine: GameEngine<CheckersState, CheckersMove> = {
   gameId: "checkers",
   currentPlayer: (s) => s.toMove,
@@ -337,5 +377,5 @@ export const checkersEngine: GameEngine<CheckersState, CheckersMove> = {
   result: gameResult,
   moveKey: (m) => [m.from, ...m.path].join(">") + "/" + m.captures.join(","),
   ruleIds: (s, m) => moveRuleIds(s, m),
-  heuristic: materialHeuristic,
+  heuristic: positionalHeuristic,
 };

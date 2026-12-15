@@ -114,7 +114,12 @@ export function basePacketNumbers(p: BasePacket): number[] {
 }
 
 /** Shared "key moment" and "next best" sentences. */
-export function smartLines(p: BasePacket, names: readonly string[], dice = false): string[] {
+/**
+ * `byWin` is false for bots that do not pick by win chance (Hearts and Spades
+ * pick by points, Liar's Dice by the odds of a bid): a higher win chance for
+ * another move is then not a mistake, and the comparison is left out.
+ */
+export function smartLines(p: BasePacket, names: readonly string[], dice = false, byWin = true): string[] {
   const parts: string[] = [];
   if (p.keyMoment && p.reaction) {
     const dir = p.reaction.swing < 0 ? "down" : "up";
@@ -125,6 +130,9 @@ export function smartLines(p: BasePacket, names: readonly string[], dice = false
     if (standing) parts.push(standing);
   }
   const alt = p.legalMoveCount > 1 ? p.candidates.find((c) => c.notation !== p.notation) : undefined;
-  if (alt) parts.push(`The bot rated this move at ${p.winPct}% to win, against ${alt.winRate}% for its next choice, ${alt.notation}.`);
+  // Weaker bots add noise on purpose, so they sometimes play a move their own search rated lower. Say so plainly.
+  if (alt && !byWin && alt.winRate > p.winPct) return parts;
+  if (alt && alt.winRate >= p.winPct + 2) parts.push(`A slip: the bot's own search preferred ${alt.notation} (${alt.winRate}% to win, against ${p.winPct}% for this move). The weaker bots make mistakes on purpose, the way people do.`);
+  else if (alt) parts.push(`The bot rated this move at ${p.winPct}% to win, against ${alt.winRate}% for its next choice, ${alt.notation}.`);
   return parts;
 }

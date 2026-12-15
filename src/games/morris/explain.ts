@@ -222,6 +222,6 @@ export function strategyTags(p: MorrisPacket): StrategyTag[] {
   if (p.foeThreats.length > 0 && !p.removed) {
     tags.push({ id: "risk", label: "Allows a threat", detail: `${foe} can close a mill at ${list(p.foeThreats)}.` });
   }
-  if (tags.length === 0) tags.push({ id: "quiet", label: "Build up", detail: p.phase === "place" ? "Takes a point with room to grow into lines later." : "A quiet move that keeps pieces flexible." });
+  if (tags.length === 0) tags.push({ id: "quiet", label: "Build up", detail: p.phase === "place" ? "No mill made, threatened or blocked with this piece." : "No mill made, threatened or blocked this move." });
   return tags;
 }

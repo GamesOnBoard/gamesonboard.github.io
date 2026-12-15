@@ -4,7 +4,7 @@ import type { GomokuOptions } from "./options";
 /**
  * Points are numbered row by row from the top-left (index = row * n + col).
  * Names: column letter plus row number from 1 at the bottom (a1 bottom-left).
- * Cells: 0 empty, 1 Dark, 2 Light. Dark plays first.
+ * Cells: 0 empty, 1 Black, 2 White. Black plays first.
  */
 export interface GomokuState {
   options: GomokuOptions;
@@ -20,7 +20,7 @@ export interface GomokuMove {
   pt: number;
 }
 
-export const PLAYER_NAMES = ["Dark", "Light"] as const;
+export const PLAYER_NAMES = ["Black", "White"] as const;
 export const LETTERS = "abcdefghijklmnopqrs";
 const DIRS = [[0, 1], [1, 0], [1, 1], [1, -1]] as const;
 

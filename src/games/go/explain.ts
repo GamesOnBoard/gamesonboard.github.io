@@ -1,7 +1,7 @@
 import type { PlayerId } from "../../core/game";
 import { measure, numWord, whyNotWith, type Fact, type WhyRules } from "../../core/why-not";
 import type { SearchResult } from "../../bots/mcts";
-import { insightText, count } from "../../core/insight";
+import { insightText, count, possessive } from "../../core/insight";
 import { basePacketNumbers, checkNumbers, list, smartLines, type BasePacket, type MoveText, type StrategyTag } from "../../core/packet";
 import {
   applyMove,
@@ -36,6 +36,14 @@ export interface GoPacket extends BasePacket {
   count: { mine: number; theirs: number };
   /** What the move changed (see insightFacts). */
   insight?: GoInsight;
+  /** KataGo's estimate of the final score margin for the mover after this move, komi included (rounded to 0.5). */
+  lead?: number;
+  /** KataGo's own first choice, when the bot played a different (near-equal) move. */
+  top?: string | null;
+  /** KataGo's score estimate for the mover after its next-best move (the first other candidate). */
+  altLead?: number;
+  /** Distance of the stone from the nearest edge: 1 = first line. */
+  line?: number;
 }
 
 export interface GoInsight {
@@ -113,7 +121,12 @@ export function insightFacts(before: GoState, move: GoMove): { insight?: GoInsig
   return { insight: { stillAtari: stillAtari.sort(), libs: own.libs.length, squeezed: squeezed.sort() } };
 }
 
-export function buildFactPacket(before: GoState, move: GoMove, search: SearchResult<GoMove>, prevMoverWinPct: number): GoPacket {
+/** Search result, optionally with KataGo's score estimates (see simulate.ts GoSearch). */
+type Searched = SearchResult<GoMove> & { lead?: number; leads?: Record<string, number>; best?: GoMove };
+
+const half = (x: number) => Math.round(x * 2) / 2 || 0;
+
+export function buildFactPacket(before: GoState, move: GoMove, search: Searched, prevMoverWinPct: number): GoPacket {
   const n = before.n;
   const p = before.toMove;
   const foe = (1 - p) as PlayerId;
@@ -136,6 +149,7 @@ export function buildFactPacket(before: GoState, move: GoMove, search: SearchRes
     reaction: null,
     keyMoment: false,
     count: { mine: sc[p], theirs: sc[foe] },
+    ...(search.lead !== undefined ? engineFacts(before, move, search) : {}),
   };
   if (move.pt < 0) return { ...base, pass: true, ends: before.passes >= 1, point: null, captured: [], ko: false, atari: [], saved: [], selfAtari: false };
   const info = play(before, move.pt)!;
@@ -165,7 +179,46 @@ export function buildFactPacket(before: GoState, move: GoMove, search: SearchRes
     atari,
     saved: [...new Set(saved)].sort(),
     selfAtari: info.libs === 1 && info.captured.length === 0,
+    line: 1 + Math.min(move.pt % n, Math.floor(move.pt / n), n - 1 - (move.pt % n), n - 1 - Math.floor(move.pt / n)),
   };
+}
+
+/** KataGo's verdict: its score estimate, its own first choice, and the next-best move's estimate. */
+function engineFacts(before: GoState, move: GoMove, search: Searched): Pick<GoPacket, "lead" | "top" | "altLead"> {
+  const top = search.best && search.best.pt !== move.pt ? moveNotation(before, search.best) : null;
+  const alt = search.candidates.find((c) => c.move.pt !== move.pt);
+  const altName = alt ? moveNotation(before, alt.move) : null;
+  const altLead = altName && search.leads ? search.leads[altName] : undefined;
+  return { lead: half(search.lead!), top, ...(altLead !== undefined ? { altLead: half(altLead) } : {}) };
+}
+
+/** "Black is ahead by about 2.5 points" from the mover's margin. */
+export function leadWords(p: Pick<GoPacket, "lead" | "player">): string | null {
+  if (p.lead === undefined) return null;
+  const who = PLAYER_NAMES[p.lead >= 0 ? p.player : 1 - p.player];
+  const pts = Math.abs(p.lead);
+  return pts < 1 ? "the game is close to even" : `${who} is ahead by about ${pts} point${pts === 1 ? "" : "s"}, komi included`;
+}
+
+/** How much better the played move is than the next best, in points (KataGo), or null. */
+function edge(p: GoPacket): number | null {
+  return p.lead === undefined || p.altLead === undefined ? null : Math.max(0, Math.round(p.lead - p.altLead));
+}
+
+/** KataGo's verdict on the move, in plain words. Replaces the generic win-chance line. */
+function engineLine(p: GoPacket): string | null {
+  if (p.lead === undefined) return null;
+  // Key-moment sentences only (the generic "next choice" line is replaced below).
+  const parts: string[] = smartLines({ ...p, legalMoveCount: 1 }, PLAYER_NAMES);
+  const alt = p.candidates.find((c) => c.notation !== p.notation);
+  const gap = edge(p);
+  if (p.legalMoveCount > 1 && !p.pass) {
+    if (p.top) parts.push(`KataGo slightly preferred ${p.top}; in the first moves the bots pick among near-equal moves so that games differ.`);
+    else if (alt && gap !== null && gap >= 1) parts.push(`KataGo's first choice. Its next best, ${alt.notation}, would be about ${gap} point${gap === 1 ? "" : "s"} worse.`);
+    else if (alt) parts.push(`KataGo's first choice, with ${alt.notation} about as good.`);
+  }
+  parts.push(`KataGo's estimate now: ${leadWords(p)}, and ${possessive(PLAYER_NAMES[p.player])} chance to win is ${p.winPct}%.`);
+  return parts.join(" ");
 }
 
 const stones = (k: number) => (k === 1 ? "1 stone" : `${k} stones`);
@@ -177,7 +230,7 @@ export function explainMove(p: GoPacket): MoveText {
     return {
       what: p.ends ? `${who} passes too, so the game ends and the board is counted.` : `${who} passes.`,
       why: p.ends ? "Two passes in a row end the game." : "A player may pass instead of placing a stone, usually when no move gains anything.",
-      smart: smartLines(p, PLAYER_NAMES).join(" ") || null,
+      smart: (p.lead !== undefined ? engineLine(p) : smartLines(p, PLAYER_NAMES).join(" ")) || null,
     };
   }
   let what = `${who} plays ${p.point}.`;
@@ -186,7 +239,7 @@ export function explainMove(p: GoPacket): MoveText {
   const why: string[] = ["A stone may go on any empty point that is not suicide or an immediate ko recapture."];
   if (p.captured.length) why.push("Taking the last liberty of a group captures the whole group.");
   if (p.ko) why.push(`${foe} may not recapture straight back on the next turn (ko).`);
-  const smart = smartLines(p, PLAYER_NAMES);
+  const smart = p.lead !== undefined ? [engineLine(p) ?? ""].filter(Boolean) : smartLines(p, PLAYER_NAMES);
   return { what, insight: insightLine(p), why: why.join(" "), smart: smart.length ? smart.join(" ") : null };
 }
 
@@ -199,17 +252,14 @@ function insightLine(p: GoPacket): string | null {
   const parts: string[] = [];
   if (ins.stillAtari.length) parts.push(`${who}'s ${ins.stillAtari.length === 1 ? `group at ${ins.stillAtari[0]} is` : `groups at ${list(ins.stillAtari)} are`} still in atari, so ${foe} can capture next move.`);
   if (ins.squeezed.length) parts.push(`${foe}'s ${ins.squeezed.length === 1 ? `group at ${ins.squeezed[0]} is` : `groups at ${list(ins.squeezed)} are`} down to two liberties.`);
-  if (p.captured.length) {
-    const { mine, theirs } = p.count;
-    parts.push(mine === theirs ? `The count is now level at ${mine} each.` : `On the count, komi included, ${mine > theirs ? who : foe} now leads ${Math.max(mine, theirs)} to ${Math.min(mine, theirs)}.`);
-  }
+  // A raw count of the board mid-game misleads (open areas count for nobody), so only KataGo's estimate is quoted, in the engine line.
   return insightText(parts);
 }
 
 export function checkTextAgainstPacket(text: string, p: GoPacket): string[] {
-  const problems = checkNumbers(text, basePacketNumbers(p));
-  const allowed = new Set<string>([...(p.point ? [p.point] : []), ...p.captured, ...p.atari.flat(), ...p.saved, ...(p.insight ? [...p.insight.stillAtari, ...p.insight.squeezed] : []), ...p.candidates.map((c) => c.notation)]);
-  for (const x of text.match(/\b[a-i][1-9]\b/g) ?? []) if (!allowed.has(x)) problems.push(`point ${x} is not in the facts`);
+  const problems = checkNumbers(text, [...basePacketNumbers(p), ...(p.lead === undefined ? [] : String(Math.abs(p.lead)).split(".")), ...(edge(p) === null ? [] : [edge(p)!])]);
+  const allowed = new Set<string>([...(p.point ? [p.point] : []), ...(p.top ? [p.top] : []), ...p.captured, ...p.atari.flat(), ...p.saved, ...(p.insight ? [...p.insight.stillAtari, ...p.insight.squeezed] : []), ...p.candidates.map((c) => c.notation)]);
+  for (const x of text.match(/\b[a-hj][1-9]\b/g) ?? []) if (!allowed.has(x)) problems.push(`point ${x} is not in the facts`);
   return problems;
 }
 
@@ -224,11 +274,12 @@ export function strategyTags(p: GoPacket): StrategyTag[] {
   if (p.saved.length) tags.push({ id: "safe", label: "Escape", detail: `Gives ${stones(p.saved.length)} that were in atari more liberties.` });
   if (p.selfAtari) tags.push({ id: "risk", label: "Self-atari", detail: `The stone's group has only one liberty, so ${foe} can capture it next turn. Sometimes a deliberate sacrifice.` });
   if (tags.length === 0) {
-    tags.push({
-      id: "quiet",
-      label: p.ply < 6 ? "Opening" : "Build up",
-      detail: p.ply < 6 ? "Early stones go near the middle of the side or corner, where they claim the most space." : `Claims or reduces space. Count now: ${PLAYER_NAMES[p.player]} ${p.count.mine}, ${foe} ${p.count.theirs}.`,
-    });
+    if (p.ply < 6) {
+      const where = p.line === undefined ? "" : p.line >= 5 ? "On the centre point. " : `On the ${["first", "second", "third", "fourth"][p.line - 1]} line from the edge. `;
+      tags.push({ id: "quiet", label: "Opening", detail: `${where}Early stones stake out room for later groups.` });
+    } else {
+      tags.push({ id: "quiet", label: "Build up", detail: "No capture or atari: a move about space and shape." });
+    }
   }
   return tags;
 }

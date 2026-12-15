@@ -1,6 +1,6 @@
 /// <reference lib="webworker" />
 import { answerWhatIf } from "./what-if";
-import { BOT_LEVELS } from "../../../src/bots/mcts";
+import { BOT_LEVELS } from "../../../src/games/checkers/simulate";
 import { simulateGame } from "../../../src/games/checkers/simulate";
 import type { CheckersOptions } from "../../../src/games/checkers/options";
 

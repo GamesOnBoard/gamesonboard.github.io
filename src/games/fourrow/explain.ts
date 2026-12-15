@@ -209,7 +209,7 @@ export function strategyTags(p: FourRowPacket): StrategyTag[] {
     tags.push({
       id: "quiet",
       label: "Build up",
-      detail: "Middle columns join more possible lines than the edges, so discs there count for more.",
+      detail: "No threat made or blocked this turn.",
     });
   }
   return tags;

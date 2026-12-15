@@ -6,7 +6,7 @@ import type { GomokuOptions } from "./options";
 export function gomokuRules(o: GomokuOptions): RuleText[] {
   const n = sizeOf(o);
   return [
-    { id: "setup", title: "Setup", summary: `The game is played on the points of a ${n}x${n} grid, which starts empty. One player has dark stones, the other light. Dark plays first.` },
+    { id: "setup", title: "Setup", summary: `The game is played on the points of a ${n}x${n} grid, which starts empty. One player has dark stones, the other light. Black plays first.` },
     { id: "place", title: "Placing a stone", summary: "On your turn you place one stone of your colour on any empty point. Stones never move and are never taken off." },
     {
       id: "win",

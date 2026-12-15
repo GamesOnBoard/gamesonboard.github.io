@@ -7,12 +7,12 @@ export const goGuide: StrategyGuide = {
   sections: [
     {
       id: "corners",
-      title: "Corners, then sides, then centre",
-      lead: "Corners are the easiest place to make territory.",
+      title: "Opening on 9x9: the centre and the third line",
+      lead: "The board is small, so the centre matters from the first move.",
       points: [
-        "In a corner the edges do half the work of surrounding space. On the sides they do some of it; in the centre, none.",
-        "On a 9x9 board the corners and the centre are only a few lines apart, so an early stone near the middle also matters.",
-        "Do not rush into close fights in the opening. Sketch out space first.",
+        "On the full 19x19 board the rule of thumb is corners first, then sides, then centre. On 9x9 every corner is only a few lines from the middle, so strong players usually open on the centre point (e5) or on the third and fourth lines (points like c3, c4, d4 and their mirror images).",
+        "Stones on the first and second lines claim almost nothing early on and are easy to cap from above. Save them for the endgame, when they close a border.",
+        "Fights start almost at once on 9x9. A move that makes room for your own stones and leaves an opponent's stone weaker does two jobs.",
       ],
       tags: ["Opening"],
     },
@@ -55,7 +55,7 @@ export const goGuide: StrategyGuide = {
       points: [
         "Avoid empty triangles: three stones bent in an L with the fourth point empty give few liberties for the stones spent.",
         "Keep the initiative (sente). A move your opponent must answer lets you choose where to play next.",
-        "Neutral points between territories are worth nothing; fill them last.",
+        "Neutral points between territories (dame) are worth at most one point. Fill them only once every border move is played.",
       ],
       tags: ["Build up", "Pass", "Game over"],
     },

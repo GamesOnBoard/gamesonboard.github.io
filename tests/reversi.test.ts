@@ -22,7 +22,7 @@ describe("reversi rules", () => {
   });
 
   it("flips along several lines at once", () => {
-    // Dark on a1 traps b1 (against c1) and b2 (against c3) in one move.
+    // Black on a1 traps b1 (against c1) and b2 (against c3) in one move.
     const s = customState(STANDARD, { b1: "l", c1: "d", b2: "l", c3: "d", h8: "l" }, 0);
     const after = applyMove(s, { sq: parseSquare(8, "a1") });
     expect(count(after, 1)).toBe(1);

@@ -187,7 +187,7 @@ export function strategyTags(p: XiangqiPacket): StrategyTag[] {
   const tags: StrategyTag[] = [];
   if (p.legalMoveCount === 1) tags.push({ id: "only", label: "Only move", detail: "Every other move was against the rules." });
   if (p.check) tags.push({ id: "threat", label: "Check", detail: `Attacks the general on ${p.generalSq}.` });
-  if (p.captured) tags.push({ id: "capture", label: "Capture", detail: `Wins a ${p.captured}.` });
+  if (p.captured) tags.push({ id: "capture", label: "Capture", detail: `Takes a ${p.captured}.` });
   if (p.threatens.length >= 2) tags.push({ id: "multi", label: "Fork", detail: `Attacks two targets at once: ${list(p.threatens.slice(0, 3).map((t) => `the ${t.piece} on ${t.sq}`))}.` });
   else if (p.threatens.length === 1) tags.push({ id: "threat", label: "Attack", detail: `Threatens to win the ${p.threatens[0].piece} on ${p.threatens[0].sq}.` });
   if (p.crossed) tags.push({ id: "safe", label: "Cross the river", detail: "Across the river a soldier can also move sideways and doubles in value." });
@@ -199,7 +199,7 @@ export function strategyTags(p: XiangqiPacket): StrategyTag[] {
   if (p.insight?.mateThreat) tags.push({ id: "threat", label: "Threaten mate", detail: `${p.insight.mateThreat} would be mate next move.` });
   if (p.insight?.stopsMate) tags.push({ id: "safe", label: "Stop a mate", detail: `Takes away ${p.insight.stopsMate}, which was mate.` });
   else if (p.insight?.saved.length && !p.captured && !p.insight.hanging.length) tags.push({ id: "safe", label: "Defend", detail: "Ends a threat to one of its own pieces." });
-  if (tags.length === 0 || (tags.length === 1 && tags[0].id === "only")) tags.push({ id: "quiet", label: "Improve a piece", detail: "A quiet move that gives a piece more scope." });
+  if (tags.length === 0 || (tags.length === 1 && tags[0].id === "only")) tags.push({ id: "quiet", label: "Quiet move", detail: "No capture or check: the move repositions a piece." });
   return tags;
 }
 

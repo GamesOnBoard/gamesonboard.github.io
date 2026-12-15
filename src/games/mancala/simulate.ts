@@ -1,5 +1,6 @@
 import { moveOf, playSeed, runTurns, steer, type BranchPlan } from "../../core/runner";
-import { BOT_LEVELS, mctsSearch, type BotLevel } from "../../bots/mcts";
+import type { BotLevel } from "../../bots/mcts";
+import { alphaBetaSearch, type AlphaBetaLevel } from "../../bots/alphabeta";
 import { mulberry32 } from "../../core/rng";
 import { attachReactions, type MoveText, type ReplayOf } from "../../core/packet";
 import type { GameResult } from "../../core/game";
@@ -48,7 +49,7 @@ export function simulateGame(args: SimulateArgs): MancalaReplay {
         move = moveOf<MancalaMove>(rec);
         packet = { ...rec.packet };
       } else {
-        const search = steer(mctsSearch(mancalaEngine, state, level, rng), pick, (m) => moveNotation(m));
+        const search = steer(alphaBetaSearch(mancalaEngine, state, level as AlphaBetaLevel, rng, HOOKS), pick, (m) => moveNotation(m));
         move = search.move;
         packet = buildFactPacket(state, move, search, lastWinPct[state.toMove]);
       }
@@ -87,4 +88,11 @@ export function simulateGame(args: SimulateArgs): MancalaReplay {
   };
 }
 
-export { BOT_LEVELS };
+/** The bots look many sowings ahead for both sides with alpha-beta search and judge the positions they reach by the seeds in each store and on each side. */
+export const BOT_LEVELS: Record<string, AlphaBetaLevel> = {
+  beginner: { id: "beginner", name: "Beginner bot", iterations: 0, playoutDepth: 0, depth: 1, noise: 0.05 },
+  club: { id: "club", name: "Club bot", iterations: 0, playoutDepth: 0, depth: 4, noise: 0.005, nodes: 20000 },
+  expert: { id: "expert", name: "Expert bot", iterations: 0, playoutDepth: 0, depth: 14, noise: 0, nodes: 300000 },
+};
+
+export const HOOKS = { key: (s: MancalaState) => s.pits.join(",") + "/" + s.toMove };

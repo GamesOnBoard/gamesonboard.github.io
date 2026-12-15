@@ -1,4 +1,4 @@
-import { BOT_LEVELS } from "../../src/bots/mcts";
+import { BOT_LEVELS } from "../../src/games/mancala/simulate";
 import { PRESETS } from "../../src/games/mancala/options";
 import { simulateGame, type SimulateArgs } from "../../src/games/mancala/simulate";
 import type { GameScript } from "../simulate";

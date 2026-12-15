@@ -10,9 +10,9 @@ import type { ShogiOptions } from "./options";
 
 /** Shogi bots look a few moves ahead with alpha-beta search and judge the leaves by the position estimate. */
 export const SHOGI_LEVELS: Record<string, AlphaBetaLevel> = {
-  beginner: { id: "beginner", name: "Beginner bot", iterations: 0, playoutDepth: 0, depth: 0, noise: 0.1 },
-  club: { id: "club", name: "Club bot", iterations: 0, playoutDepth: 0, depth: 1, noise: 0.01 },
-  expert: { id: "expert", name: "Expert bot", iterations: 0, playoutDepth: 0, depth: 2, noise: 0.004 },
+  beginner: { id: "beginner", name: "Beginner bot", iterations: 0, playoutDepth: 0, depth: 1, noise: 0.08, quiesce: 2 },
+  club: { id: "club", name: "Club bot", iterations: 0, playoutDepth: 0, depth: 3, noise: 0.01, nodes: 30000, quiesce: 6 },
+  expert: { id: "expert", name: "Expert bot", iterations: 0, playoutDepth: 0, depth: 8, noise: 0, nodes: 200000, quiesce: 8 },
 };
 
 export interface ShogiReplayMove extends ShogiMove {
@@ -41,6 +41,9 @@ function order(s: ShogiState, m: ShogiMove): number {
   return (t ? 10 * VALUES[kindOf(t)] : 0) + (m.promo ? 5 : 0) + (m.from < 0 ? -1 : 0);
 }
 
+/** Search hooks: captures are followed past the horizon; positions are cached by key. */
+const HOOKS = { order, noisy: (s: ShogiState, m: ShogiMove) => s.board[m.to] !== 0, key: (s: ShogiState) => s.keys[s.keys.length - 1] };
+
 export function simulateGame(args: SimulateArgs): ShogiReplay {
   const { options, seed } = args;
   const rng = mulberry32(playSeed(seed, args.branch));
@@ -62,7 +65,7 @@ export function simulateGame(args: SimulateArgs): ShogiReplay {
         move = moveOf<ShogiMove>(rec);
         packet = { ...rec.packet };
       } else {
-        const search = steer(alphaBetaSearch(shogiEngine, state, level as AlphaBetaLevel, rng, order), pick, (m) => moveNotation(state, m));
+        const search = steer(alphaBetaSearch(shogiEngine, state, level as AlphaBetaLevel, rng, HOOKS), pick, (m) => moveNotation(state, m));
         move = search.move;
         packet = buildFactPacket(state, move, search, lastWinPct[state.toMove]);
       }

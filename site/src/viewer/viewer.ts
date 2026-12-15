@@ -1,3 +1,4 @@
+import { BOT_NOTES } from "../games/bot-notes";
 import { botSvg, type Mood } from "../bots";
 import { animateBoard, settleBoard, snapshot } from "./motion";
 import { mountShell } from "./shell";
@@ -413,7 +414,7 @@ function renderLineBar() {
   const t = line.tries[line.tries.length - 1];
   const mover = PLAYER_NAMES[t.player];
   const more = line.tries.length > 1 ? ` (${line.tries.length} changes from the real game)` : "";
-  $("whatif-text").textContent = `At move ${t.at + 1}, ${mover} plays ${t.notation} instead of ${t.played}${more}. The same bots play on from there.`;
+  $("whatif-text").textContent = `At move ${t.at + 1}, ${mover} plays ${t.notation} instead of ${t.played}${more}. The bots play on from there, thinking a little less than in the recorded game.`;
 }
 
 $("whatif-back").onclick = () => {
@@ -609,8 +610,8 @@ function renderBubble(animate: boolean) {
 /** The moves the bot considered; with what-if lines, each one can be played out. */
 function renderOptions(r: Replay, at: number, box: HTMLElement) {
   const p = r.moves[at].packet;
-  const canTry = p.legalMoveCount > 1 && p.candidates.length > 1;
-  if (!canTry && p.keyMoment) {
+  const canTry = !game.recordedOnly && p.legalMoveCount > 1 && p.candidates.length > 1;
+  if (!canTry && p.keyMoment && !game.recordedOnly) {
     // A forced move: the real decision came earlier.
     const j = decisionFor(r.moves, at);
     if (j !== null) {
@@ -713,7 +714,13 @@ function renderMeter() {
     labels.innerHTML = `<span></span><span></span><span></span>`;
     const [a, b, c] = Array.from(labels.children) as HTMLElement[];
     a.textContent = `${PLAYER_NAMES[seats[0]]} ${pcts[0]}%`;
-    b.textContent = game.meterLabel ?? "Bots' estimate";
+    b.innerHTML = `<button type="button" class="link-btn meter-how" title="How the bots work out these numbers"></button>`;
+    const how = b.firstElementChild as HTMLButtonElement;
+    how.textContent = `${game.meterLabel ?? "Bots' estimate"} · how?`;
+    how.onclick = () => {
+      setDrawer(true, "rules");
+      $("bot-note-box").scrollIntoView({ block: "start" });
+    };
     c.textContent = `${PLAYER_NAMES[seats[1]]} ${pcts[1]}%`;
   } else {
     labels.innerHTML = seats.map(() => `<span class="legend"><b></b><span></span></span>`).join("");
@@ -856,6 +863,17 @@ $("btn-last").onclick = () => (stop(), show(Infinity));
 $("btn-play").onclick = play;
 $("btn-key").onclick = nextKeyMoment;
 $("custom-run").onclick = runCustom;
+$("bot-note").textContent = BOT_NOTES[game.id] ?? "";
+$("bot-note-box").hidden = !BOT_NOTES[game.id];
+if (game.recordedOnly) {
+  // The in-browser bot cannot match the recorded engine: say so instead of offering weaker games.
+  const house = $("switches").closest(".house") as HTMLElement;
+  house.innerHTML = "";
+  const note = document.createElement("p");
+  note.className = "drawer-note";
+  note.textContent = game.recordedOnly;
+  house.appendChild(note);
+}
 
 // ---------- strategy guide ----------
 
@@ -1058,7 +1076,7 @@ const frame = document.querySelector<HTMLElement>(".board-frame")!;
 const table = document.querySelector<HTMLElement>(".table")!;
 const side = document.querySelector<HTMLElement>(".side")!;
 const mainEl = document.querySelector<HTMLElement>("main")!;
-const oneScreen = window.matchMedia("(min-width: 961px) and (min-height: 640px)");
+const oneScreen = window.matchMedia("(min-width: 961px) and (min-height: 480px)");
 function fitBoard() {
   if (oneScreen.matches) {
     const gap = parseFloat(getComputedStyle(table).rowGap) || 0;

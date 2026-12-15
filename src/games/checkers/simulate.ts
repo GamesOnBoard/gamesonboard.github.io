@@ -1,4 +1,5 @@
-import { BOT_LEVELS, mctsSearch, type BotLevel } from "../../bots/mcts";
+import type { BotLevel } from "../../bots/mcts";
+import { alphaBetaSearch, type AlphaBetaLevel } from "../../bots/alphabeta";
 import { mulberry32 } from "../../core/rng";
 import { moveOf, playSeed, runTurns, steer, type BranchPlan } from "../../core/runner";
 import type { GameResult } from "../../core/game";
@@ -69,7 +70,7 @@ export function simulateGame(args: SimulateArgs): Replay {
       } else {
         const level = state.toMove === 0 ? args.dark : args.light;
         const n = state.options.boardSize;
-        const search = steer(mctsSearch(checkersEngine, state, level, rng), pick, (m) => moveNotation(m, n), () => legalMovesInfo(state).moves);
+        const search = steer(alphaBetaSearch(checkersEngine, state, level as AlphaBetaLevel, rng, HOOKS), pick, (m) => moveNotation(m, n), () => legalMovesInfo(state).moves);
         move = search.move;
         packet = buildFactPacket(state, move, search, lastWinPct[state.toMove]);
       }
@@ -104,4 +105,20 @@ export function simulateGame(args: SimulateArgs): Replay {
   };
 }
 
-export { BOT_LEVELS };
+/**
+ * Checkers bots search ahead with alpha-beta and follow every capture sequence
+ * to its end, so they never miss a shot or walk into one. Skill comes from how
+ * far they look (and a little noise for the weaker ones).
+ */
+export const BOT_LEVELS: Record<string, AlphaBetaLevel> = {
+  beginner: { id: "beginner", name: "Beginner bot", iterations: 0, playoutDepth: 0, depth: 2, noise: 0.05, quiesce: 4 },
+  club: { id: "club", name: "Club bot", iterations: 0, playoutDepth: 0, depth: 6, noise: 0.005, nodes: 20000, quiesce: 8 },
+  expert: { id: "expert", name: "Expert bot", iterations: 0, playoutDepth: 0, depth: 16, noise: 0, nodes: 250000, quiesce: 10 },
+};
+
+/** Captures first (bigger ones first), then crowning moves. */
+function order(_s: CheckersState, m: CheckersMove): number {
+  return 10 * m.captures.length + (m.promotes ? 5 : 0);
+}
+
+const HOOKS = { order, noisy: (_s: CheckersState, m: CheckersMove) => m.captures.length > 0, key: (s: CheckersState) => s.board.join("") + s.toMove };

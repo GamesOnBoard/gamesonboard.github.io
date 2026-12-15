@@ -22,7 +22,7 @@ export const gomoku: GameAdapter<GomokuOptions, GomokuState, GomokuReplay> = {
   firstMover: () => 0,
   strategyTags: (p) => strategyTags(p as GomokuPacket),
   startText: () => ({
-    what: "I play Dark, so I place the first stone. Press Play or the right arrow key to follow the game.",
+    what: "I play Black, so I place the first stone. Press Play or the right arrow key to follow the game.",
     why: "The board starts empty. Five stones in an unbroken line wins.",
     ruleIds: ["setup", "place", "win"],
   }),

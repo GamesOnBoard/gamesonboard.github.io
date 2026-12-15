@@ -271,6 +271,6 @@ export function strategyTags(p: ReversiPacket): StrategyTag[] {
     tags.push({ id: "quiet", label: "Quiet move", detail: "Flips few discs. Strong players often prefer this early on: fewer discs means fewer targets and more choices later." });
   }
   if (!p.opening && p.flipped.length >= 6) tags.push({ id: "capture", label: "Big flip", detail: `${p.flipped.length} discs change colour. Count matters most at the very end; earlier, big flips can open up squares for ${foe}.` });
-  if (tags.length === 0) tags.push({ id: "quiet", label: "Build up", detail: p.opening ? "Sets the shape of the centre." : "A steady move that keeps options open." });
+  if (tags.length === 0) tags.push({ id: "quiet", label: "Build up", detail: p.opening ? "An opening move in the centre area." : "No corner or edge square, and only a few discs flipped." });
   return tags;
 }

@@ -1,5 +1,5 @@
 import { moveOf, playSeed, runTurns, steer, type BranchPlan } from "../../core/runner";
-import { BOT_LEVELS, mctsSearch, type BotLevel } from "../../bots/mcts";
+import { BOT_LEVELS, mctsSearch, type BotLevel, type SearchResult } from "../../bots/mcts";
 import { mulberry32 } from "../../core/rng";
 import { attachReactions, type MoveText, type ReplayOf } from "../../core/packet";
 import type { GameResult } from "../../core/game";
@@ -25,7 +25,22 @@ export interface SimulateArgs {
   branch?: BranchPlan<GoReplayMove>;
   /** Each move once its text is final. */
   onRecord?: (move: GoReplayMove, index: number) => void;
+  /**
+   * Searches recorded ahead of time by a stronger engine (KataGo, see
+   * scripts/go-katago.ts), by ply. Used instead of the built-in bot.
+   */
+  searchFor?: (state: GoState) => GoSearch;
 }
+
+/** A search result, optionally with the engine's estimate of the final score. */
+export type GoSearch = SearchResult<GoMove> & {
+  /** Estimated final score margin for the mover after the chosen move, komi included (KataGo). */
+  lead?: number;
+  /** Same, for each candidate by notation. */
+  leads?: Record<string, number>;
+  /** The engine's own first choice (may differ from `move` in the opening, for variety). */
+  best?: GoMove;
+};
 
 export function simulateGame(args: SimulateArgs): GoReplay {
   const { options, seed } = args;
@@ -48,7 +63,7 @@ export function simulateGame(args: SimulateArgs): GoReplay {
         move = moveOf<GoMove>(rec);
         packet = { ...rec.packet };
       } else {
-        const search = steer(mctsSearch(goEngine, state, level, rng), pick, (m) => moveNotation(state, m));
+        const search = steer<GoSearch>(args.searchFor ? args.searchFor(state) : mctsSearch(goEngine, state, level, rng), pick, (m) => moveNotation(state, m));
         move = search.move;
         packet = buildFactPacket(state, move, search, lastWinPct[state.toMove]);
       }

@@ -1,4 +1,4 @@
-import { BOT_LEVELS } from "../../src/bots/mcts";
+import { BOT_LEVELS } from "../../src/games/fourrow/simulate";
 import { PRESETS } from "../../src/games/fourrow/options";
 import { simulateGame, type SimulateArgs } from "../../src/games/fourrow/simulate";
 import type { GameScript } from "../simulate";

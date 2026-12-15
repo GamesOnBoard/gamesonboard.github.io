@@ -10,9 +10,9 @@ import type { TaflOptions } from "./options";
 
 /** Tafl bots look a few moves ahead with alpha-beta search and judge the leaves by the position estimate. */
 export const TAFL_LEVELS: Record<string, AlphaBetaLevel> = {
-  beginner: { id: "beginner", name: "Beginner bot", iterations: 0, playoutDepth: 0, depth: 0, noise: 0.08 },
-  club: { id: "club", name: "Club bot", iterations: 0, playoutDepth: 0, depth: 1, noise: 0.01 },
-  expert: { id: "expert", name: "Expert bot", iterations: 0, playoutDepth: 0, depth: 2, noise: 0.004 },
+  beginner: { id: "beginner", name: "Beginner bot", iterations: 0, playoutDepth: 0, depth: 1, noise: 0.06 },
+  club: { id: "club", name: "Club bot", iterations: 0, playoutDepth: 0, depth: 2, noise: 0.01, nodes: 30000, quiesce: 2 },
+  expert: { id: "expert", name: "Expert bot", iterations: 0, playoutDepth: 0, depth: 6, noise: 0, nodes: 200000, quiesce: 4 },
 };
 
 export interface TaflReplayMove extends TaflMove {
@@ -40,6 +40,9 @@ function order(s: TaflState, m: TaflMove): number {
   return (s.cells[m.from] === 3 ? 2 : 0) + capturesBy({ ...s, cells: s.cells.map((v, i) => (i === m.to ? s.cells[m.from] : i === m.from ? 0 : v)) as TaflState["cells"] }, m.to, s.toMove).length * 3;
 }
 
+/** Search hooks: captures are followed past the horizon; positions are cached by key. */
+const HOOKS = { order, noisy: (s: TaflState, m: TaflMove) => order(s, m) >= 3, key: (s: TaflState) => s.keys[s.keys.length - 1] };
+
 export function simulateGame(args: SimulateArgs): TaflReplay {
   const { options, seed } = args;
   const rng = mulberry32(playSeed(seed, args.branch));
@@ -61,7 +64,7 @@ export function simulateGame(args: SimulateArgs): TaflReplay {
         move = moveOf<TaflMove>(rec);
         packet = { ...rec.packet };
       } else {
-        const search = steer(alphaBetaSearch(taflEngine, state, level as AlphaBetaLevel, rng, order), pick, (m) => moveNotation(state, m));
+        const search = steer(alphaBetaSearch(taflEngine, state, level as AlphaBetaLevel, rng, HOOKS), pick, (m) => moveNotation(state, m));
         move = search.move;
         packet = buildFactPacket(state, move, search, lastWinPct[state.toMove]);
       }

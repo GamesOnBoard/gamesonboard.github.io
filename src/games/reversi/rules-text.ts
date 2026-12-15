@@ -10,8 +10,8 @@ export function reversiRules(o: ReversiOptions): RuleText[] {
       id: "setup",
       title: "Setup",
       summary: o.emptyStart
-        ? `The game is played on a ${n}x${n} board with discs that are dark on one side and light on the other. The board starts empty. Dark goes first.`
-        : `The game is played on a ${n}x${n} board with discs that are dark on one side and light on the other. Four discs start in the centre squares, two of each colour set diagonally. Dark goes first.`,
+        ? `The game is played on a ${n}x${n} board with discs that are dark on one side and light on the other. The board starts empty. Black goes first.`
+        : `The game is played on a ${n}x${n} board with discs that are dark on one side and light on the other. Four discs start in the centre squares, two of each colour set diagonally. Black goes first.`,
     },
     {
       id: "opening",
