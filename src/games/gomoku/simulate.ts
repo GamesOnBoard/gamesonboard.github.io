@@ -1,5 +1,6 @@
 import { moveOf, playSeed, runTurns, steer, type BranchPlan } from "../../core/runner";
-import { BOT_LEVELS, mctsSearch, type BotLevel } from "../../bots/mcts";
+import type { BotLevel } from "../../bots/mcts";
+import { GOMOKU_LEVELS as BOT_LEVELS, gomokuSearch, type GomokuLevel } from "./bot";
 import { mulberry32 } from "../../core/rng";
 import { attachReactions, type MoveText, type ReplayOf } from "../../core/packet";
 import type { GameResult } from "../../core/game";
@@ -48,7 +49,7 @@ export function simulateGame(args: SimulateArgs): GomokuReplay {
         move = moveOf<GomokuMove>(rec);
         packet = { ...rec.packet };
       } else {
-        const search = steer(mctsSearch(gomokuEngine, state, level, rng), pick, (m) => moveNotation(state, m));
+        const search = steer(gomokuSearch(state, level as GomokuLevel, rng), pick, (m) => moveNotation(state, m));
         move = search.move;
         packet = buildFactPacket(state, move, search, lastWinPct[state.toMove]);
       }
