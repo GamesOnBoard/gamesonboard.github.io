@@ -5,42 +5,42 @@
    {
     "id": "standard-1001",
     "players": [
-     "Red: Expert bot",
-     "Black: Club bot"
+     "Red: Club bot",
+     "Black: Beginner bot"
     ],
-    "moves": 49,
-    "result": {
-     "winner": 0,
-     "ruleId": "win",
-     "reason": "Black has no legal move left"
-    },
-    "keyMoments": 0
-   },
-   {
-    "id": "standard-1002",
-    "players": [
-     "Red: Expert bot",
-     "Black: Club bot"
-    ],
-    "moves": 51,
+    "moves": 213,
     "result": {
      "winner": 0,
      "ruleId": "win",
      "reason": "Red checkmated the black general"
     },
-    "keyMoments": 1
+    "keyMoments": 2
+   },
+   {
+    "id": "standard-1002",
+    "players": [
+     "Red: Club bot",
+     "Black: Beginner bot"
+    ],
+    "moves": 57,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Red checkmated the black general"
+    },
+    "keyMoments": 2
    },
    {
     "id": "standard-1003",
     "players": [
      "Red: Club bot",
-     "Black: Beginner bot"
+     "Black: Club bot"
     ],
-    "moves": 105,
+    "moves": 120,
     "result": {
-     "winner": 0,
+     "winner": 1,
      "ruleId": "win",
-     "reason": "Red checkmated the black general"
+     "reason": "Black checkmated the red general"
     },
     "keyMoments": 4
    },
@@ -48,43 +48,43 @@
     "id": "standard-1004",
     "players": [
      "Red: Club bot",
-     "Black: Beginner bot"
+     "Black: Club bot"
     ],
-    "moves": 135,
+    "moves": 242,
+    "result": {
+     "winner": null,
+     "ruleId": "limit",
+     "reason": "the game hit the length limit"
+    },
+    "keyMoments": 2
+   },
+   {
+    "id": "standard-1005",
+    "players": [
+     "Red: Expert bot",
+     "Black: Club bot"
+    ],
+    "moves": 191,
     "result": {
      "winner": 0,
      "ruleId": "win",
      "reason": "Red checkmated the black general"
     },
-    "keyMoments": 4
-   },
-   {
-    "id": "standard-1005",
-    "players": [
-     "Red: Club bot",
-     "Black: Club bot"
-    ],
-    "moves": 48,
-    "result": {
-     "winner": 1,
-     "ruleId": "win",
-     "reason": "Black checkmated the red general"
-    },
-    "keyMoments": 9
+    "keyMoments": 0
    },
    {
     "id": "standard-1006",
     "players": [
-     "Red: Club bot",
+     "Red: Expert bot",
      "Black: Club bot"
     ],
-    "moves": 264,
+    "moves": 99,
     "result": {
-     "winner": 1,
+     "winner": 0,
      "ruleId": "win",
-     "reason": "Black checkmated the red general"
+     "reason": "Red checkmated the black general"
     },
-    "keyMoments": 3
+    "keyMoments": 0
    },
    {
     "id": "standard-1007",
@@ -92,13 +92,13 @@
      "Red: Expert bot",
      "Black: Expert bot"
     ],
-    "moves": 172,
+    "moves": 31,
     "result": {
-     "winner": null,
-     "ruleId": "limit",
-     "reason": "the game hit the length limit"
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Red checkmated the black general"
     },
-    "keyMoments": 1
+    "keyMoments": 3
    },
    {
     "id": "standard-1008",
@@ -106,13 +106,13 @@
      "Red: Expert bot",
      "Black: Expert bot"
     ],
-    "moves": 193,
+    "moves": 31,
     "result": {
      "winner": 0,
      "ruleId": "win",
      "reason": "Red checkmated the black general"
     },
-    "keyMoments": 5
+    "keyMoments": 3
    }
   ]
  },
@@ -122,52 +122,10 @@
    {
     "id": "nocannons-1001",
     "players": [
-     "Red: Expert bot",
-     "Black: Club bot"
+     "Red: Club bot",
+     "Black: Beginner bot"
     ],
     "moves": 45,
-    "result": {
-     "winner": 0,
-     "ruleId": "win",
-     "reason": "Red checkmated the black general"
-    },
-    "keyMoments": 0
-   },
-   {
-    "id": "nocannons-1002",
-    "players": [
-     "Red: Expert bot",
-     "Black: Club bot"
-    ],
-    "moves": 203,
-    "result": {
-     "winner": 0,
-     "ruleId": "win",
-     "reason": "Black has no legal move left"
-    },
-    "keyMoments": 3
-   },
-   {
-    "id": "nocannons-1003",
-    "players": [
-     "Red: Club bot",
-     "Black: Beginner bot"
-    ],
-    "moves": 300,
-    "result": {
-     "winner": null,
-     "ruleId": "limit",
-     "reason": "the game hit the length limit"
-    },
-    "keyMoments": 4
-   },
-   {
-    "id": "nocannons-1004",
-    "players": [
-     "Red: Club bot",
-     "Black: Beginner bot"
-    ],
-    "moves": 101,
     "result": {
      "winner": 0,
      "ruleId": "win",
@@ -176,32 +134,74 @@
     "keyMoments": 2
    },
    {
-    "id": "nocannons-1005",
+    "id": "nocannons-1002",
     "players": [
      "Red: Club bot",
-     "Black: Club bot"
+     "Black: Beginner bot"
     ],
-    "moves": 35,
-    "result": {
-     "winner": 0,
-     "ruleId": "win",
-     "reason": "Red checkmated the black general"
-    },
-    "keyMoments": 3
-   },
-   {
-    "id": "nocannons-1006",
-    "players": [
-     "Red: Club bot",
-     "Black: Club bot"
-    ],
-    "moves": 93,
+    "moves": 119,
     "result": {
      "winner": 0,
      "ruleId": "win",
      "reason": "Black has no legal move left"
     },
-    "keyMoments": 8
+    "keyMoments": 0
+   },
+   {
+    "id": "nocannons-1003",
+    "players": [
+     "Red: Club bot",
+     "Black: Club bot"
+    ],
+    "moves": 127,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Black has no legal move left"
+    },
+    "keyMoments": 2
+   },
+   {
+    "id": "nocannons-1004",
+    "players": [
+     "Red: Club bot",
+     "Black: Club bot"
+    ],
+    "moves": 42,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "Black checkmated the red general"
+    },
+    "keyMoments": 4
+   },
+   {
+    "id": "nocannons-1005",
+    "players": [
+     "Red: Expert bot",
+     "Black: Club bot"
+    ],
+    "moves": 195,
+    "result": {
+     "winner": null,
+     "ruleId": "limit",
+     "reason": "the game hit the length limit"
+    },
+    "keyMoments": 4
+   },
+   {
+    "id": "nocannons-1006",
+    "players": [
+     "Red: Expert bot",
+     "Black: Club bot"
+    ],
+    "moves": 75,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Red checkmated the black general"
+    },
+    "keyMoments": 2
    },
    {
     "id": "nocannons-1007",
@@ -209,13 +209,13 @@
      "Red: Expert bot",
      "Black: Expert bot"
     ],
-    "moves": 55,
+    "moves": 300,
     "result": {
-     "winner": 0,
-     "ruleId": "win",
-     "reason": "Red checkmated the black general"
+     "winner": null,
+     "ruleId": "limit",
+     "reason": "the game hit the length limit"
     },
-    "keyMoments": 4
+    "keyMoments": 2
    },
    {
     "id": "nocannons-1008",
@@ -223,13 +223,13 @@
      "Red: Expert bot",
      "Black: Expert bot"
     ],
-    "moves": 263,
+    "moves": 300,
     "result": {
      "winner": null,
      "ruleId": "limit",
      "reason": "the game hit the length limit"
     },
-    "keyMoments": 4
+    "keyMoments": 2
    }
   ]
  },
@@ -239,112 +239,56 @@
    {
     "id": "stalemate-2001",
     "players": [
-     "Red: Expert bot",
-     "Black: Club bot"
+     "Red: Club bot",
+     "Black: Beginner bot"
     ],
-    "moves": 49,
+    "moves": 117,
     "result": {
      "winner": 0,
      "ruleId": "win",
      "reason": "Red checkmated the black general"
     },
-    "keyMoments": 1
+    "keyMoments": 2
    },
    {
     "id": "stalemate-2002",
     "players": [
-     "Red: Expert bot",
+     "Red: Club bot",
      "Black: Club bot"
     ],
-    "moves": 47,
+    "moves": 175,
     "result": {
      "winner": 0,
      "ruleId": "win",
      "reason": "Red checkmated the black general"
     },
-    "keyMoments": 1
+    "keyMoments": 2
    },
    {
     "id": "stalemate-2003",
     "players": [
-     "Red: Club bot",
-     "Black: Beginner bot"
+     "Red: Expert bot",
+     "Black: Club bot"
     ],
-    "moves": 41,
+    "moves": 178,
     "result": {
-     "winner": 0,
-     "ruleId": "win",
-     "reason": "Red checkmated the black general"
+     "winner": null,
+     "ruleId": "limit",
+     "reason": "the game hit the length limit"
     },
-    "keyMoments": 5
+    "keyMoments": 0
    },
    {
     "id": "stalemate-2004",
     "players": [
-     "Red: Club bot",
-     "Black: Beginner bot"
+     "Red: Expert bot",
+     "Black: Expert bot"
     ],
-    "moves": 119,
+    "moves": 31,
     "result": {
      "winner": 0,
      "ruleId": "win",
      "reason": "Red checkmated the black general"
-    },
-    "keyMoments": 5
-   },
-   {
-    "id": "stalemate-2005",
-    "players": [
-     "Red: Club bot",
-     "Black: Club bot"
-    ],
-    "moves": 179,
-    "result": {
-     "winner": null,
-     "ruleId": "limit",
-     "reason": "the game hit the length limit"
-    },
-    "keyMoments": 9
-   },
-   {
-    "id": "stalemate-2006",
-    "players": [
-     "Red: Club bot",
-     "Black: Club bot"
-    ],
-    "moves": 35,
-    "result": {
-     "winner": 0,
-     "ruleId": "win",
-     "reason": "Red checkmated the black general"
-    },
-    "keyMoments": 1
-   },
-   {
-    "id": "stalemate-2007",
-    "players": [
-     "Red: Expert bot",
-     "Black: Expert bot"
-    ],
-    "moves": 161,
-    "result": {
-     "winner": null,
-     "ruleId": "limit",
-     "reason": "the game hit the length limit"
-    },
-    "keyMoments": 3
-   },
-   {
-    "id": "stalemate-2008",
-    "players": [
-     "Red: Expert bot",
-     "Black: Expert bot"
-    ],
-    "moves": 258,
-    "result": {
-     "winner": 1,
-     "ruleId": "win",
-     "reason": "Black checkmated the red general"
     },
     "keyMoments": 3
    }

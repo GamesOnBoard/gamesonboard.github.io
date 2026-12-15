@@ -3,7 +3,10 @@ import { lookaheadSearch, type LookaheadLevel } from "../../bots/lookahead";
 import { mulberry32 } from "../../core/rng";
 import { attachReactions, type MoveText, type ReplayOf } from "../../core/packet";
 import type { GameResult } from "../../core/game";
-import { applyMove, backgammonEngine, initialState, openingRoll, PLAYER_NAMES, rollDice, type BackgammonMove, type BackgammonStep, moveNotation, type BackgammonState } from "./engine";
+import WEIGHTS from "./weights.json";
+import { rollerWins, type NetWeights } from "./net";
+import type { PlayerId } from "../../core/game";
+import { applyMove, gameResult, backgammonEngine, initialState, openingRoll, PLAYER_NAMES, rollDice, type BackgammonMove, type BackgammonStep, moveNotation, type BackgammonState } from "./engine";
 import { buildFactPacket, checkTextAgainstPacket, explainMove, whyNot, insightFacts, type BackgammonPacket } from "./explain";
 import type { BackgammonOptions } from "./options";
 
@@ -12,9 +15,25 @@ import type { BackgammonOptions } from "./options";
  * the position alone, with noise; Club and Expert also look at every roll
  * the opponent might get next and their best reply.
  */
+/**
+ * The bots judge positions with our self-trained network (net.ts) in the
+ * standard game. The 3-checker short game is a different shape of race, so it
+ * keeps the hand-written estimate.
+ */
+export const botEngine = {
+  ...backgammonEngine,
+  heuristic: (s: BackgammonState, player: PlayerId) => {
+    if (s.options.shortGame) return backgammonEngine.heuristic!(s, player);
+    const r = gameResult(s);
+    if (r) return r.winner === null ? 0.5 : r.winner === player ? 1 : 0;
+    const v = rollerWins(WEIGHTS as NetWeights, s);
+    return s.toMove === player ? v : 1 - v;
+  },
+};
+
 export const BG_LEVELS: Record<string, LookaheadLevel> = {
-  beginner: { id: "beginner", name: "Beginner bot", iterations: 0, playoutDepth: 0, shortlist: 0, noise: 0.08 },
-  club: { id: "club", name: "Club bot", iterations: 0, playoutDepth: 0, shortlist: 3, noise: 0.01 },
+  beginner: { id: "beginner", name: "Beginner bot", iterations: 0, playoutDepth: 0, shortlist: 0, noise: 0.06 },
+  club: { id: "club", name: "Club bot", iterations: 0, playoutDepth: 0, shortlist: 2, noise: 0.005 },
   expert: { id: "expert", name: "Expert bot", iterations: 0, playoutDepth: 0, shortlist: 8, noise: 0 },
 };
 
@@ -66,7 +85,7 @@ export function simulateGame(args: SimulateArgs): BackgammonReplay {
         move = moveOf<BackgammonMove>(rec);
         packet = { ...rec.packet };
       } else {
-        const search = steer(lookaheadSearch(backgammonEngine, state, level, think), pick, (m) => moveNotation(m));
+        const search = steer(lookaheadSearch(botEngine, state, level, think), pick, (m) => moveNotation(m));
         move = search.move;
         packet = buildFactPacket(state, move, search, lastWinPct[state.toMove]);
       }

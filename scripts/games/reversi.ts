@@ -1,4 +1,4 @@
-import { BOT_LEVELS } from "../../src/bots/mcts";
+import { BOT_LEVELS } from "../../src/games/reversi/simulate";
 import { PRESETS } from "../../src/games/reversi/options";
 import { simulateGame, type SimulateArgs } from "../../src/games/reversi/simulate";
 import type { GameScript } from "../simulate";

@@ -180,6 +180,6 @@ export function strategyTags(p: GomokuPacket): StrategyTag[] {
   else if (p.threes.length === 1) tags.push({ id: "threat", label: "Open three", detail: `Three in a row with both ends free (${list(p.threes[0])}). If ${foe} ignores it, it becomes an open four that cannot be stopped.` });
   if (p.cappedThrees.length) tags.push({ id: "safe", label: "Cap a three", detail: `Closes one end of ${foe}'s open three, so it can no longer become an open four.` });
   if (p.foeWins.length) tags.push({ id: "risk", label: "Allows a win", detail: `${foe} can win at ${list(p.foeWins)}.` });
-  if (tags.length === 0) tags.push({ id: "quiet", label: "Build up", detail: "Stones close to your others, near the middle, join the most possible lines." });
+  if (tags.length === 0) tags.push({ id: "quiet", label: "Build up", detail: "No four or open three made or blocked this turn." });
   return tags;
 }

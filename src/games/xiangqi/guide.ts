@@ -59,7 +59,7 @@ export const xiangqiGuide: StrategyGuide = {
         "Do not push a soldier too far: on the last rank it can only move sideways and stops threatening much.",
         "In the endgame, the side with more attackers usually wins, so trade down when you are ahead.",
       ],
-      tags: ["Cross the river", "Improve a piece", "Only move"],
+      tags: ["Cross the river", "Quiet move", "Only move"],
     },
     {
       id: "replies",

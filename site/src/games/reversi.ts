@@ -22,7 +22,7 @@ export const reversi: GameAdapter<ReversiOptions, ReversiState, ReversiReplay> =
   firstMover: () => 0,
   strategyTags: (p) => strategyTags(p as ReversiPacket),
   startText: (_r, o) => ({
-    what: "I play Dark, so I place the first disc. Press Play or the right arrow key to follow the game.",
+    what: "I play Black, so I place the first disc. Press Play or the right arrow key to follow the game.",
     why: o.emptyStart
       ? "The board starts empty. The first four discs go in the centre squares."
       : "Two discs of each colour start crossed in the centre. Every move must flip at least one disc.",

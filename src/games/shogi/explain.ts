@@ -188,7 +188,7 @@ export function strategyTags(p: ShogiPacket): StrategyTag[] {
   const tags: StrategyTag[] = [];
   if (p.legalMoveCount === 1) tags.push({ id: "only", label: "Only move", detail: "Every other move was against the rules." });
   if (p.check) tags.push({ id: "threat", label: "Check", detail: `Attacks the king on ${p.kingSq}.` });
-  if (p.captured) tags.push({ id: "capture", label: "Capture", detail: `Wins a ${p.captured}, which can be dropped later.` });
+  if (p.captured) tags.push({ id: "capture", label: "Capture", detail: `Takes a ${p.captured}, which can be dropped later.` });
   if (p.promoted) tags.push({ id: "capture", label: "Promotion", detail: `The ${p.piece} becomes a ${p.promoted}.` });
   if (p.dropped) tags.push({ id: "threat", label: "Drop", detail: `Puts a ${p.dropped} from hand straight into play.` });
   if (p.threatens.length >= 2) tags.push({ id: "multi", label: "Fork", detail: `Attacks ${list(p.threatens.slice(0, 3).map((t) => `the ${t.piece} on ${t.sq}`))} at once.` });
@@ -200,6 +200,6 @@ export function strategyTags(p: ShogiPacket): StrategyTag[] {
   if (p.insight?.mateThreat) tags.push({ id: "threat", label: "Threaten mate", detail: `${p.insight.mateThreat} would be mate next move.` });
   if (p.insight?.stopsMate) tags.push({ id: "safe", label: "Stop a mate", detail: `Takes away ${p.insight.stopsMate}, which was mate.` });
   else if (p.insight?.saved.length && !p.captured && !p.insight.hanging.length) tags.push({ id: "safe", label: "Defend", detail: "Ends a threat to one of its own pieces." });
-  if (tags.length === 0 || (tags.length === 1 && tags[0].id === "only")) tags.push({ id: "quiet", label: "Improve a piece", detail: "A quiet move that gives a piece more scope." });
+  if (tags.length === 0 || (tags.length === 1 && tags[0].id === "only")) tags.push({ id: "quiet", label: "Quiet move", detail: "No capture, check or drop: the move repositions a piece." });
   return tags;
 }

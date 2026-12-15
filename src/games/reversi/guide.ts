@@ -55,7 +55,7 @@ export const reversiGuide: StrategyGuide = {
       title: "Worth knowing",
       lead: "What computers have found.",
       points: [
-        "On the 6x6 board, perfect play wins for the second player, Light, by 20 discs to 16.",
+        "On the 6x6 board, perfect play wins for the second player, White, by 20 discs to 16.",
         "A 2023 computer study reports that the standard 8x8 game is a draw with perfect play.",
       ],
     },
@@ -64,7 +64,7 @@ export const reversiGuide: StrategyGuide = {
       title: "The first replies",
       lead: "From the standard start, the second player has three choices that matter.",
       points: [
-        "After the first move, Light can reply diagonally, perpendicularly or in parallel to it. Every opening line grows out of one of these three.",
+        "After the first move, White can reply diagonally, perpendicularly or in parallel to it. Every opening line grows out of one of these three.",
         "Diagonal and perpendicular replies are the main lines that strong players use. The parallel reply is generally thought to be the weakest.",
         "In the first dozen moves, stay compact and keep your discs in the middle. A disc pushed out toward the edges early becomes a frontier disc that feeds the opponent moves.",
       ],

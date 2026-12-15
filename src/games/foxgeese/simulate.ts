@@ -11,8 +11,8 @@ import type { FoxGeeseOptions } from "./options";
 /** FoxGeese bots look a few moves ahead with alpha-beta search and judge the leaves by the position estimate. */
 export const FOXGEESE_LEVELS: Record<string, AlphaBetaLevel> = {
   beginner: { id: "beginner", name: "Beginner bot", iterations: 0, playoutDepth: 0, depth: 1, noise: 0.1 },
-  club: { id: "club", name: "Club bot", iterations: 0, playoutDepth: 0, depth: 2, noise: 0.02 },
-  expert: { id: "expert", name: "Expert bot", iterations: 0, playoutDepth: 0, depth: 4, noise: 0.004 },
+  club: { id: "club", name: "Club bot", iterations: 0, playoutDepth: 0, depth: 3, noise: 0.02, nodes: 30000, quiesce: 4 },
+  expert: { id: "expert", name: "Expert bot", iterations: 0, playoutDepth: 0, depth: 10, noise: 0, nodes: 200000, quiesce: 6 },
 };
 
 export interface FoxGeeseReplayMove extends FoxGeeseMove {
@@ -40,6 +40,9 @@ function order(s: FoxGeeseState, m: FoxGeeseMove): number {
   return captured(s, m).length;
 }
 
+/** Search hooks: captures are followed past the horizon; positions are cached by key. */
+const HOOKS = { order, noisy: (s: FoxGeeseState, m: FoxGeeseMove) => order(s, m) > 0, key: (s: FoxGeeseState) => s.keys[s.keys.length - 1] };
+
 export function simulateGame(args: SimulateArgs): FoxGeeseReplay {
   const { options, seed } = args;
   const rng = mulberry32(playSeed(seed, args.branch));
@@ -61,7 +64,7 @@ export function simulateGame(args: SimulateArgs): FoxGeeseReplay {
         move = moveOf<FoxGeeseMove>(rec);
         packet = { ...rec.packet };
       } else {
-        const search = steer(alphaBetaSearch(foxgeeseEngine, state, level as AlphaBetaLevel, rng, order), pick, (m) => moveNotation(state, m));
+        const search = steer(alphaBetaSearch(foxgeeseEngine, state, level as AlphaBetaLevel, rng, HOOKS), pick, (m) => moveNotation(state, m));
         move = search.move;
         packet = buildFactPacket(state, move, search, lastWinPct[state.toMove]);
       }

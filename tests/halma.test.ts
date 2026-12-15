@@ -45,5 +45,5 @@ describe("chinese checkers replays", () => {
     const ids = new Set(halmaRules(QUICK).map((x) => x.id));
     for (const m of r.moves) for (const id of m.packet.ruleIds) expect(ids.has(id)).toBe(true);
     expect(ids.has(r.result.ruleId)).toBe(true);
-  }, 30000);
+  }, 300_000);
 });

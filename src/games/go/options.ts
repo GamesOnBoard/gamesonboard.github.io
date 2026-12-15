@@ -15,12 +15,17 @@ export const NINE: GoOptions = { small: false, territory: false };
 export const SEVEN: GoOptions = { small: true, territory: false };
 export const TERRITORY: GoOptions = { small: false, territory: true };
 
+/**
+ * Territory scoring stays a rule switch, but has no recorded games: our bots play
+ * dead stones out instead of agreeing on them, which territory counting punishes,
+ * so the result would not match KataGo's own estimate.
+ */
 export const PRESETS: Preset<GoOptions>[] = [
   {
     id: "nine",
     name: "9x9, area scoring",
     description:
-      "The standard small board. Place stones to surround empty points; a group with no free points next to it is captured. At the end, your stones plus the space you surround is your score. Light gets 7 points for moving second.",
+      "The standard small board. Place stones to surround empty points; a group with no free points next to it is captured. At the end, your stones plus the space you surround is your score. White gets 7.5 points (komi) for moving second.",
     options: NINE,
   },
   {
@@ -28,12 +33,6 @@ export const PRESETS: Preset<GoOptions>[] = [
     name: "7x7 board",
     description: "A tiny board for a first look. Every fight touches the edge, so captures and life and death come up fast.",
     options: SEVEN,
-  },
-  {
-    id: "territory",
-    name: "Territory scoring",
-    description: "9x9 with the other common way to count: the empty points you surround plus the stones you captured. Light gets 6.5 points. The winner is almost always the same as with area scoring.",
-    options: TERRITORY,
   },
 ];
 

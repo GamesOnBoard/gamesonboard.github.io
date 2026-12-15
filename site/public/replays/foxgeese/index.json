@@ -5,30 +5,30 @@
    {
     "id": "classic-1001",
     "players": [
-     "Geese: Expert bot",
+     "Geese: Club bot",
      "Fox: Club bot"
     ],
-    "moves": 97,
-    "result": {
-     "winner": 0,
-     "ruleId": "win",
-     "reason": "the geese trapped the fox"
-    },
-    "keyMoments": 24
-   },
-   {
-    "id": "classic-1002",
-    "players": [
-     "Geese: Expert bot",
-     "Fox: Club bot"
-    ],
-    "moves": 82,
+    "moves": 70,
     "result": {
      "winner": 1,
      "ruleId": "win",
      "reason": "the fox captured 6 geese, too many for the rest to trap it"
     },
-    "keyMoments": 4
+    "keyMoments": 0
+   },
+   {
+    "id": "classic-1002",
+    "players": [
+     "Geese: Club bot",
+     "Fox: Club bot"
+    ],
+    "moves": 76,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "the fox slipped behind every goose, so they can never trap it"
+    },
+    "keyMoments": 0
    },
    {
     "id": "classic-1003",
@@ -36,7 +36,7 @@
      "Geese: Club bot",
      "Fox: Expert bot"
     ],
-    "moves": 48,
+    "moves": 46,
     "result": {
      "winner": 1,
      "ruleId": "win",
@@ -50,7 +50,7 @@
      "Geese: Club bot",
      "Fox: Expert bot"
     ],
-    "moves": 30,
+    "moves": 18,
     "result": {
      "winner": 1,
      "ruleId": "win",
@@ -61,30 +61,30 @@
    {
     "id": "classic-1005",
     "players": [
-     "Geese: Club bot",
+     "Geese: Expert bot",
      "Fox: Club bot"
     ],
-    "moves": 74,
+    "moves": 68,
     "result": {
      "winner": 1,
      "ruleId": "win",
      "reason": "the fox captured 5 geese, too many for the rest to trap it"
     },
-    "keyMoments": 4
+    "keyMoments": 25
    },
    {
     "id": "classic-1006",
     "players": [
-     "Geese: Club bot",
+     "Geese: Expert bot",
      "Fox: Club bot"
     ],
-    "moves": 56,
+    "moves": 109,
     "result": {
-     "winner": 1,
-     "ruleId": "win",
-     "reason": "the fox captured 5 geese, too many for the rest to trap it"
+     "winner": null,
+     "ruleId": "repeat",
+     "reason": "the same position came up three times"
     },
-    "keyMoments": 0
+    "keyMoments": 27
    },
    {
     "id": "classic-1007",
@@ -92,13 +92,13 @@
      "Geese: Expert bot",
      "Fox: Expert bot"
     ],
-    "moves": 28,
+    "moves": 86,
     "result": {
      "winner": 1,
      "ruleId": "win",
-     "reason": "the fox captured 5 geese, too many for the rest to trap it"
+     "reason": "the fox slipped behind every goose, so they can never trap it"
     },
-    "keyMoments": 0
+    "keyMoments": 10
    },
    {
     "id": "classic-1008",
@@ -106,13 +106,13 @@
      "Geese: Expert bot",
      "Fox: Expert bot"
     ],
-    "moves": 54,
+    "moves": 86,
     "result": {
      "winner": 1,
      "ruleId": "win",
-     "reason": "the fox captured 6 geese, too many for the rest to trap it"
+     "reason": "the fox slipped behind every goose, so they can never trap it"
     },
-    "keyMoments": 0
+    "keyMoments": 10
    }
   ]
  },
@@ -122,105 +122,35 @@
    {
     "id": "seventeen-1001",
     "players": [
-     "Geese: Expert bot",
+     "Geese: Club bot",
      "Fox: Club bot"
     ],
-    "moves": 75,
+    "moves": 77,
     "result": {
-     "winner": 0,
-     "ruleId": "win",
-     "reason": "the geese trapped the fox"
+     "winner": null,
+     "ruleId": "repeat",
+     "reason": "the same position came up three times"
     },
-    "keyMoments": 10
+    "keyMoments": 43
    },
    {
     "id": "seventeen-1002",
     "players": [
-     "Geese: Expert bot",
+     "Geese: Club bot",
      "Fox: Club bot"
     ],
-    "moves": 96,
+    "moves": 128,
     "result": {
      "winner": 1,
      "ruleId": "win",
-     "reason": "the fox slipped behind every goose, so they can never trap it"
+     "reason": "the fox captured 9 geese, too many for the rest to trap it"
     },
-    "keyMoments": 32
+    "keyMoments": 45
    },
    {
     "id": "seventeen-1003",
     "players": [
      "Geese: Club bot",
-     "Fox: Expert bot"
-    ],
-    "moves": 36,
-    "result": {
-     "winner": 1,
-     "ruleId": "win",
-     "reason": "the fox captured 9 geese, too many for the rest to trap it"
-    },
-    "keyMoments": 9
-   },
-   {
-    "id": "seventeen-1004",
-    "players": [
-     "Geese: Club bot",
-     "Fox: Expert bot"
-    ],
-    "moves": 54,
-    "result": {
-     "winner": 1,
-     "ruleId": "win",
-     "reason": "the fox captured 9 geese, too many for the rest to trap it"
-    },
-    "keyMoments": 5
-   },
-   {
-    "id": "seventeen-1005",
-    "players": [
-     "Geese: Club bot",
-     "Fox: Club bot"
-    ],
-    "moves": 72,
-    "result": {
-     "winner": 1,
-     "ruleId": "win",
-     "reason": "the fox captured 9 geese, too many for the rest to trap it"
-    },
-    "keyMoments": 8
-   },
-   {
-    "id": "seventeen-1006",
-    "players": [
-     "Geese: Club bot",
-     "Fox: Club bot"
-    ],
-    "moves": 54,
-    "result": {
-     "winner": 1,
-     "ruleId": "win",
-     "reason": "the fox captured 10 geese, too many for the rest to trap it"
-    },
-    "keyMoments": 10
-   },
-   {
-    "id": "seventeen-1007",
-    "players": [
-     "Geese: Expert bot",
-     "Fox: Expert bot"
-    ],
-    "moves": 62,
-    "result": {
-     "winner": 1,
-     "ruleId": "win",
-     "reason": "the fox slipped behind every goose, so they can never trap it"
-    },
-    "keyMoments": 12
-   },
-   {
-    "id": "seventeen-1008",
-    "players": [
-     "Geese: Expert bot",
      "Fox: Expert bot"
     ],
     "moves": 76,
@@ -229,29 +159,24 @@
      "ruleId": "win",
      "reason": "the fox captured 9 geese, too many for the rest to trap it"
     },
-    "keyMoments": 9
-   }
-  ]
- },
- {
-  "presetId": "straight",
-  "replays": [
-   {
-    "id": "straight-1001",
-    "players": [
-     "Geese: Expert bot",
-     "Fox: Club bot"
-    ],
-    "moves": 67,
-    "result": {
-     "winner": 0,
-     "ruleId": "win",
-     "reason": "the geese trapped the fox"
-    },
-    "keyMoments": 19
+    "keyMoments": 11
    },
    {
-    "id": "straight-1002",
+    "id": "seventeen-1004",
+    "players": [
+     "Geese: Club bot",
+     "Fox: Expert bot"
+    ],
+    "moves": 72,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "the fox captured 9 geese, too many for the rest to trap it"
+    },
+    "keyMoments": 16
+   },
+   {
+    "id": "seventeen-1005",
     "players": [
      "Geese: Expert bot",
      "Fox: Club bot"
@@ -262,7 +187,82 @@
      "ruleId": "win",
      "reason": "the geese trapped the fox"
     },
-    "keyMoments": 15
+    "keyMoments": 5
+   },
+   {
+    "id": "seventeen-1006",
+    "players": [
+     "Geese: Expert bot",
+     "Fox: Club bot"
+    ],
+    "moves": 101,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "the geese trapped the fox"
+    },
+    "keyMoments": 10
+   },
+   {
+    "id": "seventeen-1007",
+    "players": [
+     "Geese: Expert bot",
+     "Fox: Expert bot"
+    ],
+    "moves": 102,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "the fox slipped behind every goose, so they can never trap it"
+    },
+    "keyMoments": 5
+   },
+   {
+    "id": "seventeen-1008",
+    "players": [
+     "Geese: Expert bot",
+     "Fox: Expert bot"
+    ],
+    "moves": 102,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "the fox slipped behind every goose, so they can never trap it"
+    },
+    "keyMoments": 5
+   }
+  ]
+ },
+ {
+  "presetId": "straight",
+  "replays": [
+   {
+    "id": "straight-1001",
+    "players": [
+     "Geese: Club bot",
+     "Fox: Club bot"
+    ],
+    "moves": 85,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "the geese trapped the fox"
+    },
+    "keyMoments": 8
+   },
+   {
+    "id": "straight-1002",
+    "players": [
+     "Geese: Club bot",
+     "Fox: Club bot"
+    ],
+    "moves": 85,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "the geese trapped the fox"
+    },
+    "keyMoments": 13
    },
    {
     "id": "straight-1003",
@@ -270,13 +270,13 @@
      "Geese: Club bot",
      "Fox: Expert bot"
     ],
-    "moves": 104,
+    "moves": 197,
     "result": {
-     "winner": 1,
-     "ruleId": "win",
-     "reason": "the fox captured 5 geese, too many for the rest to trap it"
+     "winner": null,
+     "ruleId": "repeat",
+     "reason": "the same position came up three times"
     },
-    "keyMoments": 19
+    "keyMoments": 12
    },
    {
     "id": "straight-1004",
@@ -284,41 +284,41 @@
      "Geese: Club bot",
      "Fox: Expert bot"
     ],
-    "moves": 30,
+    "moves": 136,
     "result": {
      "winner": 1,
      "ruleId": "win",
-     "reason": "the fox captured 5 geese, too many for the rest to trap it"
+     "reason": "the fox slipped behind every goose, so they can never trap it"
     },
-    "keyMoments": 1
+    "keyMoments": 30
    },
    {
     "id": "straight-1005",
     "players": [
-     "Geese: Club bot",
+     "Geese: Expert bot",
      "Fox: Club bot"
     ],
-    "moves": 150,
+    "moves": 81,
     "result": {
-     "winner": 1,
+     "winner": 0,
      "ruleId": "win",
-     "reason": "the fox slipped behind every goose, so they can never trap it"
+     "reason": "the geese trapped the fox"
     },
-    "keyMoments": 25
+    "keyMoments": 18
    },
    {
     "id": "straight-1006",
     "players": [
-     "Geese: Club bot",
+     "Geese: Expert bot",
      "Fox: Club bot"
     ],
-    "moves": 105,
+    "moves": 111,
     "result": {
-     "winner": 1,
+     "winner": 0,
      "ruleId": "win",
-     "reason": "the fox slipped behind every goose, so they can never trap it"
+     "reason": "the geese trapped the fox"
     },
-    "keyMoments": 12
+    "keyMoments": 14
    },
    {
     "id": "straight-1007",
@@ -326,13 +326,13 @@
      "Geese: Expert bot",
      "Fox: Expert bot"
     ],
-    "moves": 90,
+    "moves": 93,
     "result": {
-     "winner": 1,
+     "winner": 0,
      "ruleId": "win",
-     "reason": "the fox slipped behind every goose, so they can never trap it"
+     "reason": "the geese trapped the fox"
     },
-    "keyMoments": 18
+    "keyMoments": 17
    },
    {
     "id": "straight-1008",
@@ -340,13 +340,13 @@
      "Geese: Expert bot",
      "Fox: Expert bot"
     ],
-    "moves": 110,
+    "moves": 93,
     "result": {
-     "winner": 1,
+     "winner": 0,
      "ruleId": "win",
-     "reason": "the fox captured 5 geese, too many for the rest to trap it"
+     "reason": "the geese trapped the fox"
     },
-    "keyMoments": 11
+    "keyMoments": 17
    }
   ]
  }

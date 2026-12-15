@@ -41,7 +41,7 @@ describe("go rules", () => {
     s = applyMove(s, { pt: -1 });
     s = applyMove(s, { pt: -1 });
     expect(gameResult(s)!.winner).toBe(0);
-    expect(scores(s)).toEqual([81, 7]);
+    expect(scores(s)).toEqual([81, 7.5]);
     expect(scores({ ...s, options: TERRITORY })).toEqual([80, 6.5]);
   });
 });

@@ -1,5 +1,6 @@
 import { moveOf, playSeed, runTurns, steer, type BranchPlan } from "../../core/runner";
-import { BOT_LEVELS, mctsSearch, type BotLevel } from "../../bots/mcts";
+import type { BotLevel } from "../../bots/mcts";
+import { alphaBetaSearch, type AlphaBetaLevel } from "../../bots/alphabeta";
 import { mulberry32 } from "../../core/rng";
 import { attachReactions, type MoveText, type ReplayOf } from "../../core/packet";
 import type { GameResult } from "../../core/game";
@@ -48,7 +49,7 @@ export function simulateGame(args: SimulateArgs): FourRowReplay {
         move = moveOf<FourRowMove>(rec);
         packet = { ...rec.packet };
       } else {
-        const search = steer(mctsSearch(fourRowEngine, state, level, rng), pick, (m) => moveNotation(state, m, state));
+        const search = steer(alphaBetaSearch(fourRowEngine, state, level as AlphaBetaLevel, rng, HOOKS), pick, (m) => moveNotation(state, m, state));
         move = search.move;
         packet = buildFactPacket(state, move, search, lastWinPct[state.toMove]);
       }
@@ -87,4 +88,11 @@ export function simulateGame(args: SimulateArgs): FourRowReplay {
   };
 }
 
-export { BOT_LEVELS };
+/** The bots look many moves ahead for both sides with alpha-beta search and judge the positions they reach by the open lines each side still has. */
+export const BOT_LEVELS: Record<string, AlphaBetaLevel> = {
+  beginner: { id: "beginner", name: "Beginner bot", iterations: 0, playoutDepth: 0, depth: 2, noise: 0.05 },
+  club: { id: "club", name: "Club bot", iterations: 0, playoutDepth: 0, depth: 6, noise: 0.005, nodes: 20000 },
+  expert: { id: "expert", name: "Expert bot", iterations: 0, playoutDepth: 0, depth: 16, noise: 0, nodes: 300000 },
+};
+
+export const HOOKS = { order: (s: FourRowState, m: FourRowMove) => -Math.abs(m.col - (s.cols - 1) / 2) - (m.pop ? 1 : 0), key: (s: FourRowState) => s.grid.join("") + s.toMove };

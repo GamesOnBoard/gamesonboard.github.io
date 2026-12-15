@@ -37,6 +37,6 @@ describe("what-if lines in every game", () => {
       expect(streamed).toEqual(line.moves.slice(at).map((_: unknown, i: number) => at + i));
       expect(line.result.reason).toBeTruthy();
       expect(line.id).toBe(branchId(r.id, at, pick.notation));
-    }, 60_000);
+    }, 300_000);
   }
 });

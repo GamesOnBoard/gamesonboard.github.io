@@ -124,6 +124,10 @@ export function mountShell(title: string): void {
         <h2 id="rules-title" class="pane-title">The rules</h2>
         <p id="preset-desc" class="preset-desc"></p>
         <div id="rules-list" class="rules-list"></div>
+        <section class="house" id="bot-note-box">
+          <h3>How the bots play</h3>
+          <p id="bot-note" class="drawer-note"></p>
+        </section>
         <section class="house">
           <h3>House rules</h3>
           <p class="drawer-note">Flip single rules and watch the bots play a new game with them.</p>
@@ -133,7 +137,7 @@ export function mountShell(title: string): void {
             <span id="custom-status" class="drawer-note"></span>
           </div>
         </section>
-        <p class="drawer-note foot-note">Rules are summarized in our own words. Win chances are the bots' own estimates and can be wrong. Every sentence is built from the game engine's facts.</p>
+        <p class="drawer-note foot-note">Rules are summarized in our own words. Every sentence under a move is built from the game engine's facts and the bots' own search; no chatbot writes them.</p>
         ${legal}
       </div>
     </aside>`;

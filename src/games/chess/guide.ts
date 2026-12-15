@@ -48,7 +48,7 @@ export const chessGuide: StrategyGuide = {
         "Passed pawns, with no enemy pawns in front of them or on the next files, must be pushed. Every square closer to promotion makes them harder to stop.",
         "When you are ahead in material, trade pieces, not pawns. Simple positions are easier to win.",
       ],
-      tags: ["Push the pawn", "Promotion", "Improve a piece"],
+      tags: ["Push the pawn", "Promotion", "Quiet move"],
     },
     {
       id: "mate",

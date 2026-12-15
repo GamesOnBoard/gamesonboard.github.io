@@ -223,6 +223,6 @@ export function strategyTags(p: MancalaPacket): StrategyTag[] {
     const top = p.foeCaptures[0];
     tags.push({ id: "risk", label: "Leaves a capture", detail: `${foe} can sow ${top.pit} next and capture ${seedsWord(top.seeds)}.` });
   } else if (!p.captured) tags.push({ id: "safe", label: "Nothing to grab", detail: `${foe} has no capture available after this move.` });
-  if (tags.length === 0) tags.push({ id: "quiet", label: "Build up", detail: "Keeps seeds on your own side, where they still count for you at the end." });
+  if (tags.length === 0) tags.push({ id: "quiet", label: "Build up", detail: "No capture and no extra turn this move." });
   return tags;
 }

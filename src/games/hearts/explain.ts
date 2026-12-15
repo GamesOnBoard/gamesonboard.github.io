@@ -243,7 +243,7 @@ export function explainMove(p: HeartsPacket): MoveText {
   else why.push(`A player with no card of the suit led may play anything${p.ruleIds.includes("first") ? ", except point cards on the very first trick" : ""}.`);
   if (p.trick) why.push("The highest card of the suit led wins the trick, and its winner takes any hearts (1 point each) and the Q♠ (13).");
   if (p.legalMoveCount === 1) why.push(`This was ${who}'s only legal card.`);
-  const smart = smartLines(p, PLAYER_NAMES);
+  const smart = smartLines(p, PLAYER_NAMES, false, false);
   if (p.expected !== null && p.nextExpected && p.nextExpected.points !== p.expected) {
     smart.push(`${who}'s bot expects to take about ${pts(p.expected)} for the rest of this hand with this card, against ${pts(p.nextExpected.points)} with the ${p.nextExpected.card}.`);
   }

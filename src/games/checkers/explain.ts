@@ -294,7 +294,9 @@ export function explainMove(p: FactPacket): MoveText {
   if (p.promotes) whyParts.push("Any man that ends its move on the far row becomes a king.");
 
   let smart: string | null = null;
-  if (p.keyMoment || (p.legalMoveCount > 1 && p.captured.length > 0 && p.candidates.length > 1)) {
+  const slipAlt = p.legalMoveCount > 1 ? p.candidates.find((c) => c.notation !== p.notation) : undefined;
+  const slip = !!slipAlt && slipAlt.winRate >= p.winPct + 2;
+  if (slip || p.keyMoment || (p.legalMoveCount > 1 && p.captured.length > 0 && p.candidates.length > 1)) {
     const parts: string[] = [];
     const alt = p.legalMoveCount > 1 ? p.candidates.find((c) => c.notation !== p.notation) : undefined;
     if (p.keyMoment && p.reaction) {
@@ -306,7 +308,9 @@ export function explainMove(p: FactPacket): MoveText {
       const standing = standingLine(p, PLAYER_NAMES);
       if (standing) parts.push(standing);
     }
-    if (alt) {
+    if (alt && slip) {
+      parts.push(`A slip: the bot's own search preferred ${alt.notation} (${alt.winRate}% to win, against ${p.winPct}% for this move). The weaker bots make mistakes on purpose, the way people do.`);
+    } else if (alt) {
       parts.push(`The bot rated this move at ${p.winPct}% to win, against ${alt.winRate}% for its next choice, ${alt.notation}.`);
     }
     smart = parts.length > 0 ? parts.join(" ") : null;
@@ -431,6 +435,6 @@ export function strategyTags(p: FactPacket): StrategyTag[] {
       detail: `Leaves ${list(p.piecesAtRisk)} open to capture.${p.legalMoveCount > 1 ? " The bot still chose it over the alternatives." : ""}`,
     });
   }
-  if (tags.length === 0) tags.push({ id: "quiet", label: "Build up", detail: "A quiet move that improves the position without leaving anything open to capture." });
+  if (tags.length === 0) tags.push({ id: "quiet", label: "Build up", detail: "No capture, and no piece left where it can be jumped next turn." });
   return tags;
 }

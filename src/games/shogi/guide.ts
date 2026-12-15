@@ -47,7 +47,7 @@ export const shogiGuide: StrategyGuide = {
         "Once promoted, a dragon behind enemy lines can pick off loose pieces and support mating drops.",
         "In the endgame, speed beats material: count how many moves each side needs to mate the other.",
       ],
-      tags: ["Checkmate", "Improve a piece", "Only move", "Threaten mate", "Stop a mate"],
+      tags: ["Checkmate", "Quiet move", "Only move", "Threaten mate", "Stop a mate"],
     },
     {
       id: "rook-styles",

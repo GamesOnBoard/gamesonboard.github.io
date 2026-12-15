@@ -192,7 +192,7 @@ export function strategyTags(p: DominoPacket): StrategyTag[] {
   if (p.heaviest && !p.double) tags.push({ id: "quiet", label: "Shed weight", detail: `The heaviest tile ${who} could play, so fewer pips are left if the hand goes against them.` });
   if (p.ownFits >= 2 && !p.foeStuck) tags.push({ id: "safe", label: "Keep options", detail: `${who} still has ${p.ownFits} tiles that fit the new ends.` });
   if (p.ownFits === 0 && p.tilesLeft[p.player] > 0) tags.push({ id: "risk", label: "No follow-up", detail: `None of ${who}'s remaining tiles fits the new ends.` });
-  if (tags.length === 0) tags.push({ id: "quiet", label: "Build the line", detail: "Plays a tile while keeping numbers the opponent may lack." });
+  if (tags.length === 0) tags.push({ id: "quiet", label: "Build the line", detail: "Plays a tile that fits an open end." });
   return tags;
 }
 

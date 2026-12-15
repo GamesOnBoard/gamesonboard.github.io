@@ -4,7 +4,7 @@ import type { ReversiOptions } from "./options";
 /**
  * Squares are numbered row by row from the top-left (index = row * n + col).
  * Names follow the checkers convention: a1 is bottom-left. Cells: 0 empty,
- * 1 Dark, 2 Light. Dark moves first.
+ * 1 Black, 2 White. Black moves first.
  */
 export interface ReversiState {
   options: ReversiOptions;
@@ -19,7 +19,7 @@ export interface ReversiMove {
   sq: number;
 }
 
-export const PLAYER_NAMES = ["Dark", "Light"] as const;
+export const PLAYER_NAMES = ["Black", "White"] as const;
 const DIRS = [[-1, -1], [-1, 0], [-1, 1], [0, -1], [0, 1], [1, -1], [1, 0], [1, 1]] as const;
 
 export const sizeOf = (o: ReversiOptions) => (o.small ? 6 : 8);
@@ -175,7 +175,14 @@ export function heuristic(s: ReversiState, player: PlayerId): number {
   const filled = s.board.filter((c) => c !== 0).length / s.board.length;
   const discDiff = (count(s, player) - count(s, foe)) / Math.max(1, s.board.length);
   const mob = placements(s, player).length - placements(s, foe).length;
-  const z = 0.9 * cornerDiff + 0.08 * mob + discDiff * 12 * filled * filled;
+  // X-squares next to an empty corner usually hand that corner over.
+  let xDiff = 0;
+  for (let x = 0; x < s.board.length; x++) {
+    if (s.board[x] === 0) continue;
+    const c = xSquareCorner(s.n, x);
+    if (c !== null && s.board[c] === 0) xDiff += s.board[x] === me ? 1 : -1;
+  }
+  const z = 0.9 * cornerDiff - 0.35 * xDiff + 0.08 * mob + discDiff * 12 * filled * filled;
   return 1 / (1 + Math.exp(-z));
 }
 

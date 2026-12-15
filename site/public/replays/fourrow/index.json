@@ -8,7 +8,7 @@
      "Dark: Club bot",
      "Light: Beginner bot"
     ],
-    "moves": 13,
+    "moves": 35,
     "result": {
      "winner": 0,
      "ruleId": "win",
@@ -22,13 +22,13 @@
      "Dark: Club bot",
      "Light: Beginner bot"
     ],
-    "moves": 11,
+    "moves": 27,
     "result": {
      "winner": 0,
      "ruleId": "win",
      "reason": "Dark lined up four"
     },
-    "keyMoments": 3
+    "keyMoments": 2
    },
    {
     "id": "standard-1003",
@@ -36,13 +36,13 @@
      "Dark: Club bot",
      "Light: Club bot"
     ],
-    "moves": 29,
+    "moves": 42,
     "result": {
-     "winner": 0,
-     "ruleId": "win",
-     "reason": "Dark lined up four"
+     "winner": null,
+     "ruleId": "draw",
+     "reason": "the grid is full with no line of four"
     },
-    "keyMoments": 3
+    "keyMoments": 0
    },
    {
     "id": "standard-1004",
@@ -50,13 +50,13 @@
      "Dark: Club bot",
      "Light: Club bot"
     ],
-    "moves": 34,
+    "moves": 22,
     "result": {
      "winner": 1,
      "ruleId": "win",
      "reason": "Light lined up four"
     },
-    "keyMoments": 3
+    "keyMoments": 2
    },
    {
     "id": "standard-1005",
@@ -64,13 +64,13 @@
      "Dark: Expert bot",
      "Light: Club bot"
     ],
-    "moves": 34,
+    "moves": 35,
     "result": {
-     "winner": 1,
+     "winner": 0,
      "ruleId": "win",
-     "reason": "Light lined up four"
+     "reason": "Dark lined up four"
     },
-    "keyMoments": 3
+    "keyMoments": 2
    },
    {
     "id": "standard-1006",
@@ -78,13 +78,13 @@
      "Dark: Expert bot",
      "Light: Club bot"
     ],
-    "moves": 17,
+    "moves": 35,
     "result": {
      "winner": 0,
      "ruleId": "win",
      "reason": "Dark lined up four"
     },
-    "keyMoments": 1
+    "keyMoments": 2
    },
    {
     "id": "standard-1007",
@@ -92,13 +92,13 @@
      "Dark: Expert bot",
      "Light: Expert bot"
     ],
-    "moves": 26,
+    "moves": 39,
     "result": {
-     "winner": 1,
+     "winner": 0,
      "ruleId": "win",
-     "reason": "Light lined up four"
+     "reason": "Dark lined up four"
     },
-    "keyMoments": 4
+    "keyMoments": 3
    },
    {
     "id": "standard-1008",
@@ -106,7 +106,7 @@
      "Dark: Expert bot",
      "Light: Expert bot"
     ],
-    "moves": 35,
+    "moves": 39,
     "result": {
      "winner": 0,
      "ruleId": "win",
@@ -125,35 +125,7 @@
      "Dark: Club bot",
      "Light: Beginner bot"
     ],
-    "moves": 31,
-    "result": {
-     "winner": 0,
-     "ruleId": "win",
-     "reason": "Dark lined up four"
-    },
-    "keyMoments": 8
-   },
-   {
-    "id": "large-1002",
-    "players": [
-     "Dark: Club bot",
-     "Light: Beginner bot"
-    ],
-    "moves": 7,
-    "result": {
-     "winner": 0,
-     "ruleId": "win",
-     "reason": "Dark lined up four"
-    },
-    "keyMoments": 2
-   },
-   {
-    "id": "large-1003",
-    "players": [
-     "Dark: Club bot",
-     "Light: Club bot"
-    ],
-    "moves": 27,
+    "moves": 51,
     "result": {
      "winner": 0,
      "ruleId": "win",
@@ -162,18 +134,46 @@
     "keyMoments": 4
    },
    {
+    "id": "large-1002",
+    "players": [
+     "Dark: Club bot",
+     "Light: Beginner bot"
+    ],
+    "moves": 43,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Dark lined up four"
+    },
+    "keyMoments": 1
+   },
+   {
+    "id": "large-1003",
+    "players": [
+     "Dark: Club bot",
+     "Light: Club bot"
+    ],
+    "moves": 25,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Dark lined up four"
+    },
+    "keyMoments": 9
+   },
+   {
     "id": "large-1004",
     "players": [
      "Dark: Club bot",
      "Light: Club bot"
     ],
-    "moves": 30,
+    "moves": 55,
     "result": {
-     "winner": 1,
+     "winner": 0,
      "ruleId": "win",
-     "reason": "Light lined up four"
+     "reason": "Dark lined up four"
     },
-    "keyMoments": 5
+    "keyMoments": 3
    },
    {
     "id": "large-1005",
@@ -181,13 +181,13 @@
      "Dark: Expert bot",
      "Light: Club bot"
     ],
-    "moves": 59,
+    "moves": 55,
     "result": {
      "winner": 0,
      "ruleId": "win",
      "reason": "Dark lined up four"
     },
-    "keyMoments": 8
+    "keyMoments": 9
    },
    {
     "id": "large-1006",
@@ -195,13 +195,13 @@
      "Dark: Expert bot",
      "Light: Club bot"
     ],
-    "moves": 52,
+    "moves": 45,
     "result": {
-     "winner": 1,
+     "winner": 0,
      "ruleId": "win",
-     "reason": "Light lined up four"
+     "reason": "Dark lined up four"
     },
-    "keyMoments": 3
+    "keyMoments": 7
    },
    {
     "id": "large-1007",
@@ -209,13 +209,13 @@
      "Dark: Expert bot",
      "Light: Expert bot"
     ],
-    "moves": 51,
+    "moves": 57,
     "result": {
      "winner": 0,
      "ruleId": "win",
      "reason": "Dark lined up four"
     },
-    "keyMoments": 2
+    "keyMoments": 13
    },
    {
     "id": "large-1008",
@@ -223,13 +223,13 @@
      "Dark: Expert bot",
      "Light: Expert bot"
     ],
-    "moves": 63,
+    "moves": 57,
     "result": {
-     "winner": null,
-     "ruleId": "draw",
-     "reason": "the grid is full with no line of four"
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Dark lined up four"
     },
-    "keyMoments": 0
+    "keyMoments": 13
    }
   ]
  },
@@ -242,13 +242,13 @@
      "Dark: Club bot",
      "Light: Beginner bot"
     ],
-    "moves": 13,
+    "moves": 19,
     "result": {
      "winner": 0,
      "ruleId": "win",
      "reason": "Dark lined up four"
     },
-    "keyMoments": 4
+    "keyMoments": 2
    },
    {
     "id": "pop-1002",
@@ -256,13 +256,13 @@
      "Dark: Club bot",
      "Light: Beginner bot"
     ],
-    "moves": 15,
+    "moves": 19,
     "result": {
      "winner": 0,
      "ruleId": "win",
      "reason": "Dark lined up four"
     },
-    "keyMoments": 4
+    "keyMoments": 2
    },
    {
     "id": "pop-1003",
@@ -270,11 +270,11 @@
      "Dark: Club bot",
      "Light: Club bot"
     ],
-    "moves": 24,
+    "moves": 17,
     "result": {
      "winner": 1,
      "ruleId": "win",
-     "reason": "Light lined up four"
+     "reason": "Dark's pull completed Light's line of four"
     },
     "keyMoments": 3
    },
@@ -284,13 +284,13 @@
      "Dark: Club bot",
      "Light: Club bot"
     ],
-    "moves": 7,
+    "moves": 18,
     "result": {
-     "winner": 0,
+     "winner": 1,
      "ruleId": "win",
-     "reason": "Dark lined up four"
+     "reason": "Light lined up four"
     },
-    "keyMoments": 2
+    "keyMoments": 3
    },
    {
     "id": "pop-1005",
@@ -298,21 +298,7 @@
      "Dark: Expert bot",
      "Light: Club bot"
     ],
-    "moves": 25,
-    "result": {
-     "winner": 0,
-     "ruleId": "win",
-     "reason": "Dark lined up four"
-    },
-    "keyMoments": 7
-   },
-   {
-    "id": "pop-1006",
-    "players": [
-     "Dark: Expert bot",
-     "Light: Club bot"
-    ],
-    "moves": 17,
+    "moves": 19,
     "result": {
      "winner": 0,
      "ruleId": "win",
@@ -321,18 +307,32 @@
     "keyMoments": 4
    },
    {
+    "id": "pop-1006",
+    "players": [
+     "Dark: Expert bot",
+     "Light: Club bot"
+    ],
+    "moves": 14,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Light's pull completed Dark's line of four"
+    },
+    "keyMoments": 2
+   },
+   {
     "id": "pop-1007",
     "players": [
      "Dark: Expert bot",
      "Light: Expert bot"
     ],
-    "moves": 18,
+    "moves": 19,
     "result": {
-     "winner": 1,
+     "winner": 0,
      "ruleId": "win",
-     "reason": "Light lined up four"
+     "reason": "Dark lined up four"
     },
-    "keyMoments": 1
+    "keyMoments": 2
    },
    {
     "id": "pop-1008",
@@ -340,13 +340,13 @@
      "Dark: Expert bot",
      "Light: Expert bot"
     ],
-    "moves": 16,
+    "moves": 19,
     "result": {
-     "winner": 1,
+     "winner": 0,
      "ruleId": "win",
-     "reason": "Light lined up four"
+     "reason": "Dark lined up four"
     },
-    "keyMoments": 1
+    "keyMoments": 2
    }
   ]
  }
