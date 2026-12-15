@@ -13,7 +13,7 @@ import {
 import { CASUAL, ENGLISH, INTERNATIONAL } from "../src/games/checkers/options";
 import { BOT_LEVELS, mctsSearch } from "../src/bots/mcts";
 import { mulberry32 } from "../src/core/rng";
-import { simulateGame } from "../src/games/checkers/simulate";
+import { BOT_LEVELS as AB_LEVELS, simulateGame } from "../src/games/checkers/simulate";
 import { checkersRules } from "../src/games/checkers/rules-text";
 
 const notations = (s: ReturnType<typeof initialState>) =>
@@ -162,8 +162,8 @@ describe("simulation and explanations", () => {
     const replay = simulateGame({
       presetId: "english",
       options: ENGLISH,
-      dark: BOT_LEVELS.beginner,
-      light: BOT_LEVELS.beginner,
+      dark: AB_LEVELS.beginner,
+      light: AB_LEVELS.beginner,
       seed: 42,
     });
     expect(replay.result).toBeTruthy();
@@ -186,8 +186,8 @@ describe("fact-check guardrail", () => {
     const replay = simulateGame({
       presetId: "english",
       options: ENGLISH,
-      dark: BOT_LEVELS.beginner,
-      light: BOT_LEVELS.beginner,
+      dark: AB_LEVELS.beginner,
+      light: AB_LEVELS.beginner,
       seed: 7,
     });
     const p = replay.moves[0].packet;

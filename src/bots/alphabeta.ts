@@ -55,6 +55,8 @@ export function alphaBetaSearch<S, M>(
   rng: Rng = mulberry32(1),
   hooksOrOrder?: SearchHooks<S, M> | ((s: S, m: M) => number),
 ): SearchResult<M> {
+  // An MCTS level passed here by mistake has no depth, and the search would never stop.
+  if (!Number.isInteger(level.depth) || level.depth < 1) throw new Error(`alpha-beta level "${level.id}" needs a whole-number depth of 1 or more`);
   const hooks: SearchHooks<S, M> = typeof hooksOrOrder === "function" ? { order: hooksOrOrder } : (hooksOrOrder ?? {});
   const moves = engine.legalMoves(root);
   if (moves.length === 0) throw new Error("No legal moves to search");
