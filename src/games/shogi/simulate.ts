@@ -12,7 +12,7 @@ import type { ShogiOptions } from "./options";
 export const SHOGI_LEVELS: Record<string, AlphaBetaLevel> = {
   beginner: { id: "beginner", name: "Beginner bot", iterations: 0, playoutDepth: 0, depth: 1, noise: 0.08, quiesce: 2 },
   club: { id: "club", name: "Club bot", iterations: 0, playoutDepth: 0, depth: 3, noise: 0.01, nodes: 30000, quiesce: 6 },
-  expert: { id: "expert", name: "Expert bot", iterations: 0, playoutDepth: 0, depth: 8, noise: 0, nodes: 200000, quiesce: 8 },
+  expert: { id: "expert", name: "Expert bot", iterations: 0, playoutDepth: 0, depth: 8, noise: 0, nodes: 80000, quiesce: 8 },
 };
 
 export interface ShogiReplayMove extends ShogiMove {

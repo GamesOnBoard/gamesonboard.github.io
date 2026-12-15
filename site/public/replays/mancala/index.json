@@ -8,11 +8,11 @@
      "Dark: Club bot",
      "Light: Beginner bot"
     ],
-    "moves": 32,
+    "moves": 28,
     "result": {
      "winner": 0,
      "ruleId": "end",
-     "reason": "Light's pits are empty, so Dark collects what is left: Dark has 33 seeds to 15"
+     "reason": "Dark's pits are empty, so Light collects what is left: Dark has 37 seeds to 11"
     },
     "keyMoments": 3
    },
@@ -22,13 +22,13 @@
      "Dark: Club bot",
      "Light: Beginner bot"
     ],
-    "moves": 19,
+    "moves": 31,
     "result": {
      "winner": 0,
      "ruleId": "end",
-     "reason": "Light's pits are empty, so Dark collects what is left: Dark has 26 seeds to 22"
+     "reason": "Dark's pits are empty, so Light collects what is left: Dark has 26 seeds to 22"
     },
-    "keyMoments": 1
+    "keyMoments": 2
    },
    {
     "id": "kalah-1003",
@@ -36,13 +36,13 @@
      "Dark: Club bot",
      "Light: Club bot"
     ],
-    "moves": 34,
+    "moves": 51,
     "result": {
-     "winner": 0,
+     "winner": 1,
      "ruleId": "end",
-     "reason": "Light's pits are empty, so Dark collects what is left: Dark has 31 seeds to 17"
+     "reason": "Dark's pits are empty, so Light collects what is left: Light has 30 seeds to 18"
     },
-    "keyMoments": 1
+    "keyMoments": 0
    },
    {
     "id": "kalah-1004",
@@ -50,13 +50,13 @@
      "Dark: Club bot",
      "Light: Club bot"
     ],
-    "moves": 41,
+    "moves": 51,
     "result": {
-     "winner": 0,
+     "winner": 1,
      "ruleId": "end",
-     "reason": "Dark's pits are empty, so Light collects what is left: Dark has 26 seeds to 22"
+     "reason": "Light's pits are empty, so Dark collects what is left: Light has 25 seeds to 23"
     },
-    "keyMoments": 2
+    "keyMoments": 3
    },
    {
     "id": "kalah-1005",
@@ -66,11 +66,11 @@
     ],
     "moves": 28,
     "result": {
-     "winner": 1,
+     "winner": 0,
      "ruleId": "end",
-     "reason": "Dark's pits are empty, so Light collects what is left: Light has 25 seeds to 23"
+     "reason": "Light's pits are empty, so Dark collects what is left: Dark has 26 seeds to 22"
     },
-    "keyMoments": 5
+    "keyMoments": 3
    },
    {
     "id": "kalah-1006",
@@ -78,13 +78,13 @@
      "Dark: Expert bot",
      "Light: Club bot"
     ],
-    "moves": 43,
+    "moves": 27,
     "result": {
      "winner": 0,
      "ruleId": "end",
-     "reason": "Light's pits are empty, so Dark collects what is left: Dark has 30 seeds to 18"
+     "reason": "Light's pits are empty, so Dark collects what is left: Dark has 25 seeds to 23"
     },
-    "keyMoments": 1
+    "keyMoments": 3
    },
    {
     "id": "kalah-1007",
@@ -92,13 +92,13 @@
      "Dark: Expert bot",
      "Light: Expert bot"
     ],
-    "moves": 35,
+    "moves": 27,
     "result": {
-     "winner": 1,
+     "winner": 0,
      "ruleId": "end",
-     "reason": "Dark's pits are empty, so Light collects what is left: Light has 29 seeds to 19"
+     "reason": "Light's pits are empty, so Dark collects what is left: Dark has 37 seeds to 11"
     },
-    "keyMoments": 2
+    "keyMoments": 1
    },
    {
     "id": "kalah-1008",
@@ -106,13 +106,13 @@
      "Dark: Expert bot",
      "Light: Expert bot"
     ],
-    "moves": 49,
+    "moves": 27,
     "result": {
      "winner": 0,
      "ruleId": "end",
-     "reason": "Light's pits are empty, so Dark collects what is left: Dark has 28 seeds to 20"
+     "reason": "Light's pits are empty, so Dark collects what is left: Dark has 37 seeds to 11"
     },
-    "keyMoments": 0
+    "keyMoments": 1
    }
   ]
  },
@@ -125,13 +125,13 @@
      "Dark: Club bot",
      "Light: Beginner bot"
     ],
-    "moves": 149,
+    "moves": 47,
     "result": {
      "winner": 0,
      "ruleId": "end",
-     "reason": "Dark has captured 26 seeds, more than half"
+     "reason": "Dark has captured 29 seeds, more than half"
     },
-    "keyMoments": 5
+    "keyMoments": 1
    },
    {
     "id": "oware-1002",
@@ -139,13 +139,13 @@
      "Dark: Club bot",
      "Light: Beginner bot"
     ],
-    "moves": 139,
+    "moves": 59,
     "result": {
      "winner": 0,
      "ruleId": "end",
-     "reason": "Dark has captured 25 seeds, more than half"
+     "reason": "Dark has captured 27 seeds, more than half"
     },
-    "keyMoments": 5
+    "keyMoments": 1
    },
    {
     "id": "oware-1003",
@@ -153,13 +153,13 @@
      "Dark: Club bot",
      "Light: Club bot"
     ],
-    "moves": 90,
+    "moves": 33,
     "result": {
-     "winner": 1,
+     "winner": 0,
      "ruleId": "end",
-     "reason": "Light has captured 26 seeds, more than half"
+     "reason": "Dark has captured 25 seeds, more than half"
     },
-    "keyMoments": 2
+    "keyMoments": 0
    },
    {
     "id": "oware-1004",
@@ -167,13 +167,13 @@
      "Dark: Club bot",
      "Light: Club bot"
     ],
-    "moves": 141,
+    "moves": 55,
     "result": {
-     "winner": null,
+     "winner": 0,
      "ruleId": "end",
-     "reason": "Light cannot give Dark any seeds, so each side keeps its own, and it is level at 24 seeds each"
+     "reason": "Dark has captured 25 seeds, more than half"
     },
-    "keyMoments": 1
+    "keyMoments": 2
    },
    {
     "id": "oware-1005",
@@ -181,13 +181,13 @@
      "Dark: Expert bot",
      "Light: Club bot"
     ],
-    "moves": 123,
+    "moves": 53,
     "result": {
      "winner": 0,
      "ruleId": "end",
-     "reason": "Dark has captured 26 seeds, more than half"
+     "reason": "Dark has captured 25 seeds, more than half"
     },
-    "keyMoments": 1
+    "keyMoments": 3
    },
    {
     "id": "oware-1006",
@@ -195,11 +195,11 @@
      "Dark: Expert bot",
      "Light: Club bot"
     ],
-    "moves": 87,
+    "moves": 49,
     "result": {
      "winner": 0,
      "ruleId": "end",
-     "reason": "Dark has captured 26 seeds, more than half"
+     "reason": "Dark has captured 25 seeds, more than half"
     },
     "keyMoments": 0
    },
@@ -209,11 +209,11 @@
      "Dark: Expert bot",
      "Light: Expert bot"
     ],
-    "moves": 79,
+    "moves": 300,
     "result": {
-     "winner": 0,
+     "winner": null,
      "ruleId": "end",
-     "reason": "Dark has captured 26 seeds, more than half"
+     "reason": "the game hit the length limit and each side keeps its own seeds, and it is level at 24 seeds each"
     },
     "keyMoments": 0
    },
@@ -223,11 +223,11 @@
      "Dark: Expert bot",
      "Light: Expert bot"
     ],
-    "moves": 148,
+    "moves": 300,
     "result": {
-     "winner": 1,
+     "winner": null,
      "ruleId": "end",
-     "reason": "Light has captured 26 seeds, more than half"
+     "reason": "the game hit the length limit and each side keeps its own seeds, and it is level at 24 seeds each"
     },
     "keyMoments": 0
    }
@@ -242,13 +242,13 @@
      "Dark: Club bot",
      "Light: Beginner bot"
     ],
-    "moves": 26,
+    "moves": 17,
     "result": {
      "winner": 0,
      "ruleId": "end",
-     "reason": "Light's pits are empty, so Dark collects what is left: Dark has 26 seeds to 10"
+     "reason": "Light's pits are empty, so Dark collects what is left: Dark has 20 seeds to 16"
     },
-    "keyMoments": 0
+    "keyMoments": 2
    },
    {
     "id": "quick-1002",
@@ -260,9 +260,9 @@
     "result": {
      "winner": 0,
      "ruleId": "end",
-     "reason": "Light's pits are empty, so Dark collects what is left: Dark has 26 seeds to 10"
+     "reason": "Light's pits are empty, so Dark collects what is left: Dark has 31 seeds to 5"
     },
-    "keyMoments": 5
+    "keyMoments": 2
    },
    {
     "id": "quick-1003",
@@ -270,13 +270,13 @@
      "Dark: Club bot",
      "Light: Club bot"
     ],
-    "moves": 21,
+    "moves": 17,
     "result": {
      "winner": 1,
      "ruleId": "end",
-     "reason": "Dark's pits are empty, so Light collects what is left: Light has 20 seeds to 16"
+     "reason": "Dark's pits are empty, so Light collects what is left: Light has 24 seeds to 12"
     },
-    "keyMoments": 4
+    "keyMoments": 2
    },
    {
     "id": "quick-1004",
@@ -284,11 +284,11 @@
      "Dark: Club bot",
      "Light: Club bot"
     ],
-    "moves": 22,
+    "moves": 17,
     "result": {
-     "winner": null,
+     "winner": 1,
      "ruleId": "end",
-     "reason": "Dark's pits are empty, so Light collects what is left, and it is level at 18 seeds each"
+     "reason": "Dark's pits are empty, so Light collects what is left: Light has 24 seeds to 12"
     },
     "keyMoments": 2
    },
@@ -298,11 +298,11 @@
      "Dark: Expert bot",
      "Light: Club bot"
     ],
-    "moves": 29,
+    "moves": 39,
     "result": {
      "winner": 1,
      "ruleId": "end",
-     "reason": "Dark's pits are empty, so Light collects what is left: Light has 22 seeds to 14"
+     "reason": "Dark's pits are empty, so Light collects what is left: Light has 21 seeds to 15"
     },
     "keyMoments": 3
    },
@@ -312,11 +312,11 @@
      "Dark: Expert bot",
      "Light: Club bot"
     ],
-    "moves": 33,
+    "moves": 29,
     "result": {
      "winner": 0,
      "ruleId": "end",
-     "reason": "Dark's pits are empty, so Light collects what is left: Dark has 19 seeds to 17"
+     "reason": "Dark's pits are empty, so Light collects what is left: Dark has 22 seeds to 14"
     },
     "keyMoments": 1
    },
@@ -326,11 +326,11 @@
      "Dark: Expert bot",
      "Light: Expert bot"
     ],
-    "moves": 31,
+    "moves": 40,
     "result": {
      "winner": 0,
      "ruleId": "end",
-     "reason": "Light's pits are empty, so Dark collects what is left: Dark has 26 seeds to 10"
+     "reason": "Dark's pits are empty, so Light collects what is left: Dark has 21 seeds to 15"
     },
     "keyMoments": 0
    },
@@ -340,13 +340,13 @@
      "Dark: Expert bot",
      "Light: Expert bot"
     ],
-    "moves": 23,
+    "moves": 40,
     "result": {
-     "winner": 1,
+     "winner": 0,
      "ruleId": "end",
-     "reason": "Dark's pits are empty, so Light collects what is left: Light has 20 seeds to 16"
+     "reason": "Dark's pits are empty, so Light collects what is left: Dark has 21 seeds to 15"
     },
-    "keyMoments": 3
+    "keyMoments": 0
    }
   ]
  }

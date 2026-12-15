@@ -11,7 +11,7 @@ const replays: Replay[] = ["english", "international", "casual"].flatMap(
 );
 const moves = replays.flatMap((r) => r.moves);
 const factsOf = (m: Replay["moves"][number]) => checkersAi.facts(m.packet, m.text, strategyTags(m.packet), PLAYER_NAMES);
-const keyMove = moves.find((m) => m.packet.keyMoment && m.packet.captured.length === 2)!;
+const keyMove = moves.find((m) => m.packet.keyMoment && m.packet.captured.length === 2 && m.packet.candidates.length > 1)!;
 const quietMove = moves.find((m) => m.packet.captured.length === 0 && !m.packet.promotes && m.packet.pieceKind === "man" && m.packet.threats.length === 0 && m.packet.piecesAtRisk.length === 0 && m.packet.legalMoveCount > 1)!;
 
 describe("checkers AI facts", () => {
@@ -71,7 +71,8 @@ describe("quiet moves", () => {
 
 // Lines Qwen3 1.7B really wrote for English games 1 and 2 (run on a MacBook Air, 2026-12-09).
 describe("real model lines", () => {
-  const english = replays.filter((r) => r.presetId === "english");
+  // Frozen copy of the two games the real model was run on (2026-12-09); the live replays have since been re-recorded.
+  const english = (JSON.parse(readFileSync("tests/fixtures/checkers-ai-games.json", "utf8")) as { replays: Replay[] }).replays;
   const at = (g: number, m: number) => english[g - 1].moves[m - 1];
   const check = (g: number, m: number, text: string) => checkersAi.check(text, at(g, m).packet as FactPacket, factsOf(at(g, m))).join("; ");
 

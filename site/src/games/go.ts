@@ -17,6 +17,7 @@ export const go: GameAdapter<GoOptions, GoState, GoReplay> = {
   switchOn: (o, key) => Boolean(o[key]),
   withSwitch: (o, key, on) => ({ ...o, [key]: on }),
   rules: goRules,
+  meterLabel: "KataGo's estimate",
   recordedOnly:
     "Every game here was played by KataGo, a strong open-source Go program, and recorded ahead of time. It is far too big to run in a web page, so this page has no house-rule games or what-if lines: a browser bot would play much worse than the games you see.",
   initial: (_r, o) => initialState(o),

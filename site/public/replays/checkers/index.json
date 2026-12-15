@@ -8,35 +8,7 @@
      "Dark: Club bot",
      "Light: Beginner bot"
     ],
-    "moves": 69,
-    "result": {
-     "winner": 0,
-     "ruleId": "win.no-moves",
-     "reason": "Light has no pieces left"
-    },
-    "keyMoments": 1
-   },
-   {
-    "id": "english-1002",
-    "players": [
-     "Dark: Club bot",
-     "Light: Beginner bot"
-    ],
-    "moves": 77,
-    "result": {
-     "winner": 0,
-     "ruleId": "win.no-moves",
-     "reason": "Light has no pieces left"
-    },
-    "keyMoments": 4
-   },
-   {
-    "id": "english-1003",
-    "players": [
-     "Dark: Club bot",
-     "Light: Club bot"
-    ],
-    "moves": 59,
+    "moves": 63,
     "result": {
      "winner": 0,
      "ruleId": "win.no-moves",
@@ -45,12 +17,40 @@
     "keyMoments": 2
    },
    {
+    "id": "english-1002",
+    "players": [
+     "Dark: Club bot",
+     "Light: Beginner bot"
+    ],
+    "moves": 51,
+    "result": {
+     "winner": 0,
+     "ruleId": "win.no-moves",
+     "reason": "Light has no pieces left"
+    },
+    "keyMoments": 1
+   },
+   {
+    "id": "english-1003",
+    "players": [
+     "Dark: Club bot",
+     "Light: Club bot"
+    ],
+    "moves": 205,
+    "result": {
+     "winner": null,
+     "ruleId": "draw.quiet-moves",
+     "reason": "40 moves each with no capture and no man moved"
+    },
+    "keyMoments": 1
+   },
+   {
     "id": "english-1004",
     "players": [
      "Dark: Club bot",
      "Light: Club bot"
     ],
-    "moves": 60,
+    "moves": 248,
     "result": {
      "winner": 1,
      "ruleId": "win.no-moves",
@@ -64,13 +64,13 @@
      "Dark: Expert bot",
      "Light: Club bot"
     ],
-    "moves": 65,
+    "moves": 103,
     "result": {
      "winner": 0,
      "ruleId": "win.no-moves",
      "reason": "Light has no pieces left"
     },
-    "keyMoments": 1
+    "keyMoments": 2
    },
    {
     "id": "english-1006",
@@ -78,7 +78,7 @@
      "Dark: Expert bot",
      "Light: Club bot"
     ],
-    "moves": 119,
+    "moves": 97,
     "result": {
      "winner": 0,
      "ruleId": "win.no-moves",
@@ -92,13 +92,13 @@
      "Dark: Expert bot",
      "Light: Expert bot"
     ],
-    "moves": 243,
+    "moves": 390,
     "result": {
-     "winner": 0,
+     "winner": 1,
      "ruleId": "win.no-moves",
-     "reason": "Light has no pieces left"
+     "reason": "Dark has no pieces left"
     },
-    "keyMoments": 0
+    "keyMoments": 2
    },
    {
     "id": "english-1008",
@@ -106,13 +106,13 @@
      "Dark: Expert bot",
      "Light: Expert bot"
     ],
-    "moves": 110,
+    "moves": 390,
     "result": {
      "winner": 1,
      "ruleId": "win.no-moves",
      "reason": "Dark has no pieces left"
     },
-    "keyMoments": 0
+    "keyMoments": 2
    }
   ]
  },
@@ -125,13 +125,13 @@
      "Dark: Club bot",
      "Light: Beginner bot"
     ],
-    "moves": 100,
+    "moves": 181,
     "result": {
-     "winner": 0,
-     "ruleId": "win.no-moves",
-     "reason": "Light has no pieces left"
+     "winner": null,
+     "ruleId": "draw.quiet-moves",
+     "reason": "25 moves each with no capture and no man moved"
     },
-    "keyMoments": 9
+    "keyMoments": 11
    },
    {
     "id": "international-1002",
@@ -139,13 +139,13 @@
      "Dark: Club bot",
      "Light: Beginner bot"
     ],
-    "moves": 84,
+    "moves": 196,
     "result": {
      "winner": 0,
      "ruleId": "win.no-moves",
      "reason": "Light has no pieces left"
     },
-    "keyMoments": 3
+    "keyMoments": 8
    },
    {
     "id": "international-1003",
@@ -153,13 +153,13 @@
      "Dark: Club bot",
      "Light: Club bot"
     ],
-    "moves": 106,
+    "moves": 180,
     "result": {
-     "winner": 0,
-     "ruleId": "win.no-moves",
-     "reason": "Light has no pieces left"
+     "winner": null,
+     "ruleId": "draw.quiet-moves",
+     "reason": "25 moves each with no capture and no man moved"
     },
-    "keyMoments": 4
+    "keyMoments": 10
    },
    {
     "id": "international-1004",
@@ -167,13 +167,13 @@
      "Dark: Club bot",
      "Light: Club bot"
     ],
-    "moves": 107,
+    "moves": 104,
     "result": {
-     "winner": 1,
+     "winner": 0,
      "ruleId": "win.no-moves",
-     "reason": "Dark has no pieces left"
+     "reason": "Light has no pieces left"
     },
-    "keyMoments": 1
+    "keyMoments": 6
    },
    {
     "id": "international-1005",
@@ -181,13 +181,13 @@
      "Dark: Expert bot",
      "Light: Club bot"
     ],
-    "moves": 112,
+    "moves": 144,
     "result": {
      "winner": 0,
      "ruleId": "win.no-moves",
      "reason": "Light has no pieces left"
     },
-    "keyMoments": 3
+    "keyMoments": 11
    },
    {
     "id": "international-1006",
@@ -195,13 +195,13 @@
      "Dark: Expert bot",
      "Light: Club bot"
     ],
-    "moves": 106,
+    "moves": 108,
     "result": {
      "winner": 0,
      "ruleId": "win.no-moves",
-     "reason": "Light is blocked and cannot move"
+     "reason": "Light has no pieces left"
     },
-    "keyMoments": 4
+    "keyMoments": 2
    },
    {
     "id": "international-1007",
@@ -209,13 +209,13 @@
      "Dark: Expert bot",
      "Light: Expert bot"
     ],
-    "moves": 128,
+    "moves": 127,
     "result": {
-     "winner": 0,
+     "winner": 1,
      "ruleId": "win.no-moves",
-     "reason": "Light has no pieces left"
+     "reason": "Dark has no pieces left"
     },
-    "keyMoments": 0
+    "keyMoments": 4
    },
    {
     "id": "international-1008",
@@ -223,13 +223,13 @@
      "Dark: Expert bot",
      "Light: Expert bot"
     ],
-    "moves": 132,
+    "moves": 127,
     "result": {
-     "winner": 0,
+     "winner": 1,
      "ruleId": "win.no-moves",
-     "reason": "Light has no pieces left"
+     "reason": "Dark has no pieces left"
     },
-    "keyMoments": 1
+    "keyMoments": 4
    }
   ]
  },
@@ -242,13 +242,13 @@
      "Dark: Club bot",
      "Light: Beginner bot"
     ],
-    "moves": 89,
+    "moves": 131,
     "result": {
      "winner": 0,
      "ruleId": "win.no-moves",
      "reason": "Light has no pieces left"
     },
-    "keyMoments": 7
+    "keyMoments": 4
    },
    {
     "id": "casual-1002",
@@ -256,13 +256,13 @@
      "Dark: Club bot",
      "Light: Beginner bot"
     ],
-    "moves": 45,
+    "moves": 119,
     "result": {
      "winner": 0,
      "ruleId": "win.no-moves",
      "reason": "Light has no pieces left"
     },
-    "keyMoments": 5
+    "keyMoments": 1
    },
    {
     "id": "casual-1003",
@@ -270,13 +270,13 @@
      "Dark: Club bot",
      "Light: Club bot"
     ],
-    "moves": 113,
+    "moves": 41,
     "result": {
      "winner": 0,
      "ruleId": "win.no-moves",
      "reason": "Light is blocked and cannot move"
     },
-    "keyMoments": 3
+    "keyMoments": 2
    },
    {
     "id": "casual-1004",
@@ -284,13 +284,13 @@
      "Dark: Club bot",
      "Light: Club bot"
     ],
-    "moves": 164,
+    "moves": 177,
     "result": {
-     "winner": 1,
+     "winner": 0,
      "ruleId": "win.no-moves",
-     "reason": "Dark has no pieces left"
+     "reason": "Light has no pieces left"
     },
-    "keyMoments": 0
+    "keyMoments": 2
    },
    {
     "id": "casual-1005",
@@ -298,13 +298,13 @@
      "Dark: Expert bot",
      "Light: Club bot"
     ],
-    "moves": 37,
+    "moves": 155,
     "result": {
      "winner": 0,
      "ruleId": "win.no-moves",
      "reason": "Light has no pieces left"
     },
-    "keyMoments": 0
+    "keyMoments": 4
    },
    {
     "id": "casual-1006",
@@ -312,7 +312,7 @@
      "Dark: Expert bot",
      "Light: Club bot"
     ],
-    "moves": 97,
+    "moves": 131,
     "result": {
      "winner": 0,
      "ruleId": "win.no-moves",
@@ -326,13 +326,13 @@
      "Dark: Expert bot",
      "Light: Expert bot"
     ],
-    "moves": 400,
+    "moves": 208,
     "result": {
      "winner": null,
-     "ruleId": "limit",
-     "reason": "the game reached 200 moves each, our length limit"
+     "ruleId": "draw.quiet-moves",
+     "reason": "40 moves each with no capture and no man moved"
     },
-    "keyMoments": 0
+    "keyMoments": 4
    },
    {
     "id": "casual-1008",
@@ -340,13 +340,13 @@
      "Dark: Expert bot",
      "Light: Expert bot"
     ],
-    "moves": 225,
+    "moves": 208,
     "result": {
-     "winner": 0,
-     "ruleId": "win.no-moves",
-     "reason": "Light has no pieces left"
+     "winner": null,
+     "ruleId": "draw.quiet-moves",
+     "reason": "40 moves each with no capture and no man moved"
     },
-    "keyMoments": 0
+    "keyMoments": 4
    }
   ]
  }

@@ -556,7 +556,7 @@ function renderBubble(animate: boolean) {
   if (!r || view.step === 0) {
     const start = game.startText(r, r?.options ?? view.options);
     $("bubble-who").textContent = r ? `${r.players[mover].bot.name} · ${PLAYER_NAMES[mover]}` : "";
-    const picks = r?.moves.some((m) => m.packet.legalMoveCount > 1 && m.packet.candidates.length > 1);
+    const picks = !game.recordedOnly && r?.moves.some((m) => m.packet.legalMoveCount > 1 && m.packet.candidates.length > 1);
     const tip = picks ? " At a key moment, pick a different move from the list and the bots play it out, so you can see where it leads." : "";
     $("what").textContent = r ? start.what + tip : "No game loaded. Open House rules to start one.";
     $("why").textContent = start.why;
@@ -868,11 +868,9 @@ $("bot-note-box").hidden = !BOT_NOTES[game.id];
 if (game.recordedOnly) {
   // The in-browser bot cannot match the recorded engine: say so instead of offering weaker games.
   const house = $("switches").closest(".house") as HTMLElement;
-  house.innerHTML = "";
-  const note = document.createElement("p");
-  note.className = "drawer-note";
-  note.textContent = game.recordedOnly;
-  house.appendChild(note);
+  $("switches").hidden = true;
+  ($("custom-run").parentElement as HTMLElement).hidden = true;
+  (house.querySelector(".drawer-note") as HTMLElement).textContent = game.recordedOnly;
 }
 
 // ---------- strategy guide ----------
@@ -1086,7 +1084,7 @@ function fitBoard() {
     const h = Math.max(200, table.clientHeight - other);
     const pad = parseFloat(getComputedStyle(mainEl).paddingLeft) + parseFloat(getComputedStyle(mainEl).paddingRight);
     const room = mainEl.clientWidth - pad - side.offsetWidth - colGap;
-    const w = Math.max(280, Math.min(room, h * game.aspect));
+    const w = Math.max(220, Math.min(room, h * game.aspect));
     frame.style.width = `${w}px`;
     frame.style.height = `${w / game.aspect}px`;
     mainEl.style.setProperty("--bw", `${w}px`);

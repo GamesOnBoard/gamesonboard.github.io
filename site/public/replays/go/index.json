@@ -5,114 +5,86 @@
    {
     "id": "nine-1001",
     "players": [
-     "Dark: Club bot",
-     "Light: Beginner bot"
+     "Black: KataGo",
+     "White: KataGo"
     ],
-    "moves": 78,
+    "moves": 67,
     "result": {
-     "winner": 0,
+     "winner": 1,
      "ruleId": "score",
-     "reason": "both players passed: Dark 47, Light 39 with komi, so Dark wins by 8"
+     "reason": "both players passed: Black 43, White 45.5 with komi, so White wins by 2.5"
     },
     "keyMoments": 0
    },
    {
     "id": "nine-1002",
     "players": [
-     "Dark: Club bot",
-     "Light: Beginner bot"
+     "Black: KataGo",
+     "White: KataGo"
     ],
-    "moves": 85,
+    "moves": 74,
     "result": {
-     "winner": 0,
+     "winner": 1,
      "ruleId": "score",
-     "reason": "both players passed: Dark 46, Light 38 with komi, so Dark wins by 8"
+     "reason": "both players passed: Black 44, White 44.5 with komi, so White wins by 0.5"
     },
-    "keyMoments": 3
+    "keyMoments": 0
    },
    {
     "id": "nine-1003",
     "players": [
-     "Dark: Club bot",
-     "Light: Club bot"
+     "Black: KataGo",
+     "White: KataGo"
     ],
-    "moves": 97,
+    "moves": 67,
     "result": {
      "winner": 1,
      "ruleId": "score",
-     "reason": "both players passed: Dark 36, Light 52 with komi, so Light wins by 16"
+     "reason": "both players passed: Black 44, White 44.5 with komi, so White wins by 0.5"
     },
-    "keyMoments": 0
+    "keyMoments": 1
    },
    {
     "id": "nine-1004",
     "players": [
-     "Dark: Club bot",
-     "Light: Club bot"
+     "Black: KataGo",
+     "White: KataGo"
     ],
-    "moves": 80,
+    "moves": 70,
     "result": {
      "winner": 1,
      "ruleId": "score",
-     "reason": "both players passed: Dark 41, Light 46 with komi, so Light wins by 5"
+     "reason": "both players passed: Black 43, White 45.5 with komi, so White wins by 2.5"
     },
-    "keyMoments": 3
+    "keyMoments": 0
    },
    {
     "id": "nine-1005",
     "players": [
-     "Dark: Expert bot",
-     "Light: Club bot"
+     "Black: KataGo",
+     "White: KataGo"
     ],
-    "moves": 78,
+    "moves": 48,
     "result": {
-     "winner": 0,
+     "winner": 1,
      "ruleId": "score",
-     "reason": "both players passed: Dark 47, Light 41 with komi, so Dark wins by 6"
+     "reason": "both players passed: Black 43, White 45.5 with komi, so White wins by 2.5"
     },
-    "keyMoments": 2
+    "keyMoments": 0
    },
    {
     "id": "nine-1006",
     "players": [
-     "Dark: Expert bot",
-     "Light: Club bot"
+     "Black: KataGo",
+     "White: KataGo"
     ],
-    "moves": 94,
-    "result": {
-     "winner": 0,
-     "ruleId": "score",
-     "reason": "both players passed: Dark 45, Light 43 with komi, so Dark wins by 2"
-    },
-    "keyMoments": 0
-   },
-   {
-    "id": "nine-1007",
-    "players": [
-     "Dark: Expert bot",
-     "Light: Expert bot"
-    ],
-    "moves": 52,
+    "moves": 71,
     "result": {
      "winner": 1,
      "ruleId": "score",
-     "reason": "both players passed: Dark 30, Light 45 with komi, so Light wins by 15"
+     "reason": "both players passed: Black 44, White 44.5 with komi, so White wins by 0.5"
     },
-    "keyMoments": 0
-   },
-   {
-    "id": "nine-1008",
-    "players": [
-     "Dark: Expert bot",
-     "Light: Expert bot"
-    ],
-    "moves": 76,
-    "result": {
-     "winner": 1,
-     "ruleId": "score",
-     "reason": "both players passed: Dark 42, Light 46 with komi, so Light wins by 4"
-    },
-    "keyMoments": 3
+    "keyMoments": 1
    }
   ]
  },
@@ -122,229 +94,84 @@
    {
     "id": "seven-1001",
     "players": [
-     "Dark: Club bot",
-     "Light: Beginner bot"
+     "Black: KataGo",
+     "White: KataGo"
     ],
-    "moves": 62,
+    "moves": 59,
     "result": {
      "winner": 0,
      "ruleId": "score",
-     "reason": "both players passed: Dark 30, Light 26 with komi, so Dark wins by 4"
+     "reason": "both players passed: Black 29, White 27.5 with komi, so Black wins by 1.5"
     },
-    "keyMoments": 3
+    "keyMoments": 0
    },
    {
     "id": "seven-1002",
     "players": [
-     "Dark: Club bot",
-     "Light: Beginner bot"
+     "Black: KataGo",
+     "White: KataGo"
     ],
-    "moves": 39,
+    "moves": 31,
     "result": {
      "winner": 0,
      "ruleId": "score",
-     "reason": "both players passed: Dark 25, Light 23 with komi, so Dark wins by 2"
+     "reason": "both players passed: Black 29, White 27.5 with komi, so Black wins by 1.5"
     },
-    "keyMoments": 1
+    "keyMoments": 0
    },
    {
     "id": "seven-1003",
     "players": [
-     "Dark: Club bot",
-     "Light: Club bot"
+     "Black: KataGo",
+     "White: KataGo"
     ],
-    "moves": 58,
+    "moves": 51,
     "result": {
-     "winner": 1,
+     "winner": 0,
      "ruleId": "score",
-     "reason": "both players passed: Dark 20, Light 35 with komi, so Light wins by 15"
+     "reason": "both players passed: Black 29, White 27.5 with komi, so Black wins by 1.5"
     },
     "keyMoments": 0
    },
    {
     "id": "seven-1004",
     "players": [
-     "Dark: Club bot",
-     "Light: Club bot"
+     "Black: KataGo",
+     "White: KataGo"
     ],
-    "moves": 47,
+    "moves": 44,
     "result": {
-     "winner": 1,
+     "winner": 0,
      "ruleId": "score",
-     "reason": "both players passed: Dark 23, Light 31 with komi, so Light wins by 8"
+     "reason": "both players passed: Black 29, White 27.5 with komi, so Black wins by 1.5"
     },
-    "keyMoments": 2
+    "keyMoments": 0
    },
    {
     "id": "seven-1005",
     "players": [
-     "Dark: Expert bot",
-     "Light: Club bot"
+     "Black: KataGo",
+     "White: KataGo"
     ],
-    "moves": 53,
+    "moves": 37,
     "result": {
      "winner": 0,
      "ruleId": "score",
-     "reason": "both players passed: Dark 31, Light 16 with komi, so Dark wins by 15"
+     "reason": "both players passed: Black 29, White 27.5 with komi, so Black wins by 1.5"
     },
-    "keyMoments": 2
+    "keyMoments": 0
    },
    {
     "id": "seven-1006",
     "players": [
-     "Dark: Expert bot",
-     "Light: Club bot"
+     "Black: KataGo",
+     "White: KataGo"
     ],
-    "moves": 48,
+    "moves": 39,
     "result": {
      "winner": 0,
      "ruleId": "score",
-     "reason": "both players passed: Dark 30, Light 24 with komi, so Dark wins by 6"
-    },
-    "keyMoments": 1
-   },
-   {
-    "id": "seven-1007",
-    "players": [
-     "Dark: Expert bot",
-     "Light: Expert bot"
-    ],
-    "moves": 41,
-    "result": {
-     "winner": 0,
-     "ruleId": "score",
-     "reason": "both players passed: Dark 28, Light 26 with komi, so Dark wins by 2"
-    },
-    "keyMoments": 3
-   },
-   {
-    "id": "seven-1008",
-    "players": [
-     "Dark: Expert bot",
-     "Light: Expert bot"
-    ],
-    "moves": 34,
-    "result": {
-     "winner": 1,
-     "ruleId": "score",
-     "reason": "both players passed: Dark 25, Light 27 with komi, so Light wins by 2"
-    },
-    "keyMoments": 0
-   }
-  ]
- },
- {
-  "presetId": "territory",
-  "replays": [
-   {
-    "id": "territory-1001",
-    "players": [
-     "Dark: Club bot",
-     "Light: Beginner bot"
-    ],
-    "moves": 57,
-    "result": {
-     "winner": 0,
-     "ruleId": "score",
-     "reason": "both players passed: Dark 24, Light 13.5 with komi, so Dark wins by 10.5"
-    },
-    "keyMoments": 1
-   },
-   {
-    "id": "territory-1002",
-    "players": [
-     "Dark: Club bot",
-     "Light: Beginner bot"
-    ],
-    "moves": 80,
-    "result": {
-     "winner": 0,
-     "ruleId": "score",
-     "reason": "both players passed: Dark 25, Light 16.5 with komi, so Dark wins by 8.5"
-    },
-    "keyMoments": 2
-   },
-   {
-    "id": "territory-1003",
-    "players": [
-     "Dark: Club bot",
-     "Light: Club bot"
-    ],
-    "moves": 70,
-    "result": {
-     "winner": 1,
-     "ruleId": "score",
-     "reason": "both players passed: Dark 21, Light 30.5 with komi, so Light wins by 9.5"
-    },
-    "keyMoments": 1
-   },
-   {
-    "id": "territory-1004",
-    "players": [
-     "Dark: Club bot",
-     "Light: Club bot"
-    ],
-    "moves": 72,
-    "result": {
-     "winner": 1,
-     "ruleId": "score",
-     "reason": "both players passed: Dark 15, Light 27.5 with komi, so Light wins by 12.5"
-    },
-    "keyMoments": 0
-   },
-   {
-    "id": "territory-1005",
-    "players": [
-     "Dark: Expert bot",
-     "Light: Club bot"
-    ],
-    "moves": 78,
-    "result": {
-     "winner": 1,
-     "ruleId": "score",
-     "reason": "both players passed: Dark 14, Light 25.5 with komi, so Light wins by 11.5"
-    },
-    "keyMoments": 0
-   },
-   {
-    "id": "territory-1006",
-    "players": [
-     "Dark: Expert bot",
-     "Light: Club bot"
-    ],
-    "moves": 93,
-    "result": {
-     "winner": 0,
-     "ruleId": "score",
-     "reason": "both players passed: Dark 35, Light 25.5 with komi, so Dark wins by 9.5"
-    },
-    "keyMoments": 0
-   },
-   {
-    "id": "territory-1007",
-    "players": [
-     "Dark: Expert bot",
-     "Light: Expert bot"
-    ],
-    "moves": 89,
-    "result": {
-     "winner": 1,
-     "ruleId": "score",
-     "reason": "both players passed: Dark 14, Light 38.5 with komi, so Light wins by 24.5"
-    },
-    "keyMoments": 0
-   },
-   {
-    "id": "territory-1008",
-    "players": [
-     "Dark: Expert bot",
-     "Light: Expert bot"
-    ],
-    "moves": 66,
-    "result": {
-     "winner": 1,
-     "ruleId": "score",
-     "reason": "both players passed: Dark 19, Light 26.5 with komi, so Light wins by 7.5"
+     "reason": "both players passed: Black 29, White 27.5 with komi, so Black wins by 1.5"
     },
     "keyMoments": 0
    }

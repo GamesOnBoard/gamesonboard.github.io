@@ -126,11 +126,17 @@ async function playGame(options: (typeof PRESETS)[number]["options"], seed: numb
     const top = r.moveInfos.find((i) => i.order === 0);
     // Only the player whose count is too low (the opponent's dead stones sit in their area) is made to play on;
     // the other side may pass, or it would be forced to fill its own eyes.
-    if (top && top.move.toLowerCase() === "pass" && areaMargin(state) <= top.scoreLead - 1 && legalNonPass(state)) r = await analyse(state, history, true);
+    // It plays on only if that costs nothing by KataGo's own estimate; otherwise (seki, own eyes) it passes.
+    if (top && top.move.toLowerCase() === "pass" && areaMargin(state) <= top.scoreLead - 1 && legalNonPass(state)) {
+      const alt = await analyse(state, history, true);
+      const altTop = alt.moveInfos.find((i) => i.order === 0);
+      if (altTop && altTop.scoreLead >= top.scoreLead - 0.5 && altTop.winrate >= top.winrate - 0.02) r = alt;
+    }
     const infos = r.moveInfos.slice().sort((a, b) => a.order - b.order);
     const legal = new Set(goEngine.legalMoves(state).map((m) => m.pt));
     const usable = infos.filter((i) => legal.has(parseVertex(state.n, i.move).pt));
     if (!usable.length) throw new Error(`KataGo found no legal move at ply ${state.ply}`);
+    if (usable[0] !== infos[0]) console.warn(`  ply ${state.ply}: KataGo's ${infos[0].move} is not legal on the site; playing ${usable[0].move}`);
     // Variety: in the first moves, pick among the plays KataGo rates within 2 points of win chance
     // of its best and searched well. Afterwards, always KataGo's best.
     const best = usable[0];

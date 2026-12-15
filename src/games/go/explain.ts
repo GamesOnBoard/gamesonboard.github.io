@@ -197,7 +197,8 @@ export function leadWords(p: Pick<GoPacket, "lead" | "player">): string | null {
   if (p.lead === undefined) return null;
   const who = PLAYER_NAMES[p.lead >= 0 ? p.player : 1 - p.player];
   const pts = Math.abs(p.lead);
-  return pts < 1 ? "the game is close to even" : `${who} is ahead by about ${pts} point${pts === 1 ? "" : "s"}, komi included`;
+  if (pts === 0) return "the score is level, komi included";
+  return `${who} is ahead by ${pts === 0.5 ? "about half a point" : `about ${pts} point${pts === 1 ? "" : "s"}`}, komi included`;
 }
 
 /** How much better the played move is than the next best, in points (KataGo), or null. */

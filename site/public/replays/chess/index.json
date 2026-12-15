@@ -5,24 +5,24 @@
    {
     "id": "standard-1001",
     "players": [
-     "White: Expert bot",
-     "Black: Club bot"
+     "White: Club bot",
+     "Black: Beginner bot"
     ],
-    "moves": 65,
+    "moves": 61,
     "result": {
      "winner": 0,
      "ruleId": "win",
      "reason": "White checkmated Black"
     },
-    "keyMoments": 0
+    "keyMoments": 2
    },
    {
     "id": "standard-1002",
     "players": [
-     "White: Expert bot",
-     "Black: Club bot"
+     "White: Club bot",
+     "Black: Beginner bot"
     ],
-    "moves": 49,
+    "moves": 153,
     "result": {
      "winner": 0,
      "ruleId": "win",
@@ -34,51 +34,23 @@
     "id": "standard-1003",
     "players": [
      "White: Club bot",
-     "Black: Beginner bot"
+     "Black: Club bot"
     ],
-    "moves": 107,
+    "moves": 140,
     "result": {
-     "winner": 0,
+     "winner": 1,
      "ruleId": "win",
-     "reason": "White checkmated Black"
+     "reason": "Black checkmated White"
     },
-    "keyMoments": 12
+    "keyMoments": 0
    },
    {
     "id": "standard-1004",
     "players": [
      "White: Club bot",
-     "Black: Beginner bot"
-    ],
-    "moves": 65,
-    "result": {
-     "winner": 0,
-     "ruleId": "win",
-     "reason": "White checkmated Black"
-    },
-    "keyMoments": 4
-   },
-   {
-    "id": "standard-1005",
-    "players": [
-     "White: Club bot",
      "Black: Club bot"
     ],
-    "moves": 93,
-    "result": {
-     "winner": 0,
-     "ruleId": "win",
-     "reason": "White checkmated Black"
-    },
-    "keyMoments": 15
-   },
-   {
-    "id": "standard-1006",
-    "players": [
-     "White: Club bot",
-     "Black: Club bot"
-    ],
-    "moves": 201,
+    "moves": 209,
     "result": {
      "winner": 0,
      "ruleId": "win",
@@ -87,12 +59,12 @@
     "keyMoments": 5
    },
    {
-    "id": "standard-1007",
+    "id": "standard-1005",
     "players": [
      "White: Expert bot",
-     "Black: Expert bot"
+     "Black: Club bot"
     ],
-    "moves": 189,
+    "moves": 89,
     "result": {
      "winner": 0,
      "ruleId": "win",
@@ -101,18 +73,46 @@
     "keyMoments": 2
    },
    {
-    "id": "standard-1008",
+    "id": "standard-1006",
     "players": [
      "White: Expert bot",
-     "Black: Expert bot"
+     "Black: Club bot"
     ],
-    "moves": 161,
+    "moves": 95,
     "result": {
      "winner": 0,
      "ruleId": "win",
      "reason": "White checkmated Black"
     },
-    "keyMoments": 2
+    "keyMoments": 1
+   },
+   {
+    "id": "standard-1007",
+    "players": [
+     "White: Expert bot",
+     "Black: Expert bot"
+    ],
+    "moves": 167,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "White checkmated Black"
+    },
+    "keyMoments": 6
+   },
+   {
+    "id": "standard-1008",
+    "players": [
+     "White: Expert bot",
+     "Black: Expert bot"
+    ],
+    "moves": 167,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "White checkmated Black"
+    },
+    "keyMoments": 6
    }
   ]
  },
@@ -122,24 +122,38 @@
    {
     "id": "pawns-1001",
     "players": [
-     "White: Expert bot",
-     "Black: Club bot"
+     "White: Club bot",
+     "Black: Beginner bot"
     ],
-    "moves": 61,
+    "moves": 59,
     "result": {
-     "winner": null,
-     "ruleId": "draw",
-     "reason": "the same position came up three times"
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "White checkmated Black"
     },
-    "keyMoments": 0
+    "keyMoments": 1
    },
    {
     "id": "pawns-1002",
     "players": [
+     "White: Club bot",
+     "Black: Club bot"
+    ],
+    "moves": 170,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "Black checkmated White"
+    },
+    "keyMoments": 2
+   },
+   {
+    "id": "pawns-1003",
+    "players": [
      "White: Expert bot",
      "Black: Club bot"
     ],
-    "moves": 57,
+    "moves": 61,
     "result": {
      "winner": 0,
      "ruleId": "win",
@@ -148,82 +162,12 @@
     "keyMoments": 2
    },
    {
-    "id": "pawns-1003",
-    "players": [
-     "White: Club bot",
-     "Black: Beginner bot"
-    ],
-    "moves": 23,
-    "result": {
-     "winner": 0,
-     "ruleId": "win",
-     "reason": "White checkmated Black"
-    },
-    "keyMoments": 4
-   },
-   {
     "id": "pawns-1004",
     "players": [
-     "White: Club bot",
-     "Black: Beginner bot"
-    ],
-    "moves": 29,
-    "result": {
-     "winner": 0,
-     "ruleId": "win",
-     "reason": "White checkmated Black"
-    },
-    "keyMoments": 6
-   },
-   {
-    "id": "pawns-1005",
-    "players": [
-     "White: Club bot",
-     "Black: Club bot"
-    ],
-    "moves": 31,
-    "result": {
-     "winner": null,
-     "ruleId": "draw",
-     "reason": "the same position came up three times"
-    },
-    "keyMoments": 0
-   },
-   {
-    "id": "pawns-1006",
-    "players": [
-     "White: Club bot",
-     "Black: Club bot"
-    ],
-    "moves": 36,
-    "result": {
-     "winner": null,
-     "ruleId": "draw",
-     "reason": "the same position came up three times"
-    },
-    "keyMoments": 0
-   },
-   {
-    "id": "pawns-1007",
-    "players": [
      "White: Expert bot",
      "Black: Expert bot"
     ],
-    "moves": 117,
-    "result": {
-     "winner": null,
-     "ruleId": "draw",
-     "reason": "the same position came up three times"
-    },
-    "keyMoments": 0
-   },
-   {
-    "id": "pawns-1008",
-    "players": [
-     "White: Expert bot",
-     "Black: Expert bot"
-    ],
-    "moves": 50,
+    "moves": 129,
     "result": {
      "winner": null,
      "ruleId": "draw",
@@ -239,114 +183,58 @@
    {
     "id": "nocastling-1001",
     "players": [
-     "White: Expert bot",
-     "Black: Club bot"
+     "White: Club bot",
+     "Black: Beginner bot"
     ],
-    "moves": 109,
+    "moves": 179,
     "result": {
      "winner": 0,
      "ruleId": "win",
      "reason": "White checkmated Black"
     },
-    "keyMoments": 2
+    "keyMoments": 6
    },
    {
     "id": "nocastling-1002",
     "players": [
-     "White: Expert bot",
+     "White: Club bot",
      "Black: Club bot"
     ],
-    "moves": 91,
+    "moves": 58,
     "result": {
-     "winner": 0,
-     "ruleId": "win",
-     "reason": "White checkmated Black"
+     "winner": null,
+     "ruleId": "draw",
+     "reason": "the same position came up three times"
     },
     "keyMoments": 2
    },
    {
     "id": "nocastling-1003",
     "players": [
-     "White: Club bot",
-     "Black: Beginner bot"
-    ],
-    "moves": 35,
-    "result": {
-     "winner": 0,
-     "ruleId": "win",
-     "reason": "White checkmated Black"
-    },
-    "keyMoments": 4
-   },
-   {
-    "id": "nocastling-1004",
-    "players": [
-     "White: Club bot",
-     "Black: Beginner bot"
-    ],
-    "moves": 105,
-    "result": {
-     "winner": 0,
-     "ruleId": "win",
-     "reason": "White checkmated Black"
-    },
-    "keyMoments": 4
-   },
-   {
-    "id": "nocastling-1005",
-    "players": [
-     "White: Club bot",
+     "White: Expert bot",
      "Black: Club bot"
     ],
-    "moves": 112,
+    "moves": 204,
     "result": {
      "winner": 1,
      "ruleId": "win",
      "reason": "Black checkmated White"
     },
-    "keyMoments": 10
-   },
-   {
-    "id": "nocastling-1006",
-    "players": [
-     "White: Club bot",
-     "Black: Club bot"
-    ],
-    "moves": 300,
-    "result": {
-     "winner": null,
-     "ruleId": "limit",
-     "reason": "the game hit the length limit"
-    },
-    "keyMoments": 6
-   },
-   {
-    "id": "nocastling-1007",
-    "players": [
-     "White: Expert bot",
-     "Black: Expert bot"
-    ],
-    "moves": 33,
-    "result": {
-     "winner": 0,
-     "ruleId": "win",
-     "reason": "White checkmated Black"
-    },
     "keyMoments": 2
    },
    {
-    "id": "nocastling-1008",
+    "id": "nocastling-1004",
     "players": [
      "White: Expert bot",
      "Black: Expert bot"
     ],
-    "moves": 147,
+    "moves": 123,
     "result": {
      "winner": 0,
      "ruleId": "win",
      "reason": "White checkmated Black"
     },
-    "keyMoments": 6
+    "keyMoments": 0
    }
   ]
  }
