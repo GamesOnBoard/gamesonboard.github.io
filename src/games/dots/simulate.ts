@@ -1,5 +1,6 @@
 import { moveOf, playSeed, runTurns, steer, type BranchPlan } from "../../core/runner";
-import { BOT_LEVELS, mctsSearch, type BotLevel } from "../../bots/mcts";
+import type { BotLevel } from "../../bots/mcts";
+import { DOTS_LEVELS as BOT_LEVELS, dotsSearch, type DotsLevel } from "./bot";
 import { mulberry32 } from "../../core/rng";
 import { attachReactions, type MoveText, type ReplayOf } from "../../core/packet";
 import type { GameResult } from "../../core/game";
@@ -48,7 +49,7 @@ export function simulateGame(args: SimulateArgs): DotsReplay {
         move = moveOf<DotsMove>(rec);
         packet = { ...rec.packet };
       } else {
-        const search = steer(mctsSearch(dotsEngine, state, level, rng), pick, (m) => lineName(state.n, m.line));
+        const search = steer(dotsSearch(state, level as DotsLevel, rng), pick, (m) => lineName(state.n, m.line));
         move = search.move;
         packet = buildFactPacket(state, move, search, lastWinPct[state.toMove]);
       }

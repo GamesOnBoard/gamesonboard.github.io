@@ -1,6 +1,5 @@
-import { BOT_LEVELS } from "../../src/bots/mcts";
 import { PRESETS } from "../../src/games/dots/options";
-import { simulateGame, type SimulateArgs } from "../../src/games/dots/simulate";
+import { BOT_LEVELS, simulateGame, type SimulateArgs } from "../../src/games/dots/simulate";
 import type { GameScript } from "../simulate";
 
 export const script: GameScript = {

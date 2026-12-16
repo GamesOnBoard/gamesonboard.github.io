@@ -1,5 +1,6 @@
 import { moveOf, playSeed, runTurns, steer, type BranchPlan } from "../../core/runner";
-import { mctsSearch, type BotLevel } from "../../bots/mcts";
+import type { BotLevel } from "../../bots/mcts";
+import { HEX_BOT_LEVELS, hexSearch, type HexLevel } from "./bot";
 import { mulberry32 } from "../../core/rng";
 import { attachReactions, type MoveText, type ReplayOf } from "../../core/packet";
 import type { GameResult } from "../../core/game";
@@ -8,11 +9,7 @@ import { buildFactPacket, checkTextAgainstPacket, explainMove, whyNot, insightFa
 import type { HexOptions } from "./options";
 
 /** Hex bots score leaves with the shortest-path estimate instead of random playouts. */
-export const HEX_LEVELS: Record<string, BotLevel> = {
-  beginner: { id: "beginner", name: "Beginner bot", iterations: 40, playoutDepth: 0 },
-  club: { id: "club", name: "Club bot", iterations: 600, playoutDepth: 0 },
-  expert: { id: "expert", name: "Expert bot", iterations: 3000, playoutDepth: 0 },
-};
+export const HEX_LEVELS: Record<string, BotLevel> = HEX_BOT_LEVELS;
 
 export interface HexReplayMove extends HexMove {
   packet: HexPacket;
@@ -54,7 +51,7 @@ export function simulateGame(args: SimulateArgs): HexReplay {
         move = moveOf<HexMove>(rec);
         packet = { ...rec.packet };
       } else {
-        const search = steer(mctsSearch(hexEngine, state, level, rng), pick, (m) => moveNotation(state, m));
+        const search = steer(hexSearch(state, level as HexLevel, rng), pick, (m) => moveNotation(state, m));
         move = search.move;
         packet = buildFactPacket(state, move, search, lastWinPct[state.toMove]);
       }

@@ -8,11 +8,11 @@
      "Red: Club bot",
      "Blue: Beginner bot"
     ],
-    "moves": 40,
+    "moves": 37,
     "result": {
-     "winner": 1,
+     "winner": 0,
      "ruleId": "win",
-     "reason": "Blue joined left and right"
+     "reason": "Red joined top and bottom"
     },
     "keyMoments": 2
    },
@@ -22,13 +22,13 @@
      "Red: Club bot",
      "Blue: Beginner bot"
     ],
-    "moves": 51,
+    "moves": 23,
     "result": {
      "winner": 0,
      "ruleId": "win",
      "reason": "Red joined top and bottom"
     },
-    "keyMoments": 8
+    "keyMoments": 1
    },
    {
     "id": "standard-1003",
@@ -36,7 +36,7 @@
      "Red: Club bot",
      "Blue: Club bot"
     ],
-    "moves": 25,
+    "moves": 49,
     "result": {
      "winner": 0,
      "ruleId": "win",
@@ -50,13 +50,13 @@
      "Red: Club bot",
      "Blue: Club bot"
     ],
-    "moves": 37,
+    "moves": 43,
     "result": {
      "winner": 0,
      "ruleId": "win",
      "reason": "Red joined top and bottom"
     },
-    "keyMoments": 6
+    "keyMoments": 2
    },
    {
     "id": "standard-1005",
@@ -64,13 +64,13 @@
      "Red: Expert bot",
      "Blue: Club bot"
     ],
-    "moves": 30,
+    "moves": 27,
     "result": {
-     "winner": 1,
+     "winner": 0,
      "ruleId": "win",
-     "reason": "Blue joined left and right"
+     "reason": "Red joined top and bottom"
     },
-    "keyMoments": 1
+    "keyMoments": 0
    },
    {
     "id": "standard-1006",
@@ -78,13 +78,13 @@
      "Red: Expert bot",
      "Blue: Club bot"
     ],
-    "moves": 39,
+    "moves": 23,
     "result": {
      "winner": 0,
      "ruleId": "win",
      "reason": "Red joined top and bottom"
     },
-    "keyMoments": 6
+    "keyMoments": 0
    },
    {
     "id": "standard-1007",
@@ -92,13 +92,13 @@
      "Red: Expert bot",
      "Blue: Expert bot"
     ],
-    "moves": 28,
+    "moves": 42,
     "result": {
      "winner": 1,
      "ruleId": "win",
      "reason": "Blue joined left and right"
     },
-    "keyMoments": 0
+    "keyMoments": 2
    },
    {
     "id": "standard-1008",
@@ -106,7 +106,7 @@
      "Red: Expert bot",
      "Blue: Expert bot"
     ],
-    "moves": 35,
+    "moves": 57,
     "result": {
      "winner": 0,
      "ruleId": "win",
@@ -125,13 +125,13 @@
      "Red: Club bot",
      "Blue: Beginner bot"
     ],
-    "moves": 31,
+    "moves": 23,
     "result": {
      "winner": 0,
      "ruleId": "win",
      "reason": "Red joined top and bottom"
     },
-    "keyMoments": 3
+    "keyMoments": 1
    },
    {
     "id": "small-1002",
@@ -145,12 +145,40 @@
      "ruleId": "win",
      "reason": "Red joined top and bottom"
     },
-    "keyMoments": 2
+    "keyMoments": 0
    },
    {
     "id": "small-1003",
     "players": [
      "Red: Club bot",
+     "Blue: Club bot"
+    ],
+    "moves": 22,
+    "result": {
+     "winner": 1,
+     "ruleId": "win",
+     "reason": "Blue joined left and right"
+    },
+    "keyMoments": 0
+   },
+   {
+    "id": "small-1004",
+    "players": [
+     "Red: Club bot",
+     "Blue: Club bot"
+    ],
+    "moves": 25,
+    "result": {
+     "winner": 0,
+     "ruleId": "win",
+     "reason": "Red joined top and bottom"
+    },
+    "keyMoments": 1
+   },
+   {
+    "id": "small-1005",
+    "players": [
+     "Red: Expert bot",
      "Blue: Club bot"
     ],
     "moves": 23,
@@ -159,35 +187,7 @@
      "ruleId": "win",
      "reason": "Red joined top and bottom"
     },
-    "keyMoments": 4
-   },
-   {
-    "id": "small-1004",
-    "players": [
-     "Red: Club bot",
-     "Blue: Club bot"
-    ],
-    "moves": 47,
-    "result": {
-     "winner": 0,
-     "ruleId": "win",
-     "reason": "Red joined top and bottom"
-    },
-    "keyMoments": 6
-   },
-   {
-    "id": "small-1005",
-    "players": [
-     "Red: Expert bot",
-     "Blue: Club bot"
-    ],
-    "moves": 26,
-    "result": {
-     "winner": 1,
-     "ruleId": "win",
-     "reason": "Blue joined left and right"
-    },
-    "keyMoments": 2
+    "keyMoments": 0
    },
    {
     "id": "small-1006",
@@ -195,13 +195,13 @@
      "Red: Expert bot",
      "Blue: Club bot"
     ],
-    "moves": 20,
+    "moves": 32,
     "result": {
      "winner": 1,
      "ruleId": "win",
      "reason": "Blue joined left and right"
     },
-    "keyMoments": 1
+    "keyMoments": 0
    },
    {
     "id": "small-1007",
@@ -209,13 +209,13 @@
      "Red: Expert bot",
      "Blue: Expert bot"
     ],
-    "moves": 24,
+    "moves": 38,
     "result": {
      "winner": 1,
      "ruleId": "win",
      "reason": "Blue joined left and right"
     },
-    "keyMoments": 4
+    "keyMoments": 0
    },
    {
     "id": "small-1008",
@@ -223,13 +223,13 @@
      "Red: Expert bot",
      "Blue: Expert bot"
     ],
-    "moves": 24,
+    "moves": 46,
     "result": {
      "winner": 1,
      "ruleId": "win",
      "reason": "Blue joined left and right"
     },
-    "keyMoments": 4
+    "keyMoments": 0
    }
   ]
  },
@@ -242,13 +242,13 @@
      "Red: Club bot",
      "Blue: Beginner bot"
     ],
-    "moves": 35,
+    "moves": 31,
     "result": {
      "winner": 0,
      "ruleId": "win",
      "reason": "Red joined top and bottom"
     },
-    "keyMoments": 4
+    "keyMoments": 1
    },
    {
     "id": "noswap-1002",
@@ -256,13 +256,13 @@
      "Red: Club bot",
      "Blue: Beginner bot"
     ],
-    "moves": 26,
+    "moves": 23,
     "result": {
-     "winner": 1,
+     "winner": 0,
      "ruleId": "win",
-     "reason": "Blue joined left and right"
+     "reason": "Red joined top and bottom"
     },
-    "keyMoments": 2
+    "keyMoments": 1
    },
    {
     "id": "noswap-1003",
@@ -270,7 +270,7 @@
      "Red: Club bot",
      "Blue: Club bot"
     ],
-    "moves": 37,
+    "moves": 31,
     "result": {
      "winner": 0,
      "ruleId": "win",
@@ -284,13 +284,13 @@
      "Red: Club bot",
      "Blue: Club bot"
     ],
-    "moves": 57,
+    "moves": 42,
     "result": {
-     "winner": 0,
+     "winner": 1,
      "ruleId": "win",
-     "reason": "Red joined top and bottom"
+     "reason": "Blue joined left and right"
     },
-    "keyMoments": 4
+    "keyMoments": 1
    },
    {
     "id": "noswap-1005",
@@ -298,7 +298,7 @@
      "Red: Expert bot",
      "Blue: Club bot"
     ],
-    "moves": 25,
+    "moves": 35,
     "result": {
      "winner": 0,
      "ruleId": "win",
@@ -312,13 +312,13 @@
      "Red: Expert bot",
      "Blue: Club bot"
     ],
-    "moves": 35,
+    "moves": 39,
     "result": {
      "winner": 0,
      "ruleId": "win",
      "reason": "Red joined top and bottom"
     },
-    "keyMoments": 5
+    "keyMoments": 0
    },
    {
     "id": "noswap-1007",
@@ -326,13 +326,13 @@
      "Red: Expert bot",
      "Blue: Expert bot"
     ],
-    "moves": 35,
+    "moves": 79,
     "result": {
      "winner": 0,
      "ruleId": "win",
      "reason": "Red joined top and bottom"
     },
-    "keyMoments": 3
+    "keyMoments": 0
    },
    {
     "id": "noswap-1008",
@@ -340,13 +340,13 @@
      "Red: Expert bot",
      "Blue: Expert bot"
     ],
-    "moves": 37,
+    "moves": 73,
     "result": {
      "winner": 0,
      "ruleId": "win",
      "reason": "Red joined top and bottom"
     },
-    "keyMoments": 1
+    "keyMoments": 0
    }
   ]
  }

@@ -1,5 +1,6 @@
 import { moveOf, playSeed, runTurns, steer, type BranchPlan } from "../../core/runner";
-import { mctsSearch, type BotLevel } from "../../bots/mcts";
+import type { BotLevel } from "../../bots/mcts";
+import { HALMA_LEVELS, halmaSearch, type HalmaLevel } from "./bot";
 import { mulberry32 } from "../../core/rng";
 import { attachReactions, type MoveText, type ReplayOf } from "../../core/packet";
 import type { GameResult } from "../../core/game";
@@ -48,7 +49,7 @@ export function simulateGame(args: SimulateArgs): HalmaReplay {
         move = moveOf<HalmaMove>(rec);
         packet = { ...rec.packet };
       } else {
-        const search = steer(mctsSearch(halmaEngine, state, level, rng), pick, (m) => moveNotation(m));
+        const search = steer(halmaSearch(state, level as HalmaLevel, rng), pick, (m) => moveNotation(m));
         move = search.move;
         packet = buildFactPacket(state, move, search, lastWinPct[state.toMove]);
       }
@@ -87,9 +88,4 @@ export function simulateGame(args: SimulateArgs): HalmaReplay {
   };
 }
 
-/** Smaller budgets than the shared levels: every playout step generates all hop chains. Guesses, to tune. */
-export const BOT_LEVELS: Record<string, BotLevel> = {
-  beginner: { id: "beginner", name: "Beginner bot", iterations: 40, playoutDepth: 8 },
-  club: { id: "club", name: "Club bot", iterations: 250, playoutDepth: 10 },
-  expert: { id: "expert", name: "Expert bot", iterations: 900, playoutDepth: 12 },
-};
+export const BOT_LEVELS: Record<string, BotLevel> = HALMA_LEVELS;
