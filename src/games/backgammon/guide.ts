@@ -21,7 +21,7 @@ export const backgammonGuide: StrategyGuide = {
       title: "Strong opening moves",
       lead: "A few first rolls have well-known best plays.",
       points: [
-        "3-1: make your 5-point with checkers from your 8-point and 6-point. It is the best opening roll.",
+        "3-1: make your 5-point with checkers from your 8-point and 6-point. It is one of the best opening rolls.",
         "4-2: make your 4-point the same way. 6-1: make your bar point (the 7-point). 5-3: make your 3-point.",
         "6-5: run one back checker all the way to safety in the outer board.",
         "Other rolls split the work: bring a builder down from the midpoint and step a back checker up.",
@@ -54,7 +54,7 @@ export const backgammonGuide: StrategyGuide = {
       title: "Hitting and blots",
       lead: "A single checker, a blot, can be hit and sent back to start.",
       points: [
-        "Hitting costs your opponent the distance that checker already travelled, so a hit deep in your home board is worth more.",
+        "Hitting costs your opponent the distance that checker already travelled, so hitting a checker that has come a long way is worth the most. A checker in your own home board has barely moved, so hitting it gains less than it looks.",
         "Leave blots where they are hard to reach: a blot six or fewer points away from an enemy checker is hit far more often than one seven or more away.",
         "Early in the game a blot is cheap; late, when the opponent has a strong home board, the same blot can lose the game.",
       ],
@@ -94,6 +94,20 @@ export const backgammonGuide: StrategyGuide = {
       ],
     },
     {
+      id: "tested",
+      title: "Rules of thumb, tested by our bots",
+      lead: "We checked common beginner rules against thousands of games between our own bots.",
+      points: [
+        "A blot 7 or more pips away is much safer: true, and exact. On an open board 17 of the 36 rolls hit a blot 6 pips away, but only 6 rolls hit one 7 away, and past 12 pips only a double can reach it. Blocking points lower these numbers further.",
+        "Make a point with 3-1, 4-2, 6-1 and 5-3: true. Over 2,000 games per play, making the point won most often with all four rolls: by 4 points of winning chance with 3-1 (your 5-point), 5 with 6-1 (your bar point), and about 1 with 4-2 and 5-3. 3-1 was among the four best first rolls with 6-5, 6-1 and 5-4, all within a point of each other.",
+        "Slot your 5-point with a small roll: our bots disagree. With 2-1, 4-1 and 5-1, moving a back checker up one point (a split) beat slotting the 5-point by 1.5 to 3 points of winning chance.",
+        "When in doubt, hit: true only when the hit is cheap. In 300 positions from bot games where a hit was possible, the best hit beat the best quiet play 47% of the time and lost 33% of the time. Hits that left no new blot in your home board were better 76% of the time; hits that left one were worse 55% of the time.",
+        "Hit checkers that have come far. Hits in your opponent's half of the board, on checkers that had already travelled a long way, were better 90% of the time. Hits deep in your own home board, on checkers that had barely moved, were better only 28% of the time. Hitting also pays more when you trail the race (better 69% of the time) than when you lead it (38%).",
+        "A 10% lead in a race is a big edge: true. In races of 70 to 110 pips, the player on roll with a 10-15% lead won about three games in four. The roll itself is worth a lot: in even races the player on roll won about 6 in 10, so trailing by 4 or 5 pips with the roll is roughly even.",
+        "These numbers come from our own bot, a self-trained network playing without the doubling cube. Results within a point or two could change with a stronger engine, so treat them as a guide, not the last word.",
+      ],
+    },
+    {
       id: "mistakes",
       title: "Common beginner mistakes",
       lead: "",
@@ -108,6 +122,12 @@ export const backgammonGuide: StrategyGuide = {
   sources: [
     { ...HOFFMANN_HOYLE, note: "Its Backgammon chapter includes hints for play. Public domain in the US." },
     { ...FOSTER_HOYLE, note: "Its Backgammon chapter covers the opening throws. Public domain in the US." },
+    {
+      title: "OnBoard's own bot experiments",
+      by: "OnBoard, 2026",
+      use: "ours",
+      note: "Rollouts and self-play games with our own backgammon network. Every number in \"Rules of thumb, tested by our bots\" comes from these.",
+    },
     {
       title: "Common knowledge of the game",
       by: "No single author",
